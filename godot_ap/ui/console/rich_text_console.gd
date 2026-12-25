@@ -80,7 +80,7 @@ class RichTextConsoleWriter extends ConsoleWriter:
 	## Print network item into the console
 	func add_item_from_network_item(item: NetworkItem) -> ConsoleWriter:
 		if item:
-			return add_item(item.id, item.flags, Archipelago.conn.get_gamedata_for_player(item.dest_player_id))
+			return add_item(item.id, item.flags, item.dest_gamedata)
 		return add_nil()
 	## Print player into the console
 	func add_player(id: int) -> ConsoleWriter:

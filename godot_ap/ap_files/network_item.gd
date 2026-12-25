@@ -14,6 +14,10 @@ var dest_player_id: int
 ## Combination of bit flags with information about the item. See [enum AP.ItemClassification] for
 ## more information.
 var flags: int
+## The data cache of the receiver of the item's game.
+var dest_gamedata: DataCache :
+	get:
+		return Archipelago.conn.get_gamedata_for_player(dest_player_id)
 
 
 ## Get a text description of this item's [member flags].
@@ -63,7 +67,7 @@ func is_prog() -> bool:
 
 ## Get the name of the item.
 func get_name() -> String:
-	return Archipelago.conn.get_gamedata_for_player(dest_player_id).get_item_name(id)
+	return dest_gamedata.get_item_name(id)
 
 
 func _to_string():
@@ -78,5 +82,4 @@ func _to_string():
 
 ## Create a label describing this item for outputting to a console.
 func output() -> ConsoleLabel:
-	return ConsoleLabel.make_item(id, flags,
-			Archipelago.conn.get_gamedata_for_player(dest_player_id))
+	return ConsoleLabel.make_item(id, flags, dest_gamedata)
