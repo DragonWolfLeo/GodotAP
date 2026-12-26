@@ -1,0 +1,21 @@
+{
+	"name": "Archipelago",
+	"namespace": "Author",
+	"version_number": "0.1.0",
+	"description": "Archipelago mod.",
+	"website_url": "https://github.com/DragonWolfLeo/GodotAP",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": ["Author"],
+			"tags": [],
+			"description_rich": "",
+			"optional_dependencies": [],
+			"load_before": [],
+			"incompatibilities": [],
+			"compatible_mod_loader_version": ["7.0.1"],
+			"compatible_game_version": ["0.0.0"],
+			"config_schema": {}
+		}
+	}
+}
