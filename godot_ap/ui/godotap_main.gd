@@ -1,17 +1,25 @@
-class_name GodotAPMain extends ColorRect
-## Directly opens the CommonClient Console in the current SceneTree
-## Used for standalone client applications
+extends Node
+## Opens the Archipelago windowed console.
+## This would be a good starting starting point for a mod init script.
 
 # Migrate Autoload
 static var Archipelago: AP:
 	get: return AP.Archipelago
 
-func _ready():
+
+@export var archipelago_scene: PackedScene = load("%s/autoloads/archipelago.tscn" % AP.get_folder_base())
+
+func _enter_tree():
 	setup.call_deferred()
 
 func setup():
+	if Archipelago and Archipelago.output_console:
+		Archipelago.close_console()
+
 	# Create Archipelago scene
-	get_tree().root.add_child(AP.instantiate_AP())
+	if not Archipelago:
+		AP.Archipelago = archipelago_scene.instantiate()
+		get_tree().root.add_child(AP.Archipelago)
 
 	if OS.is_debug_build():
 		Archipelago.cmd_manager.debug_hidden = false
@@ -20,16 +28,12 @@ func setup():
 	AP.log(Archipelago.AP_CLIENT_VERSION)
 	Archipelago.set_tags(["TextOnly"])
 	Archipelago.AP_ITEM_HANDLING = Archipelago.ItemHandling.ALL
-	Archipelago.creds_updated.connect(GodotAPMain.save_connection)
-	GodotAPMain.load_connection()
+	Archipelago.creds_updated.connect(save_connection)
+	load_connection()
+	# Open the windowed console
+	Archipelago.open_console()
 
-	if Archipelago.output_console:
-		Archipelago.close_console()
-	get_window().min_size = Vector2(750,400)
-	get_window().title = "AP Text Client"
-	Archipelago.load_packed_console_as_scene(get_tree(), load("%s/ui/common_client.tscn" % AP.get_folder_base()))
-
-static func load_connection():
+func load_connection():
 	var conn_info_file: FileAccess = FileAccess.open("user://ap/connection.dat", FileAccess.READ)
 	if not conn_info_file: return
 	var ip = conn_info_file.get_line()
@@ -37,7 +41,7 @@ static func load_connection():
 	var slot = conn_info_file.get_line()
 	Archipelago.creds.update(ip, port, slot, "")
 	conn_info_file.close()
-static func save_connection(creds: APCredentials):
+func save_connection(creds: APCredentials):
 	DirAccess.make_dir_recursive_absolute("user://ap/")
 	var conn_info_file: FileAccess = FileAccess.open("user://ap/connection.dat", FileAccess.WRITE)
 	if not conn_info_file: return

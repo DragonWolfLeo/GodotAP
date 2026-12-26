@@ -9,4 +9,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.394353, 0.394353, 0.394353, 1)
+
+[node name="APMod" type="Node" parent="."]
 script = ExtResource("1_stunr")
