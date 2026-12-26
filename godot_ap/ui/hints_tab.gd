@@ -249,10 +249,10 @@ func refresh_hints():
 	hint_console.queue_redraw()
 
 func filter_allow(hint: NetworkHint) -> bool:
-	var recv_name := Archipelago.conn.get_player_name(hint.item.dest_player_id, false)
-	var item_name := hint.item.get_name()
-	var find_name := Archipelago.conn.get_player_name(hint.item.src_player_id, false)
-	var loc_name := Archipelago.conn.get_gamedata_for_player(hint.item.src_player_id).get_loc_name(hint.item.loc_id)
+	var recv_name: String = Archipelago.conn.get_player_name(hint.item.dest_player_id, false)
+	var item_name: String = hint.item.get_name()
+	var find_name: String = Archipelago.conn.get_player_name(hint.item.src_player_id, false)
+	var loc_name: String = Archipelago.conn.get_gamedata_for_player(hint.item.src_player_id).get_loc_name(hint.item.loc_id)
 	#region Add filters if missing
 	if not recv_filters.has(recv_name):
 		recv_filters[recv_name] = true
