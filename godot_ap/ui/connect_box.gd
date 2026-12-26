@@ -2,8 +2,6 @@ extends GridContainer
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const APCredentials := AP.APCredentials
 const ConnectionInfo := AP.ConnectionInfo
 
@@ -15,10 +13,10 @@ const ConnectionInfo := AP.ConnectionInfo
 @onready var errlbl: Label = $ErrorLabel
 
 func _ready() -> void:
-	Archipelago.creds_updated.connect(refresh_creds)
-	refresh_creds(Archipelago.creds)
-	Archipelago.connected.connect(func(_conn,_json): update_connection(true))
-	Archipelago.disconnected.connect(func(): update_connection(false))
+	AP.archipelago.creds_updated.connect(refresh_creds)
+	refresh_creds(AP.archipelago.creds)
+	AP.archipelago.connected.connect(func(_conn,_json): update_connection(true))
+	AP.archipelago.disconnected.connect(func(): update_connection(false))
 	pwdbox.secret = true
 	showpwd.toggled.connect(_on_showpwd_toggled)
 func refresh_creds(creds: APCredentials) -> void:
@@ -33,21 +31,21 @@ func update_connection(status: bool) -> void:
 	slotbox.editable = not status
 	pwdbox.editable = not status
 func try_connection() -> void:
-	if Archipelago.is_not_connected():
-		Archipelago.ap_connect(ipbox.text, portbox.text, slotbox.text, pwdbox.text)
+	if AP.archipelago.is_not_connected():
+		AP.archipelago.ap_connect(ipbox.text, portbox.text, slotbox.text, pwdbox.text)
 		_connect_signals()
 
 func kill_connection() -> void:
-	Archipelago.ap_disconnect()
+	AP.archipelago.ap_disconnect()
 
 func _connect_signals() -> void:
-	if not Archipelago.connected.is_connected(_on_connect_success):
-		Archipelago.connected.connect(_on_connect_success)
-	if not Archipelago.connectionrefused.is_connected(_on_connect_refused):
-		Archipelago.connectionrefused.connect(_on_connect_refused)
+	if not AP.archipelago.connected.is_connected(_on_connect_success):
+		AP.archipelago.connected.connect(_on_connect_success)
+	if not AP.archipelago.connectionrefused.is_connected(_on_connect_refused):
+		AP.archipelago.connectionrefused.connect(_on_connect_refused)
 func _disconnect_signals() -> void:
-	Archipelago.connected.disconnect(_on_connect_success)
-	Archipelago.connectionrefused.disconnect(_on_connect_refused)
+	AP.archipelago.connected.disconnect(_on_connect_success)
+	AP.archipelago.connectionrefused.disconnect(_on_connect_refused)
 func _on_connect_success(_conn: ConnectionInfo, _json: Dictionary) -> void:
 	_disconnect_signals()
 	errlbl.text = ""

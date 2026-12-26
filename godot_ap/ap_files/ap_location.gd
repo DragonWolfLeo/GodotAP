@@ -2,8 +2,6 @@
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const APLocation := AP.APLocation
 const NetworkHint := AP.NetworkHint
 
@@ -19,7 +17,7 @@ var hint_status: NetworkHint.Status
 static func make(locid: int) -> APLocation:
 	var ret := APLocation.new()
 	ret.id = locid
-	ret.name = Archipelago.conn.get_gamedata_for_player().get_loc_name(locid)
+	ret.name = AP.archipelago.conn.get_gamedata_for_player().get_loc_name(locid)
 	return ret
 
 

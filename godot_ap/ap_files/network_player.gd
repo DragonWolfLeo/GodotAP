@@ -4,8 +4,6 @@
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const ConsoleLabel := AP.ConsoleLabel
 const NetworkPlayer := AP.NetworkPlayer
 const NetworkSlot := AP.NetworkSlot
@@ -22,7 +20,7 @@ var name : String
 
 ## Get the slot information for this player.
 func get_slot() -> NetworkSlot:
-	return Archipelago.conn.get_slot(slot)
+	return AP.archipelago.conn.get_slot(slot)
 
 
 ## Get the player's name. If [param use_alias] is true the player's alias will be returned instead,

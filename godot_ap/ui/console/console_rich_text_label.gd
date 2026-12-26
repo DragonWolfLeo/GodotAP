@@ -2,8 +2,6 @@ extends RichTextLabel
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const ConsoleRichTextLabel := AP.ConsoleRichTextLabel
 const DataCache := AP.DataCache
 const NetworkPlayer := AP.NetworkPlayer
@@ -58,11 +56,11 @@ func add_part(txt: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleRic
 
 ## Make a player part to add later
 static func make_player(id: int) -> ConsoleRichTextLabelPart:
-	var player: NetworkPlayer = Archipelago.conn.get_player(id)
-	var ttip = "Game: %s" % Archipelago.conn.get_slot(id).game
+	var player: NetworkPlayer = AP.archipelago.conn.get_player(id)
+	var ttip = "Game: %s" % AP.archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (AP.SpecialColor.OWN_PLAYER if id == Archipelago.conn.player_id else
+	var color := (AP.SpecialColor.OWN_PLAYER if id == AP.archipelago.conn.player_id else
 		AP.SpecialColor.ANY_PLAYER)
 	return ConsoleRichTextLabelPart.make_text(player.name, ttip, AP.ComplexColor.as_special(color))
 

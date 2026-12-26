@@ -4,8 +4,6 @@
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const ConsoleLabel := AP.ConsoleLabel
 const DataCache := AP.DataCache
 const NetworkItem := AP.NetworkItem
@@ -24,7 +22,7 @@ var flags: int
 ## The data cache of the receiver of the item's game.
 var dest_gamedata: DataCache :
 	get:
-		return Archipelago.conn.get_gamedata_for_player(dest_player_id)
+		return AP.archipelago.conn.get_gamedata_for_player(dest_player_id)
 
 
 ## Get a text description of this item's [member flags].
@@ -41,8 +39,8 @@ static func from(json: Dictionary, recv: bool) -> NetworkItem:
 	var v := NetworkItem.new()
 	v.id = json["item"]
 	v.loc_id = json["location"]
-	v.src_player_id = json["player"] if recv else Archipelago.conn.player_id
-	v.dest_player_id = Archipelago.conn.player_id if recv else json["player"]
+	v.src_player_id = json["player"] if recv else AP.archipelago.conn.player_id
+	v.dest_player_id = AP.archipelago.conn.player_id if recv else json["player"]
 	v.flags = json["flags"]
 	return v
 

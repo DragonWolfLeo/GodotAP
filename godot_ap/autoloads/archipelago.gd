@@ -8,7 +8,7 @@ extends Node
 ## Additional signals can be found on [member AP.conn].
 
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP
+static var archipelago: AP
 const BaseConsole := preload("res://godot_ap/ui/console/base_console.gd")
 const CommandManager := preload("res://godot_ap/managers/command_manager.gd")
 const APConfigManager := preload("res://godot_ap/managers/configs.gd")
@@ -102,7 +102,7 @@ const Version := preload("res://godot_ap/ap_files/version.gd")
 @onready var hang_clock: Timer = $HangTimer
 
 #region Connection packets
-# See `ConnectionInfo` (Archipelago.conn) for more signals
+# See `ConnectionInfo` (AP.archipelago.conn) for more signals
 ## Emitted before connection is attempted.
 signal preconnect
 ## Emitted when [code]RoomInfo[/code] is received.
@@ -129,7 +129,7 @@ signal remove_location(loc_id: int)
 signal on_tag_change
 ## Emitted when an output console is attached.
 signal on_attach_console
-## Signals when [member Archipelago.creds] changes. 
+## Signals when [member AP.archipelago.creds] changes. 
 signal creds_updated(creds: APCredentials)
 # Debug purposes
 @warning_ignore("unused_signal")
@@ -513,8 +513,8 @@ static func _log(s: String) -> void:
 			logging_file.flush() # Ensure logs are immediately flushed in case of crash
 	var msg: String = "[AP] %s" % s
 	print(msg)
-	if Archipelago:
-		Archipelago._logged_message.emit(msg)
+	if AP.archipelago:
+		AP.archipelago._logged_message.emit(msg)
 
 
 ## Logs a message to the GodotAP log.
@@ -670,7 +670,7 @@ func send_command(cmdname: String, args: Dictionary) -> void:
 ## Sends an array of dictionaries as a packet of commands to the server.
 func send_packet(obj: Array) -> void:
 	var s := JSON.stringify(obj)
-	Archipelago.comm_log("SEND", s)
+	AP.archipelago.comm_log("SEND", s)
 	_socket.send_text(s)
 
 
@@ -1498,14 +1498,14 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 							ComplexColor.as_special(SpecialColor.UI_MESSAGE)
 							)
 					folder_writer.target.fold(false)
-					folder_writer.add_json(Archipelago.conn.slot_data, 25)
+					folder_writer.add_json(AP.archipelago.conn.slot_data, 25)
 					))
 		
 		cmd_manager.setup_debug_commands()
 
 func _enter_tree() -> void:
-	if not Archipelago:
-		Archipelago = self
+	if not AP.archipelago:
+		AP.archipelago = self
 
 func _init():
 	init_command_manager(true)
@@ -1546,7 +1546,7 @@ enum ItemClassification {
 ## Converts a set of [enum ItemClassification] flags to a [enum SpecialColor].
 static func get_item_class_color(flags: int) -> SpecialColor:
 	if flags & ItemClassification.PROG:
-		if Archipelago.AP_ENABLE_PROGUSEFUL and (flags & ItemClassification.USEFUL):
+		if AP.archipelago.AP_ENABLE_PROGUSEFUL and (flags & ItemClassification.USEFUL):
 			return SpecialColor.ITEM_PROGUSEFUL
 		else:
 			return SpecialColor.ITEM_PROG

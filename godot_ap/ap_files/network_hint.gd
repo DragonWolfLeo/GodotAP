@@ -4,8 +4,6 @@
  
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const ConsoleLabel := AP.ConsoleLabel
 const NetworkHint := AP.NetworkHint
 const NetworkItem := AP.NetworkItem
@@ -94,11 +92,11 @@ static func update_hint_status(targ_status: Status, part: ConsoleLabel):
 ## Create a plain text description of this hint.
 func as_plain_string() -> String:
 	return "%s %s '%s' (%s) for %s at '%s'" % [
-		Archipelago.conn.get_player_name(item.src_player_id),
+		AP.archipelago.conn.get_player_name(item.src_player_id),
 		"found" if status == Status.FOUND else "will find",
 		item.get_name(), item.get_classification(),
-		Archipelago.conn.get_player_name(item.dest_player_id),
-		Archipelago.conn.get_gamedata_for_player(item.src_player_id).get_loc_name(item.loc_id)
+		AP.archipelago.conn.get_player_name(item.dest_player_id),
+		AP.archipelago.conn.get_gamedata_for_player(item.src_player_id).get_loc_name(item.loc_id)
 	]
 
 func _to_string():

@@ -2,8 +2,6 @@
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const BaseConsole := AP.BaseConsole
 const CommandManager := AP.CommandManager
 const ConsoleCommand := AP.ConsoleCommand
@@ -177,7 +175,7 @@ func setup_basic_commands() -> void:
 	register_command(ConsoleCommand.new("/clr_hist")
 		.add_help("", "Clears the command history")
 		.set_call(func(_mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
-			Archipelago.output_console_container.typing_bar.history_clear()))
+			AP.archipelago.output_console_container.typing_bar.history_clear()))
 
 
 ## Set up the [ConsoleCommand]s that will only be available when debug mode is enabled.

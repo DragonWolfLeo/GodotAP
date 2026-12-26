@@ -7,8 +7,6 @@ extends Node
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const APSaveManager := AP.APSaveManager
 const CommandManager := AP.CommandManager
 const ConsoleCommand := AP.ConsoleCommand
@@ -36,7 +34,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	if OS.is_debug_build(): # Debug commands for forcibly saving/loading via console
-		Archipelago.cmd_manager.register_command(ConsoleCommand.new("/save").debug()
+		AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/save").debug()
 			.add_help("[num]", "Saves the save file, optionally to a different-numbered slot. num >= 0.")
 			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -51,7 +49,7 @@ func _ready() -> void:
 				else:
 					write_save(int(command_args[1]))))
 		
-		Archipelago.cmd_manager.register_command(ConsoleCommand.new("/delsave").debug()
+		AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/delsave").debug()
 			.add_help("num", "Deletes the specified save file. num >= 0.")
 			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -64,7 +62,7 @@ func _ready() -> void:
 				else:
 					delete_save(int(command_args[1]))))
 		
-		Archipelago.cmd_manager.register_command(ConsoleCommand.new("/loadsave").debug()
+		AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/loadsave").debug()
 			.add_help("num", "Loads the specified save file. num >= 0.")
 			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -75,14 +73,14 @@ func _ready() -> void:
 				):
 					cmd.output_usage(mgr.console)
 				else:
-					var is_conn: bool = Archipelago.status != AP.APStatus.DISCONNECTED
+					var is_conn: bool = AP.archipelago.status != AP.APStatus.DISCONNECTED
 					if is_conn:
-						Archipelago.ap_disconnect()
-						while Archipelago.status != AP.APStatus.DISCONNECTED:
-							await Archipelago.status_updated
+						AP.archipelago.ap_disconnect()
+						while AP.archipelago.status != AP.APStatus.DISCONNECTED:
+							await AP.archipelago.status_updated
 					read_save(int(command_args[1]))
 					if is_conn:
-						Archipelago.ap_reconnect_to_save()))
+						AP.archipelago.ap_reconnect_to_save()))
 
 
 ## Write save data to [SaveFile] on disk at index [member open_save_ind].
@@ -108,8 +106,8 @@ func read_save(ind: int) -> bool:
 			open_save.clear()
 		file.close()
 	open_save_ind = ind
-	Archipelago.creds = open_save.creds
-	Archipelago.aplock = open_save.aplock
+	AP.archipelago.creds = open_save.creds
+	AP.archipelago.aplock = open_save.aplock
 	return true
 
 

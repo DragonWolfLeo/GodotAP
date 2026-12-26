@@ -2,8 +2,6 @@
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const BaseConsole := AP.BaseConsole
 const ConsoleLabel := AP.ConsoleLabel
 const DataCache := AP.DataCache
@@ -137,11 +135,11 @@ static func make_item(id: int, flags: int, data: DataCache) -> ConsoleLabel:
 	return make_text(data.get_item_name(id), ttip, color)
 
 static func make_player(id: int) -> ConsoleLabel:
-	var player: NetworkPlayer = Archipelago.conn.get_player(id)
-	var ttip = "Game: %s" % Archipelago.conn.get_slot(id).game
+	var player: NetworkPlayer = AP.archipelago.conn.get_player(id)
+	var ttip = "Game: %s" % AP.archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (AP.SpecialColor.OWN_PLAYER if id == Archipelago.conn.player_id else
+	var color := (AP.SpecialColor.OWN_PLAYER if id == AP.archipelago.conn.player_id else
 		AP.SpecialColor.ANY_PLAYER)
 	return make_text(player.name, ttip, AP.ComplexColor.as_special(color))
 

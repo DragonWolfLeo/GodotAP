@@ -2,8 +2,6 @@
 
 # Migrate global classes
 const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var Archipelago: AP:
-	get: return AP.Archipelago
 const BaseConsole := AP.BaseConsole
 const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
 const ConsoleHFlow := AP.ConsoleHFlow
@@ -460,25 +458,25 @@ func printjson_command(json: Dictionary) -> String:
 				post_space = true
 			output_data = true
 		"ItemSend", "ItemCheat":
-			if not Archipelago.AP_HIDE_NONLOCAL_ITEMSENDS:
+			if not AP.archipelago.AP_HIDE_NONLOCAL_ITEMSENDS:
 				output_data = true
-			elif int(json["receiving"]) == Archipelago.conn.player_id:
+			elif int(json["receiving"]) == AP.archipelago.conn.player_id:
 				output_data = true
 			else:
 				var ni := NetworkItem.from(json["item"], true)
-				if ni.src_player_id == Archipelago.conn.player_id:
+				if ni.src_player_id == AP.archipelago.conn.player_id:
 					output_data = true
 		"Hint":
-			if int(json["receiving"]) == Archipelago.conn.player_id:
+			if int(json["receiving"]) == AP.archipelago.conn.player_id:
 				output_data = true
 			else:
 				var ni := NetworkItem.from(json["item"], true)
-				if ni.src_player_id == Archipelago.conn.player_id:
+				if ni.src_player_id == AP.archipelago.conn.player_id:
 					output_data = true
 		"Join", "Part":
 			var data: Array = json["data"]
 			var elem: Dictionary = data.pop_front()
-			var plyr: NetworkPlayer = Archipelago.conn.get_player(json["slot"])
+			var plyr: NetworkPlayer = AP.archipelago.conn.get_player(json["slot"])
 			var spl := (elem["text"] as String).split(plyr.get_name(), true, 1)
 			if spl.size() == 2:
 				elem["text"] = spl[0]
@@ -530,13 +528,13 @@ func printjson_out(elems: Array, target_writer: ConsoleWriter) -> String:
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = Archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				var flags := int(elem["flags"])
 				target_writer.add_item(item_id, flags, data)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = Archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				target_writer.add_location(loc_id, data)
 			"text":
 				target_writer.add_text(txt)
@@ -565,16 +563,16 @@ static func printjson_out_str(elems: Array) -> String:
 		match elem.get("type", "text"):
 			"player_id":
 				var plyr_id = int(txt)
-				txt = Archipelago.conn.get_player(plyr_id).name
+				txt = AP.archipelago.conn.get_player(plyr_id).name
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = Archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_item_name(item_id)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = Archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_loc_name(loc_id)
 		s += txt
 	return s
