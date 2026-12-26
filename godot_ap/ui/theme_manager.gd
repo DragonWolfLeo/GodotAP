@@ -1,8 +1,11 @@
-class_name ThemeManager extends MarginContainer
+extends MarginContainer
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const ConsoleWindowContainer := AP.ConsoleWindowContainer
+const ThemeBox := AP.ThemeBox
 
 signal update_theme(new_theme: Theme)
 

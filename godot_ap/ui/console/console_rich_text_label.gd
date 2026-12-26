@@ -1,9 +1,12 @@
-class_name ConsoleRichTextLabel extends RichTextLabel
+extends RichTextLabel
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
-
+const ConsoleRichTextLabel := AP.ConsoleRichTextLabel
+const DataCache := AP.DataCache
+const NetworkPlayer := AP.NetworkPlayer
 
 var lines:Array[ConsoleRichTextLabelLine] = []
 var columns:int = 0:

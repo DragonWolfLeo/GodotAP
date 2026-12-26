@@ -2,10 +2,12 @@ extends Node
 ## Opens the Archipelago windowed console.
 ## This would be a good starting starting point for a mod init script.
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
-
+const APCredentials := AP.APCredentials
+const Version := AP.Version
 
 @export var archipelago_scene: PackedScene = load("%s/autoloads/archipelago.tscn" % AP.get_folder_base())
 

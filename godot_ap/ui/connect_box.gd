@@ -1,8 +1,11 @@
 extends GridContainer
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const APCredentials := AP.APCredentials
+const ConnectionInfo := AP.ConnectionInfo
 
 @onready var ipbox: LineEdit = $IP_Box
 @onready var portbox: LineEdit = $Port_Box

@@ -1,11 +1,14 @@
-class_name NetworkPlayer
 ## A player in the multiworld.
 ##
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkplayer
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const ConsoleLabel := AP.ConsoleLabel
+const NetworkPlayer := AP.NetworkPlayer
+const NetworkSlot := AP.NetworkSlot
 
 ## The ID of the team that the player is on.
 var team: int

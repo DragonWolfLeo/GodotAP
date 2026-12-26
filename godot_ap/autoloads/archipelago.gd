@@ -1,4 +1,4 @@
-class_name AP
+class_name GodotAP
 extends Node
 ## The main Archipelago interface class.
 ##
@@ -7,7 +7,40 @@ extends Node
 ## [br][br]
 ## Additional signals can be found on [member AP.conn].
 
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP
+const BaseConsole := preload("res://godot_ap/ui/console/base_console.gd")
+const CommandManager := preload("res://godot_ap/managers/command_manager.gd")
+const APConfigManager := preload("res://godot_ap/managers/configs.gd")
+const ConnectionInfo := preload("res://godot_ap/ap_files/connection_info.gd")
+const ConsoleCommand := preload("res://godot_ap/ap_files/console_command.gd")
+const ConsoleContainer := preload("res://godot_ap/ui/console_container.gd")
+const ConsoleFoldableContainer := preload("res://godot_ap/ui/console/foldable_container.gd")
+const ConsoleHFlow := preload("res://godot_ap/ui/console/console_hflow.gd")
+const ConsoleLabel := preload("res://godot_ap/ui/console/console_label.gd")
+const ConsoleRichTextLabel := preload("res://godot_ap/ui/console/console_rich_text_label.gd")
+const ConsoleWindowContainer := preload("res://godot_ap/ui/console_window_container.gd")
+const APCredentials := preload("res://godot_ap/ap_files/connect_creds.gd")
+const CustomLabel := preload("res://godot_ap/ui/custom_containers/custom_label.gd")
+const DataCache := preload("res://godot_ap/ap_files/datacache.gd")
+const FontStorage := preload("res://godot_ap/util/font_storage.gd")
+const GUI := preload("res://godot_ap/managers/gui.gd")
+const APLocation := preload("res://godot_ap/ap_files/ap_location.gd")
+const APLock := preload("res://godot_ap/ap_files/ap_lock.gd")
+const NetworkHint := preload("res://godot_ap/ap_files/network_hint.gd")
+const NetworkItem := preload("res://godot_ap/ap_files/network_item.gd")
+const NetworkPlayer := preload("res://godot_ap/ap_files/network_player.gd")
+const NetworkSlot := preload("res://godot_ap/ap_files/network_slot.gd")
+const SaveFile := preload("res://godot_ap/save_file.gd")
+const APSaveManager := preload("res://godot_ap/managers/saves.gd")
+const SignalChooser := preload("res://godot_ap/util/signal_chooser.gd")
+const SliderBox := preload("res://godot_ap/ui/slider_box.gd")
+const Spacing := preload("res://godot_ap/ui/console/spacing.gd")
+const StringBar := preload("res://godot_ap/ui/autofill_bar.gd")
+const ThemeBox := preload("res://godot_ap/ui/theme_box.gd")
+const TypingBar := preload("res://godot_ap/ui/typing_bar.gd")
+const Util := preload("res://godot_ap/util/util.gd")
+const Version := preload("res://godot_ap/ap_files/version.gd")
 
 ## The game name to connect to. Empty string for [code]TextOnly[/code] / [code]Tracker[/code] /
 ## [code]HintGame[/code] clients.

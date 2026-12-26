@@ -1,11 +1,14 @@
-class_name NetworkHint
 ## A hint for an item.
 ##
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#hint
  
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const ConsoleLabel := AP.ConsoleLabel
+const NetworkHint := AP.NetworkHint
+const NetworkItem := AP.NetworkItem
 
 ## Priority information for the hint.
 enum Status {

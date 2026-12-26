@@ -1,8 +1,16 @@
-class_name HintsTab extends MarginContainer
+extends MarginContainer
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const BaseConsole := AP.BaseConsole
+const ConnectionInfo := AP.ConnectionInfo
+const ConsoleLabel := AP.ConsoleLabel
+const DataCache := AP.DataCache
+const GUI := AP.GUI
+const NetworkHint := AP.NetworkHint
+const Util := AP.Util
 
 @export_range(0.0, 20.0, 0.5, "or_greater") var hint_vertical_separation: int = 15
 @onready var hint_console: BaseConsole = $Console.console

@@ -1,8 +1,10 @@
-class_name Version 
 extends Resource
 ## Software version description.
 ##
 ## @tutorial(Semantic Versioning): https://semver.org/
+
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const Version := AP.Version
 
 ## The major version.
 @export var major := 0

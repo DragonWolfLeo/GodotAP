@@ -1,4 +1,7 @@
-class_name ThemeBox extends CheckBox
+extends CheckBox
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 
 signal set_theme(path: String)
 @export var target_theme_path: String:

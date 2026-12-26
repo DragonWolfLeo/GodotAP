@@ -1,8 +1,20 @@
-@tool class_name BaseConsole extends Control
+@tool extends Control
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const BaseConsole := AP.BaseConsole
+const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
+const ConsoleHFlow := AP.ConsoleHFlow
+const ConsoleLabel := AP.ConsoleLabel
+const ConsoleWindowContainer := AP.ConsoleWindowContainer
+const DataCache := AP.DataCache
+const FontStorage := AP.FontStorage
+const NetworkHint := AP.NetworkHint
+const NetworkItem := AP.NetworkItem
+const NetworkPlayer := AP.NetworkPlayer
+const Util := AP.Util
 
 @export_group("Nodes")
 @export var scroll_cont: ScrollContainer

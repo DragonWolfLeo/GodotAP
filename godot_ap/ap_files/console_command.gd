@@ -1,5 +1,10 @@
-class_name ConsoleCommand
 ## Information about a console command.
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := AP.BaseConsole
+const ConsoleCommand := AP.ConsoleCommand
+const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
 
 ## How deep the indentation is for help text display on the console.
 const HELPTEXT_INDENT = 20

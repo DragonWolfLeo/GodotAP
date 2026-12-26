@@ -1,4 +1,8 @@
-@tool class_name StringBar extends Control
+@tool extends Control
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const Util := AP.Util
 
 signal clicked(index: int)
 

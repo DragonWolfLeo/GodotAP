@@ -1,5 +1,8 @@
-class_name APCredentials
 ## Credentials for connecting to an Archipelago room
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const APCredentials := AP.APCredentials
 
 ## Emits updated credentials when credentials are changed.
 signal updated(creds: APCredentials)

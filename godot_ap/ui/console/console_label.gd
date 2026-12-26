@@ -1,8 +1,13 @@
-@tool class_name ConsoleLabel extends Label
+@tool extends Label
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const BaseConsole := AP.BaseConsole
+const ConsoleLabel := AP.ConsoleLabel
+const DataCache := AP.DataCache
+const NetworkPlayer := AP.NetworkPlayer
 
 static var _scene: PackedScene = null:
 	get():

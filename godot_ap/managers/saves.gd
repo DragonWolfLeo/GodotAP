@@ -1,4 +1,3 @@
-class_name APSaveManager 
 extends Node
 ## Save file manager.
 ##
@@ -6,9 +5,14 @@ extends Node
 ## saved to disk, extend this class and override [method make_save_file] to return a subclass of
 ## [SaveFile] with the desired extra information.
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const APSaveManager := AP.APSaveManager
+const CommandManager := AP.CommandManager
+const ConsoleCommand := AP.ConsoleCommand
+const SaveFile := AP.SaveFile
 
 ## Header for save files.
 @export var SAVE_HEADER: String = "GodotAP_Save_File"

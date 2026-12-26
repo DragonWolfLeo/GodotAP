@@ -1,4 +1,9 @@
-class_name ConsoleHFlow extends HFlowContainer
+extends HFlowContainer
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleLabel := AP.ConsoleLabel
+const Spacing := AP.Spacing
 
 var last_text: String
 

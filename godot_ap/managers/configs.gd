@@ -1,6 +1,8 @@
-class_name APConfigManager
 extends Node
 ## Configuration management for GodotAP.
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 
 ## Emits when configuration is changed.
 @warning_ignore("unused_signal")

@@ -1,9 +1,12 @@
-class_name CommandManager 
 ## Manages available commands for an archipelago session
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const BaseConsole := AP.BaseConsole
+const CommandManager := AP.CommandManager
+const ConsoleCommand := AP.ConsoleCommand
 
 ## Emits a signal when [member debug_hidden] is changed.
 signal debug_toggled(disabled: bool)

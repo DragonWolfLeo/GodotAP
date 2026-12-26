@@ -1,10 +1,11 @@
-class_name APLocation
 ## A multiworld location.
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
-
+const APLocation := AP.APLocation
+const NetworkHint := AP.NetworkHint
 
 ## The location's ID.
 var id: int

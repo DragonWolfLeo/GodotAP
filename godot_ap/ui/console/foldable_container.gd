@@ -1,4 +1,9 @@
-class_name ConsoleFoldableContainer extends VBoxContainer
+extends VBoxContainer
+
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
+const ConsoleLabel := AP.ConsoleLabel
 
 var label: ConsoleLabel
 var base_text: String = ""

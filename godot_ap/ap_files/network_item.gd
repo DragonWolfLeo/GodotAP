@@ -1,11 +1,14 @@
-class_name NetworkItem
 ## A multiworld item.
 ##
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkitem
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const ConsoleLabel := AP.ConsoleLabel
+const DataCache := AP.DataCache
+const NetworkItem := AP.NetworkItem
 
 ## The item's ID.
 var id: int

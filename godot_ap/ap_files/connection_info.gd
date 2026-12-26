@@ -1,13 +1,20 @@
-class_name ConnectionInfo
 ## Data representing a connection to the Archipelago server.
 ##
 ## Each new connection will be sent via the [signal Archipelago.connected] signal.
 ## As each connection is a new object, any connections to signals of this class will automatically 
 ## be cleaned up upon disconnecting.
 
-# Migrate Autoload
+# Migrate global classes
+const AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var Archipelago: AP:
 	get: return AP.Archipelago
+const APLocation := AP.APLocation
+const DataCache := AP.DataCache
+const NetworkHint := AP.NetworkHint
+const NetworkItem := AP.NetworkItem
+const NetworkPlayer := AP.NetworkPlayer
+const NetworkSlot := AP.NetworkSlot
+const Version := AP.Version
 
 # Variables / data
 ## The server's Archipelago version.
