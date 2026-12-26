@@ -1,6 +1,11 @@
 class_name APLocation
 ## A multiworld location.
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
+
 ## The location's ID.
 var id: int
 ## The location's name.

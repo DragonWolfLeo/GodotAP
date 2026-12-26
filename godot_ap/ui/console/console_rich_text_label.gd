@@ -1,5 +1,10 @@
 class_name ConsoleRichTextLabel extends RichTextLabel
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
+
 var lines:Array[ConsoleRichTextLabelLine] = []
 var columns:int = 0:
 	set(val):

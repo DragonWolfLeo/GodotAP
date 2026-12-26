@@ -7,6 +7,8 @@ extends Node
 ## [br][br]
 ## Additional signals can be found on [member AP.conn].
 
+static var Archipelago: AP
+
 ## The game name to connect to. Empty string for [code]TextOnly[/code] / [code]Tracker[/code] /
 ## [code]HintGame[/code] clients.
 @export var AP_GAME_NAME := ""
@@ -1468,6 +1470,9 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 		
 		cmd_manager.setup_debug_commands()
 
+func _enter_tree() -> void:
+	if not Archipelago:
+		Archipelago = self
 
 func _init():
 	init_command_manager(true)

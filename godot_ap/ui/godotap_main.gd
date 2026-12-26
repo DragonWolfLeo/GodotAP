@@ -2,7 +2,17 @@ class_name GodotAPMain extends ColorRect
 ## Directly opens the CommonClient Console in the current SceneTree
 ## Used for standalone client applications
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 func _ready():
+	setup.call_deferred()
+
+func setup():
+	# Create Archipelago scene
+	get_tree().root.add_child(AP.instantiate_AP())
+
 	if OS.is_debug_build():
 		Archipelago.cmd_manager.debug_hidden = false
 

@@ -3,6 +3,10 @@ class_name NetworkItem
 ##
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkitem
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 ## The item's ID.
 var id: int
 ## The ID of this item's location.

@@ -5,6 +5,10 @@ class_name ConnectionInfo
 ## As each connection is a new object, any connections to signals of this class will automatically 
 ## be cleaned up upon disconnecting.
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 # Variables / data
 ## The server's Archipelago version.
 var serv_version: Version 

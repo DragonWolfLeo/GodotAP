@@ -3,6 +3,10 @@ class_name NetworkPlayer
 ##
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkplayer
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 ## The ID of the team that the player is on.
 var team: int
 ## The player's slot number.

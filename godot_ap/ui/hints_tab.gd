@@ -1,5 +1,9 @@
 class_name HintsTab extends MarginContainer
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 @export_range(0.0, 20.0, 0.5, "or_greater") var hint_vertical_separation: int = 15
 @onready var hint_console: BaseConsole = $Console.console
 

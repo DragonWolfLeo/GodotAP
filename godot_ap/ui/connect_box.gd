@@ -1,5 +1,9 @@
 extends GridContainer
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 @onready var ipbox: LineEdit = $IP_Box
 @onready var portbox: LineEdit = $Port_Box
 @onready var slotbox: LineEdit = $Slot_Box

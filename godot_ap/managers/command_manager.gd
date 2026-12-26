@@ -1,6 +1,10 @@
 class_name CommandManager 
 ## Manages available commands for an archipelago session
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 ## Emits a signal when [member debug_hidden] is changed.
 signal debug_toggled(disabled: bool)
 

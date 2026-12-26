@@ -1,5 +1,9 @@
 class_name ThemeManager extends MarginContainer
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 signal update_theme(new_theme: Theme)
 
 @export var themes: Array[ThemeBox]

@@ -1,5 +1,9 @@
 @tool class_name BaseConsole extends Control
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 @export_group("Nodes")
 @export var scroll_cont: ScrollContainer
 @export var parts_cont: VBoxContainer

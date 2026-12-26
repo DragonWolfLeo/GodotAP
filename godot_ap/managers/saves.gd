@@ -6,6 +6,10 @@ extends Node
 ## saved to disk, extend this class and override [method make_save_file] to return a subclass of
 ## [SaveFile] with the desired extra information.
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 ## Header for save files.
 @export var SAVE_HEADER: String = "GodotAP_Save_File"
 

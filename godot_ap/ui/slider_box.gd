@@ -1,5 +1,9 @@
 class_name SliderBox extends MarginContainer
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 @export var total_slide_dur: float = 0.5
 @onready var row: HBoxContainer = $Row
 @onready var handle: Control = $Row/Handle

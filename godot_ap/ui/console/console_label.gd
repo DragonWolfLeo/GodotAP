@@ -1,5 +1,9 @@
 @tool class_name ConsoleLabel extends Label
 
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 static var _scene: PackedScene = null:
 	get():
 		if _scene == null:

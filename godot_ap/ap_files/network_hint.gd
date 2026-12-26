@@ -3,6 +3,10 @@ class_name NetworkHint
 ##
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#hint
  
+# Migrate Autoload
+static var Archipelago: AP:
+	get: return AP.Archipelago
+
 ## Priority information for the hint.
 enum Status {
 	## No priority specified
