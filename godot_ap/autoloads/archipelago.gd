@@ -1147,7 +1147,12 @@ func load_console(console_scene: Node, as_child := true) -> bool:
 func open_console() -> void:
 	if output_console:
 		return
-	load_console(load("%s/ui/ap_console_window.tscn" % get_folder_base()).instantiate())
+	var console: Node = load("%s/ui/ap_console_window.tscn" % get_folder_base()).instantiate()
+	load_console(console)
+	await console.tree_entered
+	if console is Window:
+		if not console.visible:
+			console.popup_centered()
 
 
 ## Closes the currently attached console.
