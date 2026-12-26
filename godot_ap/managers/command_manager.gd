@@ -1,10 +1,10 @@
 ## Manages available commands for an archipelago session
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const CommandManager := AP.CommandManager
-const ConsoleCommand := AP.ConsoleCommand
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const CommandManager := _AP.CommandManager
+const ConsoleCommand := _AP.ConsoleCommand
 
 ## Emits a signal when [member debug_hidden] is changed.
 signal debug_toggled(disabled: bool)
@@ -106,7 +106,7 @@ func call_cmd(msg: String) -> void:
 	if cmd and cmd.call_proc:
 		if cmd.is_disabled():
 			console.writer.add_text("Command '%s' is disabled!" % cmd.text, "",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 		else:
 			cmd.call_proc.call(self, cmd, msg)
 	else:
@@ -158,7 +158,7 @@ func setup_basic_commands() -> void:
 			var folder_writer = writer.add_foldable_container("[ COMMAND HELP ]",
 				"Commands shown may vary based on various conditions, such as if you are" +
 				" connected to an Archipelago server or not.",
-				AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+				_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			folder_writer.add_header_spacing()
 			for cmd in mgr.get_commands().filter(func(cmd):
 					return not (cmd.is_disabled() or cmd.is_debug())):
@@ -175,7 +175,7 @@ func setup_basic_commands() -> void:
 	register_command(ConsoleCommand.new("/clr_hist")
 		.add_help("", "Clears the command history")
 		.set_call(func(_mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
-			AP.archipelago.output_console_container.typing_bar.history_clear()))
+			_AP.archipelago.output_console_container.typing_bar.history_clear()))
 
 
 ## Set up the [ConsoleCommand]s that will only be available when debug mode is enabled.
@@ -190,7 +190,7 @@ func setup_debug_commands() -> void:
 		.set_call(func(mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
 			mgr.console.writer.add_header_spacing()
 			mgr.console.writer.add_text("Debug Help:", "",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			for cmd in mgr.get_commands().filter(func(cmd):
 				return not cmd.is_disabled() and cmd.is_debug()):
 				cmd.output_helptext(mgr.console)
@@ -202,10 +202,10 @@ func setup_debug_commands() -> void:
 			mgr.console.writer.add_header_spacing()
 			if debug_hidden:
 				mgr.console.writer.add_text("Debug mode disabled", "",
-						AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+						_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			else:
 				mgr.console.writer.add_text(
 						"Debug mode enabled. Use '/db_help' for debug commands.",
 						"",
-						AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+						_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			mgr.console.writer.add_header_spacing()))

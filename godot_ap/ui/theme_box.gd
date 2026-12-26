@@ -1,12 +1,12 @@
 extends CheckBox
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 
 signal set_theme(path: String)
 @export var target_theme_path: String:
 	get():
-		target_theme_path = target_theme_path.replace("res://godot_ap", AP.get_folder_base())
+		target_theme_path = target_theme_path.replace("res://godot_ap", _AP.get_folder_base())
 		return target_theme_path
 
 func _ready() -> void:

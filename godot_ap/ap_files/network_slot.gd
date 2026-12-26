@@ -3,8 +3,8 @@
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkslot
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const NetworkSlot := AP.NetworkSlot
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const NetworkSlot := _AP.NetworkSlot
 
 ## The name of the slot.
 var name : String

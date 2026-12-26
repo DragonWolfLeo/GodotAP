@@ -1,9 +1,9 @@
 ## GodotAP connection & session save file.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APLock := AP.APLock
-const APCredentials := AP.APCredentials
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const APLock := _AP.APLock
+const APCredentials := _AP.APCredentials
 
 ## A room lock, preventing the save from connecting to the wrong room once locked.
 var aplock: APLock = APLock.new()

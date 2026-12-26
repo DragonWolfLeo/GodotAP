@@ -1,10 +1,10 @@
 ## Information about a console command.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const ConsoleCommand := AP.ConsoleCommand
-const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const ConsoleCommand := _AP.ConsoleCommand
+const ConsoleFoldableContainer := _AP.ConsoleFoldableContainer
 
 ## How deep the indentation is for help text display on the console.
 const HELPTEXT_INDENT = 20
@@ -134,32 +134,32 @@ func output_helptext(console: BaseConsole, target: Control = null) -> void:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_indented_container(HELPTEXT_INDENT).add_text(ht.text,
 					"",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			
 	elif target is ConsoleFoldableContainer:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			var vbox_writer := writer.add_indented_container(HELPTEXT_INDENT).add_vbox_container()
 			vbox_writer.add_text(ht.text,
 					"",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			vbox_writer.add_header_spacing(0)
 
 	elif target is Container:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			writer.add_indented_container(HELPTEXT_INDENT).add_text(ht.text,
 					"",
-					AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			writer.add_indented_container(-HELPTEXT_INDENT)
 
@@ -168,7 +168,7 @@ func output_helptext(console: BaseConsole, target: Control = null) -> void:
 func output_usage(console: BaseConsole) -> void:
 	console.add_text("Usage:\n%s" % get_helptext(),
 			"",
-			AP.ComplexColor.as_special(AP.SpecialColor.UI_MESSAGE))
+			_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 
 
 ## Returns [code]true[/code] if this command is currently disabled. Returns [code]false[/code]

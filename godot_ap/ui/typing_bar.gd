@@ -1,9 +1,9 @@
 @tool extends LineEdit
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const CommandManager := AP.CommandManager
-const StringBar := AP.StringBar
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const CommandManager := _AP.CommandManager
+const StringBar := _AP.StringBar
 
 @export var clear_text_on_send := true
 @export var store_history := true

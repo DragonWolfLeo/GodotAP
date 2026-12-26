@@ -1,9 +1,9 @@
 ## A multiworld location.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APLocation := AP.APLocation
-const NetworkHint := AP.NetworkHint
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const APLocation := _AP.APLocation
+const NetworkHint := _AP.NetworkHint
 
 ## The location's ID.
 var id: int
@@ -17,7 +17,7 @@ var hint_status: NetworkHint.Status
 static func make(locid: int) -> APLocation:
 	var ret := APLocation.new()
 	ret.id = locid
-	ret.name = AP.archipelago.conn.get_gamedata_for_player().get_loc_name(locid)
+	ret.name = _AP.archipelago.conn.get_gamedata_for_player().get_loc_name(locid)
 	return ret
 
 

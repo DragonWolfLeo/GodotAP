@@ -1,7 +1,7 @@
 @tool extends "res://godot_ap/ui/console/base_console.gd"
 
 # Migrate global classes
-const ConsoleRichTextLabel := AP.ConsoleRichTextLabel
+const ConsoleRichTextLabel := _AP.ConsoleRichTextLabel
 
 ## Number of lines to delete at a time
 @export var old_line_delete_chunk_size:int = 100:
@@ -51,7 +51,7 @@ class RichTextConsoleWriter extends ConsoleWriter:
 		return self
 	
 	## Print text into the console.
-	func add_text(text: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleWriter:
+	func add_text(text: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleWriter:
 		_prepare_print()
 		_current_text_part = text
 		if target_rich_text_label:
@@ -106,7 +106,7 @@ class RichTextConsoleWriter extends ConsoleWriter:
 		return super()
 
 	## Add foldable container into the console. Returns new ConsoleWriter with container as the new target.
-	func add_foldable_container(text: String, ttip := "", color := AP.ComplexColor.NIL) -> ConsoleWriter:
+	func add_foldable_container(text: String, ttip := "", color := _AP.ComplexColor.NIL) -> ConsoleWriter:
 		return add_container(ConsoleFoldableContainer.make(text, ttip, color))
 
 	## Add rich text label as a container into the console. Returns new ConsoleWriter with rich text label as the new target.

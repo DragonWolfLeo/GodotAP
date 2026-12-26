@@ -2,7 +2,7 @@ extends Node
 ## Configuration management for GodotAP.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 
 ## Emits when configuration is changed.
 @warning_ignore("unused_signal")
@@ -91,7 +91,7 @@ func _load_cfg(file: FileAccess) -> bool:
 		file.get_8() # old trackerpack vars
 	window_theme_path = file.get_pascal_string()
 	if window_theme_path.contains("godot_ap/"):
-		window_theme_path = AP.get_folder_base() + window_theme_path.get_slice("godot_ap", 1)
+		window_theme_path = _AP.get_folder_base() + window_theme_path.get_slice("godot_ap", 1)
 	if vers >= 1:
 		uuid = file.get_pascal_string()
 	return true

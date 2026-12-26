@@ -1,11 +1,11 @@
 @tool extends Label
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const ConsoleLabel := AP.ConsoleLabel
-const DataCache := AP.DataCache
-const NetworkPlayer := AP.NetworkPlayer
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const ConsoleLabel := _AP.ConsoleLabel
+const DataCache := _AP.DataCache
+const NetworkPlayer := _AP.NetworkPlayer
 
 static var _scene: PackedScene = null:
 	get():
@@ -14,10 +14,10 @@ static var _scene: PackedScene = null:
 		return _scene
 
 signal clicked(index: MouseButton)
-signal changed_rich_color(color: AP.RichColor)
+signal changed_rich_color(color: _AP.RichColor)
 
 func _get_color() -> Color:
-	return AP.get_rich_color(self, rich_color)
+	return _AP.get_rich_color(self, rich_color)
 
 var bold: bool = false :
 	set(val):
@@ -39,12 +39,12 @@ var wrapping: bool = true :
 		else:
 			size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		refresh_size()
-var rich_color := AP.RichColor.NIL : set = set_rich_color, get = get_rich_color
+var rich_color := _AP.RichColor.NIL : set = set_rich_color, get = get_rich_color
 var color_override := ""
 
-func get_rich_color() -> AP.RichColor:
+func get_rich_color() -> _AP.RichColor:
 	return rich_color
-func set_rich_color(c: AP.RichColor) -> void:
+func set_rich_color(c: _AP.RichColor) -> void:
 	rich_color = c
 	refresh_color()
 	changed_rich_color.emit(c)
@@ -59,7 +59,7 @@ func _ready() -> void:
 	refresh_size()
 func refresh_color() -> void:
 	if color_override.is_empty():
-		if rich_color == AP.RichColor.NIL:
+		if rich_color == _AP.RichColor.NIL:
 			if has_theme_color_override("font_color"):
 				remove_theme_color_override("font_color")
 				queue_redraw()
@@ -68,7 +68,7 @@ func refresh_color() -> void:
 			add_theme_color_override("font_color", _get_color())
 			queue_redraw()
 	else:
-		var c := AP.color_from_name(self, color_override)
+		var c := _AP.color_from_name(self, color_override)
 		if get_theme_color("font_color") != c:
 			add_theme_color_override("font_color", c)
 			queue_redraw()
@@ -92,19 +92,19 @@ static func make(txt: String, ttip := "") -> ConsoleLabel:
 	ret.set_content(txt, ttip)
 	return ret
 
-static func make_rich(txt: String, col: AP.RichColor, ttip := "") -> ConsoleLabel:
+static func make_rich(txt: String, col: _AP.RichColor, ttip := "") -> ConsoleLabel:
 	var ret := make(txt, ttip)
 	ret.rich_color = col
 	return ret
-static func make_special(txt: String, col: AP.SpecialColor, ttip := "") -> ConsoleLabel:
+static func make_special(txt: String, col: _AP.SpecialColor, ttip := "") -> ConsoleLabel:
 	var ret := make(txt, ttip)
-	ret.rich_color = AP.special_to_rich_color(col, ret.rich_color)
+	ret.rich_color = _AP.special_to_rich_color(col, ret.rich_color)
 	return ret
 static func make_custom(txt: String, col, ttip := "") -> ConsoleLabel:
 	var ret := make(txt, ttip)
 	ret.color_override = str(col)
 	return ret
-static func make_col(txt: String, col: AP.ComplexColor, ttip := "") -> ConsoleLabel:
+static func make_col(txt: String, col: _AP.ComplexColor, ttip := "") -> ConsoleLabel:
 	if col == null:
 		return make(txt, ttip)
 	if col.rich != null:
@@ -112,36 +112,36 @@ static func make_col(txt: String, col: AP.ComplexColor, ttip := "") -> ConsoleLa
 	if col.special != null:
 		return make_special(txt, col.special, ttip)
 	return make_custom(txt, col.plain, ttip)
-func set_color(col: AP.ComplexColor) -> void:
+func set_color(col: _AP.ComplexColor) -> void:
 	color_override = ""
 	if col.rich:
 		rich_color = col.rich
 	elif col.special:
-		rich_color = AP.special_to_rich_color(col.special)
+		rich_color = _AP.special_to_rich_color(col.special)
 	else:
 		color_override = str(col.plain)
 
-static func make_text(txt: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleLabel:
+static func make_text(txt: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleLabel:
 	return make_col(txt, col, ttip)
-static func make_c_text(txt: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleLabel:
+static func make_c_text(txt: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleLabel:
 	var part := make_text(txt, ttip, col)
 	part.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return part
 static func make_location(id: int, data: DataCache) -> ConsoleLabel:
-	return make_text(data.get_loc_name(id), "", AP.ComplexColor.as_special(AP.SpecialColor.LOCATION))
+	return make_text(data.get_loc_name(id), "", _AP.ComplexColor.as_special(_AP.SpecialColor.LOCATION))
 static func make_item(id: int, flags: int, data: DataCache) -> ConsoleLabel:
-	var ttip = "Type: %s" % AP.get_item_classification(flags)
-	var color := AP.ComplexColor.as_special(AP.get_item_class_color(flags))
+	var ttip = "Type: %s" % _AP.get_item_classification(flags)
+	var color := _AP.ComplexColor.as_special(_AP.get_item_class_color(flags))
 	return make_text(data.get_item_name(id), ttip, color)
 
 static func make_player(id: int) -> ConsoleLabel:
-	var player: NetworkPlayer = AP.archipelago.conn.get_player(id)
-	var ttip = "Game: %s" % AP.archipelago.conn.get_slot(id).game
+	var player: NetworkPlayer = _AP.archipelago.conn.get_player(id)
+	var ttip = "Game: %s" % _AP.archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (AP.SpecialColor.OWN_PLAYER if id == AP.archipelago.conn.player_id else
-		AP.SpecialColor.ANY_PLAYER)
-	return make_text(player.name, ttip, AP.ComplexColor.as_special(color))
+	var color := (_AP.SpecialColor.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
+		_AP.SpecialColor.ANY_PLAYER)
+	return make_text(player.name, ttip, _AP.ComplexColor.as_special(color))
 
 var __theme_changing: bool = false
 func _notification(what: int) -> void:

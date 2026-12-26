@@ -3,10 +3,10 @@
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#hint
  
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := AP.ConsoleLabel
-const NetworkHint := AP.NetworkHint
-const NetworkItem := AP.NetworkItem
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleLabel := _AP.ConsoleLabel
+const NetworkHint := _AP.NetworkHint
+const NetworkItem := _AP.NetworkItem
 
 ## Priority information for the hint.
 enum Status {
@@ -33,14 +33,14 @@ static var status_names: Dictionary[Status, String] = {
 	Status.PRIORITY: "Priority",
 	Status.NOT_FOUND: "Not Found",
 }
-## A mapping of [enum Status] to [enum AP.RichColor] for display purposes.
-static var status_colors: Dictionary[Status, AP.RichColor] = {
-	Status.FOUND: AP.RichColor.GREEN,
-	Status.UNSPECIFIED: AP.RichColor.NIL,
-	Status.NON_PRIORITY: AP.RichColor.SLATEBLUE,
-	Status.AVOID: AP.RichColor.SALMON,
-	Status.PRIORITY: AP.RichColor.PLUM,
-	Status.NOT_FOUND: AP.RichColor.RED,
+## A mapping of [enum Status] to [enum _AP.RichColor] for display purposes.
+static var status_colors: Dictionary[Status, _AP.RichColor] = {
+	Status.FOUND: _AP.RichColor.GREEN,
+	Status.UNSPECIFIED: _AP.RichColor.NIL,
+	Status.NON_PRIORITY: _AP.RichColor.SLATEBLUE,
+	Status.AVOID: _AP.RichColor.SALMON,
+	Status.PRIORITY: _AP.RichColor.PLUM,
+	Status.NOT_FOUND: _AP.RichColor.RED,
 }
 
 ## The item that has been hinted.
@@ -79,24 +79,24 @@ func make_status() -> ConsoleLabel:
 ## Create a label displaying the given [enum Status] value.
 static func make_hint_status(targ_status: Status) -> ConsoleLabel:
 	var txt = NetworkHint.status_names.get(targ_status, "Unknown")
-	var color: AP.RichColor = NetworkHint.status_colors.get(targ_status, AP.RichColor.RED)
-	return ConsoleLabel.make_text(txt, "", AP.ComplexColor.as_rich(color))
+	var color: _AP.RichColor = NetworkHint.status_colors.get(targ_status, _AP.RichColor.RED)
+	return ConsoleLabel.make_text(txt, "", _AP.ComplexColor.as_rich(color))
 
 
 ## Update label [param part] to display a different [enum Status].
 static func update_hint_status(targ_status: Status, part: ConsoleLabel):
 	part.text = NetworkHint.status_names.get(targ_status, "Unknown")
-	part.rich_color = NetworkHint.status_colors.get(targ_status, AP.RichColor.RED)
+	part.rich_color = NetworkHint.status_colors.get(targ_status, _AP.RichColor.RED)
 
 
 ## Create a plain text description of this hint.
 func as_plain_string() -> String:
 	return "%s %s '%s' (%s) for %s at '%s'" % [
-		AP.archipelago.conn.get_player_name(item.src_player_id),
+		_AP.archipelago.conn.get_player_name(item.src_player_id),
 		"found" if status == Status.FOUND else "will find",
 		item.get_name(), item.get_classification(),
-		AP.archipelago.conn.get_player_name(item.dest_player_id),
-		AP.archipelago.conn.get_gamedata_for_player(item.src_player_id).get_loc_name(item.loc_id)
+		_AP.archipelago.conn.get_player_name(item.dest_player_id),
+		_AP.archipelago.conn.get_gamedata_for_player(item.src_player_id).get_loc_name(item.loc_id)
 	]
 
 func _to_string():

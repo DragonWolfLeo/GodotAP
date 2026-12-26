@@ -1,6 +1,6 @@
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const Util := AP.Util
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const Util := _AP.Util
 
 const MOUSE_OFFSET := Vector2(0,-2)
 const GAMMA = 0.0001

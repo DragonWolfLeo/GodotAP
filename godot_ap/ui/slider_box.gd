@@ -1,8 +1,8 @@
 extends MarginContainer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const CustomLabel := AP.CustomLabel
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const CustomLabel := _AP.CustomLabel
 
 @export var total_slide_dur: float = 0.5
 @onready var row: HBoxContainer = $Row
@@ -25,17 +25,17 @@ func _ready():
 	row.reset_size()
 	custom_minimum_size = Vector2.ZERO
 	reset_size()
-	AP.archipelago.connected.connect(func(_conn, _json):
+	_AP.archipelago.connected.connect(func(_conn, _json):
 		connect_btn.disabled = true
 		disconnect_btn.disabled = false
-		if AP.archipelago.AP_CONSOLE_CONNECTION_AUTO:
+		if _AP.archipelago.AP_CONSOLE_CONNECTION_AUTO:
 			slide_to(false))
-	AP.archipelago.disconnected.connect(func():
+	_AP.archipelago.disconnected.connect(func():
 		connect_btn.disabled = false
 		disconnect_btn.disabled = true
-		if AP.archipelago.AP_CONSOLE_CONNECTION_AUTO:
+		if _AP.archipelago.AP_CONSOLE_CONNECTION_AUTO:
 			slide_to(true))
-	if AP.archipelago.AP_CONSOLE_CONNECTION_AUTO or AP.archipelago.AP_CONSOLE_CONNECTION_OPEN:
+	if _AP.archipelago.AP_CONSOLE_CONNECTION_AUTO or _AP.archipelago.AP_CONSOLE_CONNECTION_OPEN:
 		is_open = true
 	_set_open_x(0 if is_open else (box.size.x as int))
 

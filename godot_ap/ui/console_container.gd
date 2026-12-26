@@ -1,9 +1,9 @@
 @tool extends VBoxContainer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const TypingBar := AP.TypingBar
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const TypingBar := _AP.TypingBar
 
 @export_group("Nodes")
 @export var console_cont: Container

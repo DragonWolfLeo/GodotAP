@@ -5,10 +5,10 @@ extends Node
 ## Access non-static members via the [code]Archipelago[/code] autoload,
 ## which should be loaded as [code]godot_ap/autoloads/archipelago.tscn[/code].
 ## [br][br]
-## Additional signals can be found on [member AP.conn].
+## Additional signals can be found on [member _AP.conn].
 
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var archipelago: AP
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+static var archipelago: _AP
 const BaseConsole := preload("res://godot_ap/ui/console/base_console.gd")
 const CommandManager := preload("res://godot_ap/managers/command_manager.gd")
 const APConfigManager := preload("res://godot_ap/managers/configs.gd")
@@ -102,7 +102,7 @@ const Version := preload("res://godot_ap/ap_files/version.gd")
 @onready var hang_clock: Timer = $HangTimer
 
 #region Connection packets
-# See `ConnectionInfo` (AP.archipelago.conn) for more signals
+# See `ConnectionInfo` (_AP.archipelago.conn) for more signals
 ## Emitted before connection is attempted.
 signal preconnect
 ## Emitted when [code]RoomInfo[/code] is received.
@@ -118,18 +118,18 @@ signal disconnected
 #endregion
 
 #region Other signals
-## Signals when [member AP.status] changes.
+## Signals when [member _AP.status] changes.
 signal status_updated
 ## Signals when all required datapacks have finished loading.
 signal all_datapacks_loaded
 ## Emitted when a location should be cleared/deleted from the world,
 ## as it has already been collected.
 signal remove_location(loc_id: int)
-## Emitted when [member AP.AP_GAME_TAGS] is updated.
+## Emitted when [member _AP.AP_GAME_TAGS] is updated.
 signal on_tag_change
 ## Emitted when an output console is attached.
 signal on_attach_console
-## Signals when [member AP.archipelago.creds] changes. 
+## Signals when [member _AP.archipelago.creds] changes. 
 signal creds_updated(creds: APCredentials)
 # Debug purposes
 @warning_ignore("unused_signal")
@@ -140,7 +140,7 @@ signal _logged_message(msg: String)
 #region COLORS
 ## Represents a color in one of multiple formats.
 class ComplexColor:
-	## The [enum AP.RichColor] or [code]null[/code].
+	## The [enum _AP.RichColor] or [code]null[/code].
 	var rich :
 		set(val):
 			if val is RichColor:
@@ -148,7 +148,7 @@ class ComplexColor:
 				special = null
 				plain = null
 			else: rich = null
-	## The [enum AP.SpecialColor] or [code]null[/code].
+	## The [enum _AP.SpecialColor] or [code]null[/code].
 	var special :
 		set(val):
 			if val is SpecialColor:
@@ -169,14 +169,14 @@ class ComplexColor:
 			else: plain = null
 	
 	
-	## Construct a complex color representing a [enum AP.RichColor] value.
+	## Construct a complex color representing a [enum _AP.RichColor] value.
 	static func as_rich(color: RichColor) -> ComplexColor:
 		var ret := ComplexColor.new()
 		ret.rich = color
 		return ret
 
 
-	## Construct a complex color representing a [enum AP.SpecialColor] value.
+	## Construct a complex color representing a [enum _AP.SpecialColor] value.
 	static func as_special(color: SpecialColor) -> ComplexColor:
 		var ret := ComplexColor.new()
 		ret.special = color
@@ -201,26 +201,26 @@ class ComplexColor:
 	## [param node] is needed, as the representation can depend on the node's [Theme].
 	func calculate(node: Control) -> Color:
 		if rich:
-			return AP.get_rich_color(node, rich)
+			return _AP.get_rich_color(node, rich)
 		if special is SpecialColor:
-			return AP.get_special_color(node, special)
-		return AP.color_from_name(node, plain if plain is String else "nil")
+			return _AP.get_special_color(node, special)
+		return _AP.color_from_name(node, plain if plain is String else "nil")
 		
 		
 	## A default value.
-	static var NIL := as_rich(AP.RichColor.NIL)
+	static var NIL := as_rich(_AP.RichColor.NIL)
 
 
 ## Constants representing colors used by the AP console (as color names)
-## Used with [AP.ComplexColor] or [method AP.get_rich_color].
+## Used with [_AP.ComplexColor] or [method _AP.get_rich_color].
 enum RichColor {
 	NIL, RED, GREEN, YELLOW, BLUE,
 	MAGENTA, CYAN, WHITE, BLACK, SLATEBLUE,
 	PLUM, SALMON, ORANGE, GOLD,
 }
 ## Constants representing colors used by the AP console (as use purposes)
-## Each of these translates to a [enum RichColor] via the [member AP.special_colors] dictionary.
-## Used with [AP.ComplexColor] or [method AP.get_special_color].
+## Each of these translates to a [enum RichColor] via the [member _AP.special_colors] dictionary.
+## Used with [_AP.ComplexColor] or [method _AP.get_special_color].
 enum SpecialColor {
 	ANY_PLAYER, OWN_PLAYER, ITEM_PROG, ITEM, ITEM_USEFUL, ITEM_TRAP, ITEM_PROGUSEFUL,
 	LOCATION, UI_MESSAGE, DEBUG,
@@ -248,7 +248,7 @@ static func is_rich_color_name(s: String) -> bool:
 	return RichColor.keys().map(func(c): return str(c).to_lower()).has(s)
 
 
-## Gets a [enum RichColor] from [param s]. [member AP.ComplexColor.NIL] is returned if the string is
+## Gets a [enum RichColor] from [param s]. [member _AP.ComplexColor.NIL] is returned if the string is
 ## invalid.
 static func rich_color_from_name(s: String) -> RichColor:
 	var ind: int = RichColor.keys().map(func(c): return str(c).to_lower()).find(s)
@@ -403,7 +403,7 @@ func is_not_connected() -> bool:
 	return status != APStatus.PLAYING
 
 
-# Label in the [member AP.output_console] displaying the messages from [signal connect_step]
+# Label in the [member _AP.output_console] displaying the messages from [signal connect_step]
 var _connecting_part: Label 
 # Connection attempt counter
 var _connect_attempts := 1
@@ -433,7 +433,7 @@ func ap_reconnect() -> void:
 func ap_connect(room_ip: String, room_port: String, slot_name: String, room_pwd := "") -> void:
 	if status != APStatus.DISCONNECTED:
 		ap_disconnect() # Do it here so the ip/port/slot are correct in the disconnect message
-	AP.open_logger()
+	_AP.open_logger()
 	creds.update(room_ip, room_port, slot_name, room_pwd)
 	ap_reconnect()
 
@@ -449,7 +449,7 @@ func ap_disconnect() -> void:
 	_socket.close()
 	if hang_clock and hang_clock.is_inside_tree():
 		hang_clock.start(hang_clock.wait_time)
-	AP.close_logger()
+	_AP.close_logger()
 	if output_console:
 		var part := output_console.writer.add_text("Disconnecting...",
 				"%s:%s %s" % [creds.ip, creds.port, creds.slot],
@@ -460,7 +460,7 @@ func ap_disconnect() -> void:
 			part.text = "Disconnected from AP."
 
 
-## Forcibly disconnect. Use [method AP.ap_disconnect] to disconnect normally if possible.
+## Forcibly disconnect. Use [method _AP.ap_disconnect] to disconnect normally if possible.
 func force_disconnect() -> void:
 	if status == APStatus.DISCONNECTED: return
 	_socket.close()
@@ -479,7 +479,7 @@ func force_disconnect() -> void:
 					all_datapacks_loaded.disconnect(caller)
 
 
-# Create a websocket and assign it to [member AP._socket]
+# Create a websocket and assign it to [member _AP._socket]
 func _create_socket() -> void:
 	const BYTE_PER_MB := 1000000
 	_socket = WebSocketPeer.new()
@@ -513,8 +513,8 @@ static func _log(s: String) -> void:
 			logging_file.flush() # Ensure logs are immediately flushed in case of crash
 	var msg: String = "[AP] %s" % s
 	print(msg)
-	if AP.archipelago:
-		AP.archipelago._logged_message.emit(msg)
+	if _AP.archipelago:
+		_AP.archipelago._logged_message.emit(msg)
 
 
 ## Logs a message to the GodotAP log.
@@ -524,13 +524,13 @@ static func log(s: Variant) -> void:
 
 ## Logs a warning to the GodotAP log and Godot warning console.
 static func warn(s: Variant) -> void:
-	AP.log("[WARN] %s" % str(s))
+	_AP.log("[WARN] %s" % str(s))
 	push_warning(s)
 
 
 ## Logs an error to the GodotAP log and Godot error console.
 static func error(s: Variant) -> void:
-	AP.log("[ERROR] %s" % str(s))
+	_AP.log("[ERROR] %s" % str(s))
 	push_error(s)
 
 
@@ -538,28 +538,28 @@ static func error(s: Variant) -> void:
 func comm_log(pref: String, s: Variant) -> void:
 	if not AP_LOG_COMMUNICATION:
 		return
-	AP.log("[%s] %s" % [pref,str(s)])
+	_AP.log("[%s] %s" % [pref,str(s)])
 
 
 ## Logs a message to the GodotAP log, but only in a Debug build.
 static func dblog(s: Variant) -> void:
 	if not OS.is_debug_build():
 		return
-	AP.log(s)
+	_AP.log(s)
 
 
 ## Logs a warning to the GodotAP log and Godot warning console, but only in a Debug build.
 static func dbwarn(s: Variant) -> void:
 	if not OS.is_debug_build():
 		return
-	AP.warn(s)
+	_AP.warn(s)
 
 
 ## Logs an error to the GodotAP log and Godot error console, but only in a Debug build.
 static func dberror(s: Variant) -> void:
 	if not OS.is_debug_build():
 		return
-	AP.error(s)
+	_AP.error(s)
 #endregion
 
 
@@ -585,7 +585,7 @@ func _poll() -> void:
 					if err:
 						if _connect_attempts >= 50:
 							status = APStatus.DISCONNECTING
-							AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
+							_AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
 							if output_console and _connecting_part:
 								_connecting_part.text = "Connection Failed!"
 								_connecting_part.tooltip_text += "\nFailed connecting too many " + \
@@ -593,7 +593,7 @@ func _poll() -> void:
 										"or '/reconnect' to try again."
 								_connecting_part = null
 						else:
-							AP.log("Connection to '%s' failed! Retrying (%d)" % \
+							_AP.log("Connection to '%s' failed! Retrying (%d)" % \
 									[get_url(), _connect_attempts])
 							_wss = not _wss
 							if _wss:
@@ -608,13 +608,13 @@ func _poll() -> void:
 					_socket.poll()
 					_socket_state = _socket.get_ready_state()
 					if _socket_state == WebSocketPeer.STATE_OPEN:
-						AP.log("Connected to '%s'!" % get_url())
+						_AP.log("Connected to '%s'!" % get_url())
 						status = APStatus.CONNECTING
 					elif _socket_state != WebSocketPeer.STATE_CONNECTING:
 						if _connect_attempts >= 50:
 							_socket.close()
 							status = APStatus.DISCONNECTING
-							AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
+							_AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
 							if output_console and _connecting_part:
 								_connecting_part.text = "Connection Failed!"
 								_connecting_part.tooltip_text += "\nFailed connecting too many " + \
@@ -622,7 +622,7 @@ func _poll() -> void:
 										"or '/reconnect' to try again."
 								_connecting_part = null
 						else:
-							AP.log("Connection to '%s' failed! Retrying (%d)" % \
+							_AP.log("Connection to '%s' failed! Retrying (%d)" % \
 									[get_url(), _connect_attempts])
 							_wss = not _wss
 							if _wss:
@@ -643,7 +643,7 @@ func _poll() -> void:
 					status = APStatus.DISCONNECTED
 					disconnected.emit()
 				else:
-					AP.log("Accidental disconnection; reconnecting!")
+					_AP.log("Accidental disconnection; reconnecting!")
 					ap_reconnect()
 					
 			WebSocketPeer.STATE_OPEN: # Running; handle communication
@@ -670,7 +670,7 @@ func send_command(cmdname: String, args: Dictionary) -> void:
 ## Sends an array of dictionaries as a packet of commands to the server.
 func send_packet(obj: Array) -> void:
 	var s := JSON.stringify(obj)
-	AP.archipelago.comm_log("SEND", s)
+	_AP.archipelago.comm_log("SEND", s)
 	_socket.send_text(s)
 
 
@@ -711,7 +711,7 @@ func _handle_command(json: Dictionary) -> void:
 				_connecting_part.text = "Connection Refused!"
 				_connecting_part.tooltip_text += "\nERROR(S): " + err_str
 				_connecting_part = null
-			AP.log("Connection errors: %s" % err_str)
+			_AP.log("Connection errors: %s" % err_str)
 			connect_step.emit("ERR: %s" % err_str)
 			connectionrefused.emit(conn, json)
 			ap_disconnect()
@@ -772,7 +772,7 @@ func _handle_command(json: Dictionary) -> void:
 			_preparse_json(json)
 			var s: String = (output_console.printjson_command(json) if output_console
 				else BaseConsole.printjson_out_str(json["data"]))
-			AP.log("[PRINT] %s" % s)
+			_AP.log("[PRINT] %s" % s)
 			printjson.emit(json, s)
 			
 		"DataPackage":
@@ -851,14 +851,14 @@ func _handle_command(json: Dictionary) -> void:
 			conn.setreply.emit(json)
 			
 		"InvalidPacket":
-			AP.log("[INVALID PACKET] Error with %s of command '%s' (%s)" % [
+			_AP.log("[INVALID PACKET] Error with %s of command '%s' (%s)" % [
 						json["type"],
 						json.get("original_cmd", "?"),
 						json["text"],
 					])
 			
 		_:
-			AP.log("[UNHANDLED PACKET TYPE] %s" % str(json))
+			_AP.log("[UNHANDLED PACKET TYPE] %s" % str(json))
 
 
 #region DATAPACKS
@@ -908,7 +908,7 @@ func _handle_datapack(game: String, data: Dictionary) -> void:
 	data_file.close()
 
 
-# Request the next required datapack in [member AP._datapack_pending].
+# Request the next required datapack in [member _AP._datapack_pending].
 func _send_datapack_request() -> void:
 	if _datapack_pending:
 		var game = _datapack_pending.pop_front()
@@ -1014,7 +1014,7 @@ func _receive_item(index: int, item: NetworkItem) -> bool:
 	conn.obtained_item.emit(item)
 
 	if AP_LOG_RECIEVED:
-		AP.log(msg)
+		_AP.log(msg)
 
 	if conn.received_items.size() == index:
 		conn.received_items.append(item)
@@ -1114,7 +1114,7 @@ func _exit_tree():
 
 func _notification(what):
 	if what == NOTIFICATION_PREDELETE:
-		AP.close_logger()
+		_AP.close_logger()
 
 
 #region CONSOLE
@@ -1359,7 +1359,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 							for flags in flag_options.keys():
 								grid_writer.add_item(iid, flags, data)
 								grid_writer.add_text("x%d" % flag_options[flags], "",
-												AP.ComplexColor.as_special(AP.get_item_class_color(flags)))
+												_AP.ComplexColor.as_special(_AP.get_item_class_color(flags)))
 						else:
 							grid_writer.add_text(itm_name, "Item %d" % iid)
 							if found_second_column:
@@ -1367,7 +1367,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			elif filt:
 				grid_writer.add_text(
 					"No%s items found!" % (" matching" if filt else ""), filt_ttip, 
-					ComplexColor.as_rich(AP.RichColor.SALMON))
+					ComplexColor.as_rich(_AP.RichColor.SALMON))
 			mgr.console.writer.add_header_spacing()
 			))
 			
@@ -1498,14 +1498,14 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 							ComplexColor.as_special(SpecialColor.UI_MESSAGE)
 							)
 					folder_writer.target.fold(false)
-					folder_writer.add_json(AP.archipelago.conn.slot_data, 25)
+					folder_writer.add_json(_AP.archipelago.conn.slot_data, 25)
 					))
 		
 		cmd_manager.setup_debug_commands()
 
 func _enter_tree() -> void:
-	if not AP.archipelago:
-		AP.archipelago = self
+	if not _AP.archipelago:
+		_AP.archipelago = self
 
 func _init():
 	init_command_manager(true)
@@ -1546,7 +1546,7 @@ enum ItemClassification {
 ## Converts a set of [enum ItemClassification] flags to a [enum SpecialColor].
 static func get_item_class_color(flags: int) -> SpecialColor:
 	if flags & ItemClassification.PROG:
-		if AP.archipelago.AP_ENABLE_PROGUSEFUL and (flags & ItemClassification.USEFUL):
+		if _AP.archipelago.AP_ENABLE_PROGUSEFUL and (flags & ItemClassification.USEFUL):
 			return SpecialColor.ITEM_PROGUSEFUL
 		else:
 			return SpecialColor.ITEM_PROG
@@ -1581,7 +1581,7 @@ static func get_item_classification(flags: int) -> String:
 ## This way, the folder can be inside another folder, such as addons 
 ## (would then return [code]"res://addons/godot_ap"[/code])
 static func get_folder_base() -> String:
-	return (AP as GDScript).resource_path.get_base_dir().get_base_dir()
+	return (_AP as GDScript).resource_path.get_base_dir().get_base_dir()
 
 # no-op
 func _cmd_nil(_msg: String):

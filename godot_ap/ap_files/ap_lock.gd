@@ -1,8 +1,8 @@
 ## Data unique to a room connection, locking a save to only connect to the same room.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConnectionInfo := AP.ConnectionInfo
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConnectionInfo := _AP.ConnectionInfo
 
 ## Whether or not the lock is valid.
 var valid: bool = false

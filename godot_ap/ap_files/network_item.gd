@@ -3,10 +3,10 @@
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkitem
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := AP.ConsoleLabel
-const DataCache := AP.DataCache
-const NetworkItem := AP.NetworkItem
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleLabel := _AP.ConsoleLabel
+const DataCache := _AP.DataCache
+const NetworkItem := _AP.NetworkItem
 
 ## The item's ID.
 var id: int
@@ -16,18 +16,18 @@ var loc_id: int
 var src_player_id: int
 ## The ID of the player who will receive this item.
 var dest_player_id: int
-## Combination of bit flags with information about the item. See [enum AP.ItemClassification] for
+## Combination of bit flags with information about the item. See [enum _AP.ItemClassification] for
 ## more information.
 var flags: int
 ## The data cache of the receiver of the item's game.
 var dest_gamedata: DataCache :
 	get:
-		return AP.archipelago.conn.get_gamedata_for_player(dest_player_id)
+		return _AP.archipelago.conn.get_gamedata_for_player(dest_player_id)
 
 
 ## Get a text description of this item's [member flags].
 func get_classification() -> String:
-	return AP.get_item_classification(flags)
+	return _AP.get_item_classification(flags)
 
 
 ## Deserialize item information. If [param recv] is [code]true[/code], the 
@@ -39,8 +39,8 @@ static func from(json: Dictionary, recv: bool) -> NetworkItem:
 	var v := NetworkItem.new()
 	v.id = json["item"]
 	v.loc_id = json["location"]
-	v.src_player_id = json["player"] if recv else AP.archipelago.conn.player_id
-	v.dest_player_id = AP.archipelago.conn.player_id if recv else json["player"]
+	v.src_player_id = json["player"] if recv else _AP.archipelago.conn.player_id
+	v.dest_player_id = _AP.archipelago.conn.player_id if recv else json["player"]
 	v.flags = json["flags"]
 	return v
 
@@ -67,7 +67,7 @@ func is_local() -> bool:
 ## Returns [code]true[/code] if the item is a progression item. Returns [code]false[/code] if it
 ## isn't.
 func is_prog() -> bool:
-	return flags & AP.ItemClassification.PROG
+	return flags & _AP.ItemClassification.PROG
 
 
 ## Get the name of the item.

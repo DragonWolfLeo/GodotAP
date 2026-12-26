@@ -6,11 +6,11 @@ extends Node
 ## [SaveFile] with the desired extra information.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APSaveManager := AP.APSaveManager
-const CommandManager := AP.CommandManager
-const ConsoleCommand := AP.ConsoleCommand
-const SaveFile := AP.SaveFile
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const APSaveManager := _AP.APSaveManager
+const CommandManager := _AP.CommandManager
+const ConsoleCommand := _AP.ConsoleCommand
+const SaveFile := _AP.SaveFile
 
 ## Header for save files.
 @export var SAVE_HEADER: String = "GodotAP_Save_File"
@@ -34,7 +34,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	if OS.is_debug_build(): # Debug commands for forcibly saving/loading via console
-		AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/save").debug()
+		_AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/save").debug()
 			.add_help("[num]", "Saves the save file, optionally to a different-numbered slot. num >= 0.")
 			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -49,7 +49,7 @@ func _ready() -> void:
 				else:
 					write_save(int(command_args[1]))))
 		
-		AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/delsave").debug()
+		_AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/delsave").debug()
 			.add_help("num", "Deletes the specified save file. num >= 0.")
 			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -62,7 +62,7 @@ func _ready() -> void:
 				else:
 					delete_save(int(command_args[1]))))
 		
-		AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/loadsave").debug()
+		_AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/loadsave").debug()
 			.add_help("num", "Loads the specified save file. num >= 0.")
 			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -73,14 +73,14 @@ func _ready() -> void:
 				):
 					cmd.output_usage(mgr.console)
 				else:
-					var is_conn: bool = AP.archipelago.status != AP.APStatus.DISCONNECTED
+					var is_conn: bool = _AP.archipelago.status != _AP.APStatus.DISCONNECTED
 					if is_conn:
-						AP.archipelago.ap_disconnect()
-						while AP.archipelago.status != AP.APStatus.DISCONNECTED:
-							await AP.archipelago.status_updated
+						_AP.archipelago.ap_disconnect()
+						while _AP.archipelago.status != _AP.APStatus.DISCONNECTED:
+							await _AP.archipelago.status_updated
 					read_save(int(command_args[1]))
 					if is_conn:
-						AP.archipelago.ap_reconnect_to_save()))
+						_AP.archipelago.ap_reconnect_to_save()))
 
 
 ## Write save data to [SaveFile] on disk at index [member open_save_ind].
@@ -106,8 +106,8 @@ func read_save(ind: int) -> bool:
 			open_save.clear()
 		file.close()
 	open_save_ind = ind
-	AP.archipelago.creds = open_save.creds
-	AP.archipelago.aplock = open_save.aplock
+	_AP.archipelago.creds = open_save.creds
+	_AP.archipelago.aplock = open_save.aplock
 	return true
 
 

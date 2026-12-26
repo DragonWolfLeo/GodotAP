@@ -1,10 +1,10 @@
 extends RichTextLabel
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleRichTextLabel := AP.ConsoleRichTextLabel
-const DataCache := AP.DataCache
-const NetworkPlayer := AP.NetworkPlayer
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleRichTextLabel := _AP.ConsoleRichTextLabel
+const DataCache := _AP.DataCache
+const NetworkPlayer := _AP.NetworkPlayer
 
 var lines:Array[ConsoleRichTextLabelLine] = []
 var columns:int = 0:
@@ -51,18 +51,18 @@ func add(part: ConsoleRichTextLabelPart) -> ConsoleRichTextLabelPart:
 	return part
 
 ## Create and add a text part
-func add_part(txt: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleRichTextLabelPart:
+func add_part(txt: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleRichTextLabelPart:
 	return add(ConsoleRichTextLabelPart.make_text(txt, ttip, col))
 
 ## Make a player part to add later
 static func make_player(id: int) -> ConsoleRichTextLabelPart:
-	var player: NetworkPlayer = AP.archipelago.conn.get_player(id)
-	var ttip = "Game: %s" % AP.archipelago.conn.get_slot(id).game
+	var player: NetworkPlayer = _AP.archipelago.conn.get_player(id)
+	var ttip = "Game: %s" % _AP.archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (AP.SpecialColor.OWN_PLAYER if id == AP.archipelago.conn.player_id else
-		AP.SpecialColor.ANY_PLAYER)
-	return ConsoleRichTextLabelPart.make_text(player.name, ttip, AP.ComplexColor.as_special(color))
+	var color := (_AP.SpecialColor.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
+		_AP.SpecialColor.ANY_PLAYER)
+	return ConsoleRichTextLabelPart.make_text(player.name, ttip, _AP.ComplexColor.as_special(color))
 
 ## Create and add a player part
 func add_player(id: int) -> ConsoleRichTextLabelPart:
@@ -70,12 +70,12 @@ func add_player(id: int) -> ConsoleRichTextLabelPart:
 
 ## Create a location part to add later
 static func make_location(id: int, data: DataCache) -> ConsoleRichTextLabelPart:
-	return ConsoleRichTextLabelPart.make_text(data.get_loc_name(id), "", AP.ComplexColor.as_special(AP.SpecialColor.LOCATION))
+	return ConsoleRichTextLabelPart.make_text(data.get_loc_name(id), "", _AP.ComplexColor.as_special(_AP.SpecialColor.LOCATION))
 
 ## Create an item part to add later
 static func make_item(id: int, flags: int, data: DataCache) -> ConsoleRichTextLabelPart:
-	var ttip = "Type: %s" % AP.get_item_classification(flags)
-	var color := AP.ComplexColor.as_special(AP.get_item_class_color(flags))
+	var ttip = "Type: %s" % _AP.get_item_classification(flags)
+	var color := _AP.ComplexColor.as_special(_AP.get_item_class_color(flags))
 	return ConsoleRichTextLabelPart.make_text(data.get_item_name(id), ttip, color)
 
 ## Add a new line
@@ -223,7 +223,7 @@ func _render_table(_is_refresh: bool = false) -> void:
 func _render_line(line: ConsoleRichTextLabelLine) -> void:
 	for part in line.parts:
 		var pop_fns: Array[Callable] = []
-		if part.color != AP.ComplexColor.NIL:
+		if part.color != _AP.ComplexColor.NIL:
 			push_color(part.calculate_color(self))
 			pop_fns.append(pop)
 		if part.tooltip:
@@ -253,10 +253,10 @@ func _do_reset_size() -> void:
 class ConsoleRichTextLabelPart:
 	var text: String
 	var tooltip: String
-	var color: AP.ComplexColor = AP.ComplexColor.NIL
+	var color: _AP.ComplexColor = _AP.ComplexColor.NIL
 
 	## Create a text part
-	static func make_text(txt: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleRichTextLabelPart:
+	static func make_text(txt: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleRichTextLabelPart:
 		var part := ConsoleRichTextLabelPart.new()
 		part.text = txt
 		part.tooltip = ttip

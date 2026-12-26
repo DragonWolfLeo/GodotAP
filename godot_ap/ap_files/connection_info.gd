@@ -1,18 +1,18 @@
 ## Data representing a connection to the Archipelago server.
 ##
-## Each new connection will be sent via the [signal AP.archipelago.connected] signal.
+## Each new connection will be sent via the [signal _AP.archipelago.connected] signal.
 ## As each connection is a new object, any connections to signals of this class will automatically 
 ## be cleaned up upon disconnecting.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APLocation := AP.APLocation
-const DataCache := AP.DataCache
-const NetworkHint := AP.NetworkHint
-const NetworkItem := AP.NetworkItem
-const NetworkPlayer := AP.NetworkPlayer
-const NetworkSlot := AP.NetworkSlot
-const Version := AP.Version
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const APLocation := _AP.APLocation
+const DataCache := _AP.DataCache
+const NetworkHint := _AP.NetworkHint
+const NetworkItem := _AP.NetworkItem
+const NetworkPlayer := _AP.NetworkPlayer
+const NetworkSlot := _AP.NetworkSlot
+const Version := _AP.Version
 
 # Variables / data
 ## The server's Archipelago version.
@@ -39,7 +39,7 @@ var received_items: Array[NetworkItem] = []
 var hints: Array[NetworkHint] = [] :
 	get:
 		if not _hint_listening:
-			AP.warn("""Tried to access hint information, but the client isn't listening for hints from the server!
+			_AP.warn("""Tried to access hint information, but the client isn't listening for hints from the server!
 			Call 'set_hint_notify()' or 'install_hint_listenter()' first!""")
 		return hints
 
@@ -90,7 +90,7 @@ func get_game_for_player(plyr_id: int = -1) -> String:
 	
 ## Returns the DataCache for the given player ID (or the current slot).
 func get_gamedata_for_player(plyr_id: int = -1) -> DataCache:
-	return AP.get_datacache(get_game_for_player(plyr_id))
+	return _AP.get_datacache(get_game_for_player(plyr_id))
 
 
 ## Returns the APLocation (name + ID + current hint status) for the given location ID.
@@ -107,8 +107,8 @@ func get_loc_by_name(loc_name: String) -> APLocation:
 func _load_locations() -> void:
 	locations.clear()
 	locs_by_name.clear()
-	assert(not AP.archipelago._datapack_pending) # should never be called before datapacks are loaded...
-	for locid in AP.archipelago.location_list():
+	assert(not _AP.archipelago._datapack_pending) # should never be called before datapacks are loaded...
+	for locid in _AP.archipelago.location_list():
 		var loc := APLocation.make(locid)
 		locations[locid] = loc
 		locs_by_name[loc.name] = loc
@@ -124,7 +124,7 @@ signal deathlink(source: String, cause: String, json: Dictionary)
 ## Emitted when a [code]Bounce[/code] packet of type [code]TrapLink[/code] is received. Sent after 
 ## [signal bounce].
 ## [param trap_name] will be the trap name AFTER resolving the received name through 
-## [member AP.TRAP_LINK_ALIASES].
+## [member _AP.TRAP_LINK_ALIASES].
 signal traplink(source: String, trap_name: String, json: Dictionary)
 ## Emitted when a [code]SetReply[/code] packet is received.
 signal setreply(json: Dictionary)
@@ -190,7 +190,7 @@ func set_hint_notify(proc: Callable) -> void:
 ## parameters. Any returned values will be ignored.
 func set_notify(key: String, proc: Callable) -> void:
 	if not _notified_keys.has(key):
-		AP.archipelago.send_command("SetNotify", { "keys": [key] })
+		_AP.archipelago.send_command("SetNotify", { "keys": [key] })
 		_notified_keys[key] = true
 	setreply.connect(func(json):
 		if json["key"] == key:
@@ -206,7 +206,7 @@ var _retrieve_queue: Dictionary[String, Array]
 ## [param proc] must accept a value of type [Variant] as its first paremeter, and need no other
 ## parameters. Any returned values will be ignored.
 func retrieve(key: String, proc: Callable) -> void:
-	AP.archipelago.send_command("Get", { "keys": [key] })
+	_AP.archipelago.send_command("Get", { "keys": [key] })
 	if not _retrieve_queue.has(key):
 		_retrieve_queue[key] = [proc]
 	else: _retrieve_queue[key].append(proc)
@@ -224,7 +224,7 @@ func _on_retrieve(json: Dictionary) -> void:
 ## The hint is identified by [param loc], [param plyr], which are the IDs for the location it is for
 ## and the player who needs to find it respectively.
 func update_hint(loc: int, plyr: int, status: NetworkHint.Status) -> void:
-	AP.archipelago.send_command("UpdateHint", { "location": loc, "player": plyr, "status": status })
+	_AP.archipelago.send_command("UpdateHint", { "location": loc, "player": plyr, "status": status })
 
 
 var _scout_cache: Dictionary[int, NetworkItem]
@@ -240,7 +240,7 @@ var _scout_queue: Dictionary[int, Array]
 func scout(location: int, create_as_hint: int, proc: Callable) -> void:
 	var item: NetworkItem = _scout_cache.get(location)
 	if create_as_hint or not item: # Always send if `create_as_hint`!
-		AP.archipelago.send_command("LocationScouts",
+		_AP.archipelago.send_command("LocationScouts",
 				{ "locations": [location], "create_as_hint": create_as_hint })
 	if not proc:
 		return
@@ -266,7 +266,7 @@ func _on_locinfo(json: Dictionary) -> void:
 		
 ## Scouts every location into the local cache.
 func force_scout_all() -> void: 
-	AP.archipelago.send_command("LocationScouts",
+	_AP.archipelago.send_command("LocationScouts",
 			{ "locations": slot_locations.keys(), "create_as_hint": 0 })
 
 
@@ -287,38 +287,38 @@ func send_bounce(
 	if not cmd:
 		return
 	cmd.merge(data)
-	AP.archipelago.send_command("Bounce", cmd)
+	_AP.archipelago.send_command("Bounce", cmd)
 
 
 ## Sends a [code]Bounce[/code] packet designed for the DeathLink feature
-## Requires DeathLink being enabled, see [method AP.set_deathlink]
+## Requires DeathLink being enabled, see [method _AP.set_deathlink]
 ## Only players in the same DeathLink group will be killed, see
-## [member AP.deathlink_group].
+## [member _AP.deathlink_group].
 func send_deathlink(cause: String = ""):
-	if not AP.archipelago.is_deathlink():
-		AP.log("Tried to send DeathLink while DeathLink is not enabled!")
+	if not _AP.archipelago.is_deathlink():
+		_AP.log("Tried to send DeathLink while DeathLink is not enabled!")
 		return
 	var cmd: Dictionary = {"data": {}}
 	if not cause.is_empty():
 		cmd["data"]["cause"] = cause
 	cmd["data"]["source"] = get_player_name(-1, false)
-	AP.archipelago.last_sent_deathlink_time = Time.get_unix_time_from_system()
-	cmd["data"]["time"] = AP.archipelago.last_sent_deathlink_time
-	send_bounce(cmd, [], [], [AP.archipelago.get_deathlink_tag()])
+	_AP.archipelago.last_sent_deathlink_time = Time.get_unix_time_from_system()
+	cmd["data"]["time"] = _AP.archipelago.last_sent_deathlink_time
+	send_bounce(cmd, [], [], [_AP.archipelago.get_deathlink_tag()])
 
 
 ## Sends a [code]Bounce[/code] packet designed for the TrapLink feature
-## Requires TrapLink being enabled, see [method AP.set_traplink].
+## Requires TrapLink being enabled, see [method _AP.set_traplink].
 func send_traplink(trap_name: String):
-	if not AP.archipelago.is_traplink():
-		AP.log("Tried to send TrapLink while TrapLink is not enabled!")
+	if not _AP.archipelago.is_traplink():
+		_AP.log("Tried to send TrapLink while TrapLink is not enabled!")
 		return
 	if trap_name.is_empty():
-		AP.log("Tried to send TrapLink without a trap name!")
+		_AP.log("Tried to send TrapLink without a trap name!")
 		return
 	var cmd: Dictionary = {"data": {}}
 	cmd["data"]["trap_name"] = trap_name
 	cmd["data"]["source"] = get_player_name(-1, false)
-	AP.archipelago.last_sent_traplink_time = Time.get_unix_time_from_system()
-	cmd["data"]["time"] = AP.archipelago.last_sent_traplink_time
-	send_bounce(cmd, [], [], [AP.archipelago.get_traplink_tag()])
+	_AP.archipelago.last_sent_traplink_time = Time.get_unix_time_from_system()
+	cmd["data"]["time"] = _AP.archipelago.last_sent_traplink_time
+	send_bounce(cmd, [], [], [_AP.archipelago.get_traplink_tag()])

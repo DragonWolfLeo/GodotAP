@@ -1,12 +1,12 @@
 @tool extends PanelContainer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const ConsoleContainer := AP.ConsoleContainer
-const SliderBox := AP.SliderBox
-const TypingBar := AP.TypingBar
-const Util := AP.Util
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const ConsoleContainer := _AP.ConsoleContainer
+const SliderBox := _AP.SliderBox
+const TypingBar := _AP.TypingBar
+const Util := _AP.Util
 
 @onready var tabs: TabContainer = $Tabs
 @onready var console_tab: Control = $Tabs/Console

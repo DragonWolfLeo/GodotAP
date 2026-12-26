@@ -1,14 +1,14 @@
 extends MarginContainer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const ConnectionInfo := AP.ConnectionInfo
-const ConsoleLabel := AP.ConsoleLabel
-const DataCache := AP.DataCache
-const GUI := AP.GUI
-const NetworkHint := AP.NetworkHint
-const Util := AP.Util
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const ConnectionInfo := _AP.ConnectionInfo
+const ConsoleLabel := _AP.ConsoleLabel
+const DataCache := _AP.DataCache
+const GUI := _AP.GUI
+const NetworkHint := _AP.NetworkHint
+const Util := _AP.Util
 
 @export_range(0.0, 20.0, 0.5, "or_greater") var hint_vertical_separation: int = 15
 @onready var hint_console: BaseConsole = $Console.console
@@ -38,19 +38,19 @@ var old_status_system := false
 
 var _sort_index_data: Dictionary[NetworkHint, int] = {}
 func sort_by_dest(a: NetworkHint, b: NetworkHint) -> int:
-	return (AP.archipelago.conn.get_player_name(a.item.dest_player_id).nocasecmp_to(
-		AP.archipelago.conn.get_player_name(b.item.dest_player_id)))
+	return (_AP.archipelago.conn.get_player_name(a.item.dest_player_id).nocasecmp_to(
+		_AP.archipelago.conn.get_player_name(b.item.dest_player_id)))
 func sort_by_item(a: NetworkHint, b: NetworkHint) -> int:
-	var a_data: DataCache = AP.archipelago.conn.get_gamedata_for_player(a.item.dest_player_id)
-	var b_data: DataCache = AP.archipelago.conn.get_gamedata_for_player(b.item.dest_player_id)
+	var a_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.dest_player_id)
+	var b_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.dest_player_id)
 	return (a_data.get_item_name(a.item.id).nocasecmp_to(
 		b_data.get_item_name(b.item.id)))
 func sort_by_src(a: NetworkHint, b: NetworkHint) -> int:
-	return (AP.archipelago.conn.get_player_name(a.item.src_player_id).nocasecmp_to(
-		AP.archipelago.conn.get_player_name(b.item.src_player_id)))
+	return (_AP.archipelago.conn.get_player_name(a.item.src_player_id).nocasecmp_to(
+		_AP.archipelago.conn.get_player_name(b.item.src_player_id)))
 func sort_by_loc(a: NetworkHint, b: NetworkHint) -> int:
-	var a_data: DataCache = AP.archipelago.conn.get_gamedata_for_player(a.item.src_player_id)
-	var b_data: DataCache = AP.archipelago.conn.get_gamedata_for_player(b.item.src_player_id)
+	var a_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.src_player_id)
+	var b_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.src_player_id)
 	return (a_data.get_loc_name(a.item.loc_id).nocasecmp_to(
 		b_data.get_loc_name(b.item.loc_id)))
 func sort_by_status(a: NetworkHint, b: NetworkHint) -> int:
@@ -184,9 +184,9 @@ func reset_hints_to_empty() -> void:
 	loc_filters = {}
 	load_hints([])
 func _ready():
-	AP.archipelago.connected.connect(func(conn: ConnectionInfo, _j: Dictionary):
+	_AP.archipelago.connected.connect(func(conn: ConnectionInfo, _j: Dictionary):
 		conn.set_hint_notify(self.load_hints))
-	AP.archipelago.disconnected.connect(reset_hints_to_empty)
+	_AP.archipelago.disconnected.connect(reset_hints_to_empty)
 	headings.append(ConsoleLabel.make_c_text("Receiving Player"))
 	headings.append(ConsoleLabel.make_c_text("Item"))
 	headings.append(ConsoleLabel.make_c_text("Finding Player"))
@@ -229,14 +229,14 @@ func refresh_hints():
 		if hint.status != NetworkHint.Status.NOT_FOUND and hint.status != NetworkHint.Status.FOUND:
 			old_status_system = false
 		if filter_allow(hint):
-			var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
+			var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
 
 			var dest := ConsoleLabel.make_player(hint.item.dest_player_id).centered()
 			var itm := hint.item.output().centered()
 			var src := ConsoleLabel.make_player(hint.item.src_player_id).centered()
 			var loc := ConsoleLabel.make_location(hint.item.loc_id, data).centered()
 			var status := hint.make_status().centered()
-			if hint.item.dest_player_id == AP.archipelago.conn.player_id:
+			if hint.item.dest_player_id == _AP.archipelago.conn.player_id:
 				if hint.status not in [NetworkHint.Status.FOUND,NetworkHint.Status.NOT_FOUND]:
 					status.clicked.connect(func(_btn):
 						var vbox := hint_console.pop_dropdown(status)
@@ -246,7 +246,7 @@ func refresh_hints():
 							btn.text = NetworkHint.status_names[s]
 							btn.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
 							btn.pressed.connect(func():
-								AP.archipelago.conn.update_hint(hint.item.loc_id, hint.item.src_player_id, s)
+								_AP.archipelago.conn.update_hint(hint.item.loc_id, hint.item.src_player_id, s)
 								vbox.get_window().close_requested.emit())
 							vbox.add_child(btn)
 						)
@@ -259,10 +259,10 @@ func refresh_hints():
 	hint_console.queue_redraw()
 
 func filter_allow(hint: NetworkHint) -> bool:
-	var recv_name: String = AP.archipelago.conn.get_player_name(hint.item.dest_player_id, false)
+	var recv_name: String = _AP.archipelago.conn.get_player_name(hint.item.dest_player_id, false)
 	var item_name: String = hint.item.get_name()
-	var find_name: String = AP.archipelago.conn.get_player_name(hint.item.src_player_id, false)
-	var loc_name: String = AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id).get_loc_name(hint.item.loc_id)
+	var find_name: String = _AP.archipelago.conn.get_player_name(hint.item.src_player_id, false)
+	var loc_name: String = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id).get_loc_name(hint.item.loc_id)
 	#region Add filters if missing
 	if not recv_filters.has(recv_name):
 		recv_filters[recv_name] = true
@@ -284,11 +284,11 @@ func filter_allow(hint: NetworkHint) -> bool:
 	if hint.is_local() and not recv_filters.get(LOCAL_ITEMS, true):
 		return false
 	var flags := hint.item.flags
-	if (flags & AP.ItemClassification.PROG) and not item_filters.get(ITEMS_PROG, true):
+	if (flags & _AP.ItemClassification.PROG) and not item_filters.get(ITEMS_PROG, true):
 		return false
-	if (flags & AP.ItemClassification.USEFUL) and not item_filters.get(ITEMS_USEFUL, true):
+	if (flags & _AP.ItemClassification.USEFUL) and not item_filters.get(ITEMS_USEFUL, true):
 		return false
-	if (flags & AP.ItemClassification.TRAP) and not item_filters.get(ITEMS_TRAP, true):
+	if (flags & _AP.ItemClassification.TRAP) and not item_filters.get(ITEMS_TRAP, true):
 		return false
 	if (not flags) and not item_filters.get(ITEMS_FILLER, true):
 		return false

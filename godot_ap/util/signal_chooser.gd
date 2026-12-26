@@ -1,6 +1,6 @@
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const SignalChooser := AP.SignalChooser
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const SignalChooser := _AP.SignalChooser
 
 static var active_choosers: Array[SignalChooser]
 

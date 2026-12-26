@@ -3,10 +3,10 @@
 ## @tutorial(Archipelago Documentation): https://github.com/ArchipelagoMW/Archipelago/blob/main/docs/network%20protocol.md#networkplayer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := AP.ConsoleLabel
-const NetworkPlayer := AP.NetworkPlayer
-const NetworkSlot := AP.NetworkSlot
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleLabel := _AP.ConsoleLabel
+const NetworkPlayer := _AP.NetworkPlayer
+const NetworkSlot := _AP.NetworkSlot
 
 ## The ID of the team that the player is on.
 var team: int
@@ -20,7 +20,7 @@ var name : String
 
 ## Get the slot information for this player.
 func get_slot() -> NetworkSlot:
-	return AP.archipelago.conn.get_slot(slot)
+	return _AP.archipelago.conn.get_slot(slot)
 
 
 ## Get the player's name. If [param use_alias] is true the player's alias will be returned instead,

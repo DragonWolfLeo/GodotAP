@@ -1,9 +1,9 @@
 extends VBoxContainer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
-const ConsoleLabel := AP.ConsoleLabel
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleFoldableContainer := _AP.ConsoleFoldableContainer
+const ConsoleLabel := _AP.ConsoleLabel
 
 var label: ConsoleLabel
 var base_text: String = ""
@@ -53,10 +53,10 @@ func add_tail(text: String, cuddle: bool = true) -> ConsoleLabel:
 	add_child(tail)
 	return tail
 
-static func make(text: String, ttip := "", color := AP.ComplexColor.NIL) -> ConsoleFoldableContainer:
+static func make(text: String, ttip := "", color := _AP.ComplexColor.NIL) -> ConsoleFoldableContainer:
 	var ret := ConsoleFoldableContainer.new()
 	ret.label.set_content(text, ttip)
 	ret.base_text = text
-	if color != AP.ComplexColor.NIL:
+	if color != _AP.ComplexColor.NIL:
 		ret.label.set_color(color)
 	return ret

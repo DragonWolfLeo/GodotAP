@@ -3,8 +3,8 @@ extends Resource
 ##
 ## @tutorial(Semantic Versioning): https://semver.org/
 
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const Version := AP.Version
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const Version := _AP.Version
 
 ## The major version.
 @export var major := 0

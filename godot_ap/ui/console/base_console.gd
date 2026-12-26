@@ -1,18 +1,18 @@
 @tool extends Control
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := AP.BaseConsole
-const ConsoleFoldableContainer := AP.ConsoleFoldableContainer
-const ConsoleHFlow := AP.ConsoleHFlow
-const ConsoleLabel := AP.ConsoleLabel
-const ConsoleWindowContainer := AP.ConsoleWindowContainer
-const DataCache := AP.DataCache
-const FontStorage := AP.FontStorage
-const NetworkHint := AP.NetworkHint
-const NetworkItem := AP.NetworkItem
-const NetworkPlayer := AP.NetworkPlayer
-const Util := AP.Util
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const BaseConsole := _AP.BaseConsole
+const ConsoleFoldableContainer := _AP.ConsoleFoldableContainer
+const ConsoleHFlow := _AP.ConsoleHFlow
+const ConsoleLabel := _AP.ConsoleLabel
+const ConsoleWindowContainer := _AP.ConsoleWindowContainer
+const DataCache := _AP.DataCache
+const FontStorage := _AP.FontStorage
+const NetworkHint := _AP.NetworkHint
+const NetworkItem := _AP.NetworkItem
+const NetworkPlayer := _AP.NetworkPlayer
+const Util := _AP.Util
 
 @export_group("Nodes")
 @export var scroll_cont: ScrollContainer
@@ -91,7 +91,7 @@ class ConsoleWriter:
 		return make(console, _add_to_target(node))
 	
 	## Print text into the console.
-	func add_text(text: String, ttip := "", col := AP.ComplexColor.NIL) -> ConsoleWriter:
+	func add_text(text: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleWriter:
 		add(ConsoleLabel.make_text(text, ttip, col))
 		return self
 
@@ -211,7 +211,7 @@ class ConsoleWriter:
 		return self
 
 	## Add foldable container into the console. Returns new ConsoleWriter with container as the new target.
-	func add_foldable_container(text: String, ttip := "", color := AP.ComplexColor.NIL) -> ConsoleWriter:
+	func add_foldable_container(text: String, ttip := "", color := _AP.ComplexColor.NIL) -> ConsoleWriter:
 		return add_container(ConsoleFoldableContainer.make(text, ttip, color))
 
 	## Add flowbox container into the console. Returns new ConsoleWriter with container as the new target.
@@ -458,25 +458,25 @@ func printjson_command(json: Dictionary) -> String:
 				post_space = true
 			output_data = true
 		"ItemSend", "ItemCheat":
-			if not AP.archipelago.AP_HIDE_NONLOCAL_ITEMSENDS:
+			if not _AP.archipelago.AP_HIDE_NONLOCAL_ITEMSENDS:
 				output_data = true
-			elif int(json["receiving"]) == AP.archipelago.conn.player_id:
+			elif int(json["receiving"]) == _AP.archipelago.conn.player_id:
 				output_data = true
 			else:
 				var ni := NetworkItem.from(json["item"], true)
-				if ni.src_player_id == AP.archipelago.conn.player_id:
+				if ni.src_player_id == _AP.archipelago.conn.player_id:
 					output_data = true
 		"Hint":
-			if int(json["receiving"]) == AP.archipelago.conn.player_id:
+			if int(json["receiving"]) == _AP.archipelago.conn.player_id:
 				output_data = true
 			else:
 				var ni := NetworkItem.from(json["item"], true)
-				if ni.src_player_id == AP.archipelago.conn.player_id:
+				if ni.src_player_id == _AP.archipelago.conn.player_id:
 					output_data = true
 		"Join", "Part":
 			var data: Array = json["data"]
 			var elem: Dictionary = data.pop_front()
-			var plyr: NetworkPlayer = AP.archipelago.conn.get_player(json["slot"])
+			var plyr: NetworkPlayer = _AP.archipelago.conn.get_player(json["slot"])
 			var spl := (elem["text"] as String).split(plyr.get_name(), true, 1)
 			if spl.size() == 2:
 				elem["text"] = spl[0]
@@ -511,30 +511,30 @@ func printjson_out(elems: Array, target_writer: ConsoleWriter) -> String:
 			"hint_status":
 				var stat = elem["hint_status"] as NetworkHint.Status
 				var stat_name: String = NetworkHint.status_names.get(stat, "(unknown)")
-				var color: AP.RichColor = NetworkHint.status_colors.get(stat, AP.RichColor.RED)
+				var color: _AP.RichColor = NetworkHint.status_colors.get(stat, _AP.RichColor.RED)
 
-				target_writer.add_text(txt, stat_name, AP.ComplexColor.as_rich(color))
+				target_writer.add_text(txt, stat_name, _AP.ComplexColor.as_rich(color))
 			"player_name":
-				target_writer.add_text(txt, "Arbitrary Player Name", AP.ComplexColor.as_special(AP.SpecialColor.ANY_PLAYER))
+				target_writer.add_text(txt, "Arbitrary Player Name", _AP.ComplexColor.as_special(_AP.SpecialColor.ANY_PLAYER))
 			"item_name":
-				target_writer.add_text(txt, "Arbitrary Item Name", AP.ComplexColor.as_special(AP.SpecialColor.ITEM))
+				target_writer.add_text(txt, "Arbitrary Item Name", _AP.ComplexColor.as_special(_AP.SpecialColor.ITEM))
 			"location_name":
-				target_writer.add_text(txt, "Arbitrary Location Name", AP.ComplexColor.as_special(AP.SpecialColor.LOCATION))
+				target_writer.add_text(txt, "Arbitrary Location Name", _AP.ComplexColor.as_special(_AP.SpecialColor.LOCATION))
 			"entrance_name":
-				target_writer.add_text(txt, "Arbitrary Entrance Name", AP.ComplexColor.as_special(AP.SpecialColor.LOCATION))
+				target_writer.add_text(txt, "Arbitrary Entrance Name", _AP.ComplexColor.as_special(_AP.SpecialColor.LOCATION))
 			"player_id":
 				var plyr_id = int(txt)
 				target_writer.add_player(plyr_id)
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				var flags := int(elem["flags"])
 				target_writer.add_item(item_id, flags, data)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				target_writer.add_location(loc_id, data)
 			"text":
 				target_writer.add_text(txt)
@@ -550,7 +550,7 @@ func printjson_out(elems: Array, target_writer: ConsoleWriter) -> String:
 						target_writer.push_underline()
 					_:
 						col = col_str
-				target_writer.add_text(txt, "", AP.ComplexColor.as_plain_str(col))
+				target_writer.add_text(txt, "", _AP.ComplexColor.as_plain_str(col))
 		s += target_writer.last_text
 	return s
 
@@ -563,16 +563,16 @@ static func printjson_out_str(elems: Array) -> String:
 		match elem.get("type", "text"):
 			"player_id":
 				var plyr_id = int(txt)
-				txt = AP.archipelago.conn.get_player(plyr_id).name
+				txt = _AP.archipelago.conn.get_player(plyr_id).name
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_item_name(item_id)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_loc_name(loc_id)
 		s += txt
 	return s

@@ -1,9 +1,9 @@
 extends MarginContainer
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleWindowContainer := AP.ConsoleWindowContainer
-const ThemeBox := AP.ThemeBox
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const ConsoleWindowContainer := _AP.ConsoleWindowContainer
+const ThemeBox := _AP.ThemeBox
 
 signal update_theme(new_theme: Theme)
 
@@ -13,8 +13,8 @@ signal update_theme(new_theme: Theme)
 func _ready():
 	for themebox in themes:
 		themebox.set_theme.connect(set_console_theme)
-		themebox.set_pressed_no_signal(themebox.target_theme_path == AP.archipelago.config.window_theme_path)
-	if AP.archipelago.config.window_theme_path.is_empty():
+		themebox.set_pressed_no_signal(themebox.target_theme_path == _AP.archipelago.config.window_theme_path)
+	if _AP.archipelago.config.window_theme_path.is_empty():
 		default_theme.set_pressed(true)
 	refresh_console_theme.call_deferred()
 
@@ -22,17 +22,17 @@ func set_console_theme(path: String) -> void:
 	if path.is_empty(): return
 	var theme_res := load(path) as Theme
 	if not theme_res: return
-	if AP.archipelago.output_console_container:
-		var p: Node = AP.archipelago.output_console_container
+	if _AP.archipelago.output_console_container:
+		var p: Node = _AP.archipelago.output_console_container
 		while p and not p is ConsoleWindowContainer:
 			p = p.get_parent()
 		if p is ConsoleWindowContainer:
 			if p.parent_window:
 				p.parent_window.theme = theme_res
-	elif AP.archipelago.output_console:
-		AP.archipelago.output_console.theme = theme_res
-	AP.archipelago.config.window_theme_path = path
+	elif _AP.archipelago.output_console:
+		_AP.archipelago.output_console.theme = theme_res
+	_AP.archipelago.config.window_theme_path = path
 	update_theme.emit(theme_res)
 
 func refresh_console_theme() -> void:
-	set_console_theme(AP.archipelago.config.window_theme_path)
+	set_console_theme(_AP.archipelago.config.window_theme_path)

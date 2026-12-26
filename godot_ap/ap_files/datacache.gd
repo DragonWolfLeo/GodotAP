@@ -1,8 +1,8 @@
 ## Item and location names for a game.
 
 # Migrate global classes
-const AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const DataCache := AP.DataCache
+const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
+const DataCache := _AP.DataCache
 
 ## A [Dictionary] mapping item names to their numerical IDs.
 var item_name_to_id: Dictionary[String, int] = {}
