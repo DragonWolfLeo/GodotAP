@@ -16,6 +16,8 @@
 	set(val):
 		hide_hints_tab = val
 		refresh_hidden()
+## The window that contains the console container other than the root. It will receive a close request when the console is freed.
+@export var parent_window: Window
 
 func recount() -> int: ## Returns the number of visible tabs, and sets the tabbar's visibility.
 	var count := 0
@@ -39,7 +41,6 @@ func _ready() -> void:
 	typing_bar.grab_focus()
 
 	if Engine.is_editor_hint(): return
-	get_window().gui_embed_subwindows = true
 
 	var right_bar_ws: Array[float] = []
 	var register_bar_w: Callable = func(n):
@@ -56,4 +57,5 @@ func _ready() -> void:
 	console_margin.add_theme_constant_override("margin_right", 8+ceili(right_bar_w / 2))
 
 func close() -> void:
-	get_window().close_requested.emit()
+	if parent_window:
+		parent_window.close_requested.emit()

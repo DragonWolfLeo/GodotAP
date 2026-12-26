@@ -9,4 +9,5 @@ title = "Archipelago Console"
 size = Vector2i(1152, 648)
 min_size = Vector2i(750, 400)
 
-[node name="ConsoleContainer" parent="." index="0" instance=ExtResource("2_nqm1h")]
+[node name="ConsoleContainer" parent="." index="0" node_paths=PackedStringArray("parent_window") instance=ExtResource("2_nqm1h")]
+parent_window = NodePath("..")

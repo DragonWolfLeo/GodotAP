@@ -18,7 +18,15 @@ func set_console_theme(path: String) -> void:
 	if path.is_empty(): return
 	var theme_res := load(path) as Theme
 	if not theme_res: return
-	get_window().theme = theme_res
+	if Archipelago.output_console_container:
+		var p: Node = Archipelago.output_console_container
+		while p and not p is ConsoleWindowContainer:
+			p = p.get_parent()
+		if p is ConsoleWindowContainer:
+			if p.parent_window:
+				p.parent_window.theme = theme_res
+	elif Archipelago.output_console:
+		Archipelago.output_console.theme = theme_res
 	Archipelago.config.window_theme_path = path
 	update_theme.emit(theme_res)
 

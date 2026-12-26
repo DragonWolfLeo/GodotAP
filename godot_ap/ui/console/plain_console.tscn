@@ -15,6 +15,8 @@ script = ExtResource("1_barp2")
 scroll_cont = NodePath("PanelContainer/ScrollContainer")
 parts_cont = NodePath("PanelContainer/ScrollContainer/PartsContainer")
 spacing = 4
+scroll_to_bottom_on_new_message = true
+max_parts = 500
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 1
