@@ -11,8 +11,7 @@ func _ready():
 		themebox.set_pressed_no_signal(themebox.target_theme_path == Archipelago.config.window_theme_path)
 	if Archipelago.config.window_theme_path.is_empty():
 		default_theme.set_pressed(true)
-	else:
-		refresh_console_theme()
+	refresh_console_theme.call_deferred()
 
 func set_console_theme(path: String) -> void:
 	if path.is_empty(): return
