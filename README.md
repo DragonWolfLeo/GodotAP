@@ -1,32 +1,32 @@
-## The Project
-GodotAP is a Godot project designed to be re-used in other Godot projects for [Archipelago Randomizer](https://archipelago.gg). It contains a basic implementation to handle the various network communications used by Archipelago, and a custom console that can be used for command input and to display messages from the server (in rich-text format, with tooltips). See also the project's [Archipelago Wiki Page](https://archipelago.miraheze.org/wiki/GodotAP).
+# Mod-Friendly GodotAP
+This is a modification of [GodotAP](https://github.com/EmilyV99/GodotAP) to be more compatible as a mod.
+GodotAP provides a text console to display messages from [Archipelago](https://archipelago.gg), as well as functions
+for an implementation to interact with the server.
 
-Current primary support for the project is hosted in [this channel](https://discord.com/channels/1345801058609270794/1536587595075682424) of the [UNAP discord](https://discord.multiworld.gg/).
+## About
+The default project is set up as a console window separate from the main game. It is set up to export a mod for
+[Godot Mod Loader](https://github.com/GodotModding/godot-mod-loader) right out the box. For other mod loaders or even plain
+resource pack loads, just move `res://mods-unpacked/Author-Archipelago/mod_main.gd` where your target game needs it to be.
+An export preset for mods is automatically provided by the helper addon. You may need to reload Godot after opening it the
+first time to see it.
 
-## As a CommonClient
-Running the project itself will produce just the basic console, designed as an alternative to the Archipelago Text Client (and a base for custom clients to be built from).
+## Differences from main
+Autoloads and global classes have been removed since they often don't carry over as a mod. Types are now locally defined
+within the scripts. Additionally, custom types are now prepended with an underscore so they are less likely to collide
+with the game you're modding, as long as the game follows conventions to not make globals like that.
 
-### How to Use
-- Download and extract the [latest release](https://github.com/EmilyV99/GodotAP/releases)
-- Run the `GodotAP_Client.exe`
-  - Run `/help` to see all commands.
-  - Run `/connect` to connect to a slot
-  - Run `/disconnect` to exit a slot
-- Use like a standard TextClient
-  - Has autofill for all its own `/` commands, and some server `!` commands
-    - This includes item/location name filling for '!hint' / '!hint_location'
-  - Has a `Hints` tab.
-    - LClick a column header to sort by that column (ties remain in previous order)
-    - LClick the currently sorted-by column to invert its sort direction
-    - RClick a column header that supports filtering (currently only `Status`) to open the filtering menu
-      - `Found` hints are filtered out by default
-    - Clicking on a Hint Status (of a hint that you are the `Receiving Player` for) will popup a dropdown of buttons, allowing you to select a new status to use.
+If you're making your own game, it's best to use the original GodotAP to have the convenience of using its global classes.
 
-## In a Project
+## How to access GodotAP
+GodotAP provides the single class name `GodotAP` to access the main script, and has most of the other scripts defined within
+it. However, depending on how mod support is implemented, you may not be able to access it this way.
 
-### How to Use
-The intended use is to include `godot_ap/autoloads/archipelago.tscn` as an AutoLoad for your own Godot project (along with including the entire `godot_ap` folder). This should enable you to connect to and interact with an Archipelago server via gdscript.
+If the game uses `ProjectSettings.load_resource_pack()` while set to replace files, or if using [ezsetup](https://github.com/CodeTriangle/godot-mod-loader-ezsetup) fork of Godot Mod Loader, you may be able to use `GodotAP` and class names in general.
 
-The CommonClient can be popped up as a separate window attached to your game, and can be extended with whatever new tabs and features you care to implement. Simply setting the `Ap Auto Open Console` checkbox on the `archipelago.tscn` root node will cause a default console window to open; or you can open a custom client by following steps similar to `godot_ap/ui/godotap_main.gd`.
+Otherwise, you'll have to load script paths directly like this in your files:
+```
+const GodotAP := preload("res://godot_ap/autoloads/archipelago.gd")
+```
 
-By listening to the appropriate signals in the `archipelago.gd` script and the `conn: ConnectionInfo` member inside it (which resets each time you reconnect), you can handle incoming messages from the server; and various functions are available to call for outgoing messages to the server.
+## Compatibility
+This is compatible with Godot 4.4 and possibly later versions. (Later versions have not been tested yet)
