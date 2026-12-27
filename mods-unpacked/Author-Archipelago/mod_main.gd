@@ -5,7 +5,6 @@ extends Node
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 const _APCredentials := _AP._APCredentials
-const _Version := _AP._Version
 
 @export var archipelago_scene: PackedScene = load("%s/autoloads/archipelago.tscn" % _AP.get_folder_base())
 
@@ -24,10 +23,9 @@ func setup():
 	if OS.is_debug_build():
 		_AP.archipelago.cmd_manager.debug_hidden = false
 
-	_AP.archipelago.AP_CLIENT_VERSION = _Version.val(0,1,0) # GodotAP CommonClient version
 	_AP.log(_AP.archipelago.AP_CLIENT_VERSION)
-	_AP.archipelago.set_tags(["TextOnly"])
-	_AP.archipelago.AP_ITEM_HANDLING = _AP.ITEM_HANDLING.ALL
+	if _AP.archipelago.AP_GAME_NAME.is_empty():
+		_AP.archipelago.set_tags(["TextOnly"])
 	_AP.archipelago.creds_updated.connect(save_connection)
 	load_connection()
 	# Open the windowed console
