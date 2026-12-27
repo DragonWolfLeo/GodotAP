@@ -191,6 +191,7 @@ func _render_lines(is_refresh: bool = false) -> void:
 	var force_render_lines := is_refresh
 	if is_refresh:
 		text = ""
+		clear()
 	for line in lines:
 		if line.needs_render and not force_render_lines:
 			remove_paragraph_and_all_after(line.paragraph)
@@ -205,6 +206,7 @@ func _render_lines(is_refresh: bool = false) -> void:
 func _render_table(_is_refresh: bool = false) -> void:
 	# Tables get rendered in their entirety
 	text = ""
+	clear()
 	push_table(columns)
 	var col:int = 0
 	for line in lines:
