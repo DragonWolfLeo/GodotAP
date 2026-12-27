@@ -96,7 +96,7 @@ func add_line_before_last() -> _ConsoleRichTextLabelLine:
 ## Delete empty lines from the end
 func trim_lines() -> void:
 	var lines_to_delete: Array[_ConsoleRichTextLabelLine] = []
-	for i: int in range(lines.size() -1, -1, -1):
+	for i in range(lines.size() -1, -1, -1):
 		if lines[i].parts.is_empty():
 			lines_to_delete.append(lines[i])
 		else:
@@ -124,7 +124,7 @@ func connect_line_signals(line: _ConsoleRichTextLabelLine) -> _ConsoleRichTextLa
 func _on_line_removal_requested(line_to_remove: _ConsoleRichTextLabelLine) -> void:
 	var found_line: _ConsoleRichTextLabelLine = null
 	var paragraph_offset: int = 0
-	for i: int in range(lines.size()):
+	for i in range(lines.size()):
 		var line := lines[i]
 		line.paragraph += paragraph_offset
 		if line == line_to_remove:
@@ -166,7 +166,7 @@ func remove_paragraph_until(paragraph: int, until: int) -> int:
 	var num_removed: int = 0
 	# Start at 1 because get_paragraph_count starts at 1
 	if paragraph >= 0 and paragraph <= until:
-		for i: int in range(paragraph, until):
+		for i in range(paragraph, until):
 			remove_paragraph(paragraph)
 			num_removed += 1
 		queue_reset_size()

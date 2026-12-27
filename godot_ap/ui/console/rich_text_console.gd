@@ -24,7 +24,7 @@ class _RichTextConsoleWriter extends _ConsoleWriter:
 	var _current_console_rich_text_label: _ConsoleRichTextLabel
 
 	## Make a new _ConsoleWriter attached to a console and a target. See `_BaseConsole.make_console_writer`.
-	static func make(_console: _BaseConsole, _target: Control = null) -> _RichTextConsoleWriter:
+	static func make(_console: _BaseConsole, _target: Control = null) -> _ConsoleWriter:
 		var part := _RichTextConsoleWriter.new()
 		part.console = _console
 		part.target = _target if _target else _console
@@ -184,12 +184,12 @@ func limit_parts() -> void:
 	if max_parts > 0:
 		# Remove excess elements
 		var num_to_queue_free: int = -max_parts
-		for node: Node in parts_cont.get_children():
+		for node in parts_cont.get_children():
 			if node is _ConsoleRichTextLabel:
 				num_to_queue_free += node.lines.size()
 			else:
 				num_to_queue_free += 1
-		for node: Node in parts_cont.get_children():
+		for node in parts_cont.get_children():
 			if num_to_queue_free <= 0:
 				return
 			if node is _ConsoleRichTextLabel:

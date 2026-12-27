@@ -187,7 +187,7 @@ class _ConsoleWriter:
 				var folder_writer := add_foldable_container(prepend_str + "[")
 				var vbox_writer := folder_writer.add_indented_container(indent).add_vbox_container()
 				(vbox_writer.target as VBoxContainer).theme_type_variation = "Console_VBox"
-				for v: Variant in json:
+				for v in json:
 					vbox_writer.add_json(v, indent)
 				var folder := folder_writer.target as _ConsoleFoldableContainer
 				folder.add_tail("]", true)
@@ -201,7 +201,7 @@ class _ConsoleWriter:
 				var folder_writer := add_foldable_container(prepend_str + "{")
 				var vbox_writer := folder_writer.add_indented_container(indent).add_vbox_container()
 				(vbox_writer.target as VBoxContainer).theme_type_variation = "Console_VBox"
-				for k: String in json.keys():
+				for k in json.keys():
 					vbox_writer.add_json(json[k], indent, k)
 				var folder := folder_writer.target as _ConsoleFoldableContainer
 				folder.add_tail("}", true)
@@ -338,7 +338,7 @@ func add(part: Control) -> Control:
 		# Remove excess elements
 		var num_to_queue_free: int = parts_cont.get_child_count() - max_parts
 		if num_to_queue_free > 0:
-			for i: int in range(num_to_queue_free):
+			for i in range(num_to_queue_free):
 				parts_cont.get_child(i).queue_free()
 	queue_redraw()
 	return part

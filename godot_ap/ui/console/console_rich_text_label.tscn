@@ -13,5 +13,4 @@ fit_content = true
 scroll_active = false
 context_menu_enabled = true
 hint_underlined = false
-drag_and_drop_selection_enabled = false
 script = ExtResource("1_xhbkq")
