@@ -31,14 +31,14 @@ static func close_logger() -> void:
 	if logging_file:
 		logging_file.close()
 		logging_file = null
-static func log(s: Variant) -> void:
+static func log_print(s: Variant) -> void:
 	if logging_file:
 		logging_file.store_line(str(s))
 		if OS.is_debug_build(): logging_file.flush()
 	print("%s" % str(s))
 static func dblog(s: Variant) -> void:
 	if not OS.is_debug_build(): return
-	_Util.log(s)
+	_Util.log_print(s)
 
 static func freeze_popup(tree: SceneTree, title: String, text: String, cancel := true) -> AcceptDialog:
 	return freeze_sub_popup(tree.root, title, text, cancel)

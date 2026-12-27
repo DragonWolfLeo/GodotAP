@@ -23,7 +23,7 @@ func setup():
 	if OS.is_debug_build():
 		_AP.archipelago.cmd_manager.debug_hidden = false
 
-	_AP.log(_AP.archipelago.AP_CLIENT_VERSION)
+	_AP.log_print(_AP.archipelago.AP_CLIENT_VERSION)
 	if _AP.archipelago.AP_GAME_NAME.is_empty():
 		_AP.archipelago.set_tags(["TextOnly"])
 	_AP.archipelago.creds_updated.connect(save_connection)

@@ -516,21 +516,20 @@ static func _log(s: String) -> void:
 	if _AP.archipelago:
 		_AP.archipelago._logged_message.emit(msg)
 
-
 ## Logs a message to the GodotAP log.
-static func log(s: Variant) -> void:
+static func log_print(s: Variant) -> void:
 	_log(str(s))
 
 
 ## Logs a warning to the GodotAP log and Godot warning console.
 static func warn(s: Variant) -> void:
-	_AP.log("[WARN] %s" % str(s))
+	_AP.log_print("[WARN] %s" % str(s))
 	push_warning(s)
 
 
 ## Logs an error to the GodotAP log and Godot error console.
 static func error(s: Variant) -> void:
-	_AP.log("[ERROR] %s" % str(s))
+	_AP.log_print("[ERROR] %s" % str(s))
 	push_error(s)
 
 
@@ -538,14 +537,14 @@ static func error(s: Variant) -> void:
 func comm_log(pref: String, s: Variant) -> void:
 	if not AP_LOG_COMMUNICATION:
 		return
-	_AP.log("[%s] %s" % [pref,str(s)])
+	_AP.log_print("[%s] %s" % [pref,str(s)])
 
 
 ## Logs a message to the GodotAP log, but only in a Debug build.
 static func dblog(s: Variant) -> void:
 	if not OS.is_debug_build():
 		return
-	_AP.log(s)
+	_AP.log_print(s)
 
 
 ## Logs a warning to the GodotAP log and Godot warning console, but only in a Debug build.
@@ -585,7 +584,7 @@ func _poll() -> void:
 					if err:
 						if _connect_attempts >= 50:
 							status = AP_STATUS.DISCONNECTING
-							_AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
+							_AP.log_print("Connection to '%s' failed too much! Giving up!" % get_url())
 							if output_console and _connecting_part:
 								_connecting_part.text = "Connection Failed!"
 								_connecting_part.tooltip_text += "\nFailed connecting too many " + \
@@ -593,7 +592,7 @@ func _poll() -> void:
 										"or '/reconnect' to try again."
 								_connecting_part = null
 						else:
-							_AP.log("Connection to '%s' failed! Retrying (%d)" % \
+							_AP.log_print("Connection to '%s' failed! Retrying (%d)" % \
 									[get_url(), _connect_attempts])
 							_wss = not _wss
 							if _wss:
@@ -608,13 +607,13 @@ func _poll() -> void:
 					_socket.poll()
 					_socket_state = _socket.get_ready_state()
 					if _socket_state == WebSocketPeer.STATE_OPEN:
-						_AP.log("Connected to '%s'!" % get_url())
+						_AP.log_print("Connected to '%s'!" % get_url())
 						status = AP_STATUS.CONNECTING
 					elif _socket_state != WebSocketPeer.STATE_CONNECTING:
 						if _connect_attempts >= 50:
 							_socket.close()
 							status = AP_STATUS.DISCONNECTING
-							_AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
+							_AP.log_print("Connection to '%s' failed too much! Giving up!" % get_url())
 							if output_console and _connecting_part:
 								_connecting_part.text = "Connection Failed!"
 								_connecting_part.tooltip_text += "\nFailed connecting too many " + \
@@ -622,7 +621,7 @@ func _poll() -> void:
 										"or '/reconnect' to try again."
 								_connecting_part = null
 						else:
-							_AP.log("Connection to '%s' failed! Retrying (%d)" % \
+							_AP.log_print("Connection to '%s' failed! Retrying (%d)" % \
 									[get_url(), _connect_attempts])
 							_wss = not _wss
 							if _wss:
@@ -643,7 +642,7 @@ func _poll() -> void:
 					status = AP_STATUS.DISCONNECTED
 					disconnected.emit()
 				else:
-					_AP.log("Accidental disconnection; reconnecting!")
+					_AP.log_print("Accidental disconnection; reconnecting!")
 					ap_reconnect()
 					
 			WebSocketPeer.STATE_OPEN: # Running; handle communication
@@ -711,7 +710,7 @@ func _handle_command(json: Dictionary) -> void:
 				_connecting_part.text = "Connection Refused!"
 				_connecting_part.tooltip_text += "\nERROR(S): " + err_str
 				_connecting_part = null
-			_AP.log("Connection errors: %s" % err_str)
+			_AP.log_print("Connection errors: %s" % err_str)
 			connect_step.emit("ERR: %s" % err_str)
 			connectionrefused.emit(conn, json)
 			ap_disconnect()
@@ -772,7 +771,7 @@ func _handle_command(json: Dictionary) -> void:
 			_preparse_json(json)
 			var s: String = (output_console.printjson_command(json) if output_console
 				else _BaseConsole.printjson_out_str(json["data"]))
-			_AP.log("[PRINT] %s" % s)
+			_AP.log_print("[PRINT] %s" % s)
 			printjson.emit(json, s)
 			
 		"DataPackage":
@@ -851,14 +850,14 @@ func _handle_command(json: Dictionary) -> void:
 			conn.setreply.emit(json)
 			
 		"InvalidPacket":
-			_AP.log("[INVALID PACKET] Error with %s of command '%s' (%s)" % [
+			_AP.log_print("[INVALID PACKET] Error with %s of command '%s' (%s)" % [
 						json["type"],
 						json.get("original_cmd", "?"),
 						json["text"],
 					])
 			
 		_:
-			_AP.log("[UNHANDLED PACKET TYPE] %s" % str(json))
+			_AP.log_print("[UNHANDLED PACKET TYPE] %s" % str(json))
 
 
 #region DATAPACKS
@@ -1014,7 +1013,7 @@ func _receive_item(index: int, item: _NetworkItem) -> bool:
 	conn.obtained_item.emit(item)
 
 	if AP_LOG_RECIEVED:
-		_AP.log(msg)
+		_AP.log_print(msg)
 
 	if conn.received_items.size() == index:
 		conn.received_items.append(item)

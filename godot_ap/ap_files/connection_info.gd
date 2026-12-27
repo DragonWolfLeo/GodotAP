@@ -296,7 +296,7 @@ func send_bounce(
 ## [member _AP.deathlink_group].
 func send_deathlink(cause: String = ""):
 	if not _AP.archipelago.is_deathlink():
-		_AP.log("Tried to send DeathLink while DeathLink is not enabled!")
+		_AP.log_print("Tried to send DeathLink while DeathLink is not enabled!")
 		return
 	var cmd: Dictionary = {"data": {}}
 	if not cause.is_empty():
@@ -311,10 +311,10 @@ func send_deathlink(cause: String = ""):
 ## Requires TrapLink being enabled, see [method _AP.set_traplink].
 func send_traplink(trap_name: String):
 	if not _AP.archipelago.is_traplink():
-		_AP.log("Tried to send TrapLink while TrapLink is not enabled!")
+		_AP.log_print("Tried to send TrapLink while TrapLink is not enabled!")
 		return
 	if trap_name.is_empty():
-		_AP.log("Tried to send TrapLink without a trap name!")
+		_AP.log_print("Tried to send TrapLink without a trap name!")
 		return
 	var cmd: Dictionary = {"data": {}}
 	cmd["data"]["trap_name"] = trap_name
