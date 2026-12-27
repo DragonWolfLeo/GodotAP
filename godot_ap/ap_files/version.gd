@@ -1,4 +1,4 @@
-extends Resource
+extends RefCounted
 ## Software version description.
 ##
 ## @tutorial(Semantic Versioning): https://semver.org/

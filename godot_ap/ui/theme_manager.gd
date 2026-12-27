@@ -7,7 +7,7 @@ const _ThemeBox := _AP._ThemeBox
 
 signal update_theme(new_theme: Theme)
 
-@export var themes: Array[_ThemeBox]
+@export var themes: Array[_ThemeBox] = []
 @export var default_theme: _ThemeBox
 
 func _ready():

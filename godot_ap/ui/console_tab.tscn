@@ -7,9 +7,9 @@
 [ext_resource type="FontVariation" uid="uid://by743jyixqnxb" path="res://godot_ap/ui/themes/symbols_font.tres" id="4_t718y"]
 [ext_resource type="Script" path="res://godot_ap/ui/updown_lineedit.gd" id="5_dfvvx"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ksdsn"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1cnti"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ksdsn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8fs71"]
 font_size = 20
@@ -139,8 +139,8 @@ layout_mode = 2
 
 [node name="ShowPwd" type="CheckBox" parent="ConnectBox/Row/Box/Margins/VBox/Content/HBox"]
 layout_mode = 2
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_ksdsn")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1cnti")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ksdsn")
 
 [node name="Label4" type="Label" parent="ConnectBox/Row/Box/Margins/VBox/Content/HBox"]
 layout_mode = 2

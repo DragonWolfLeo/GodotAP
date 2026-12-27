@@ -23,7 +23,6 @@ theme_override_constants/margin_bottom = 8
 
 [node name="Tabs" type="TabContainer" parent="Margin"]
 layout_mode = 2
-current_tab = 0
 
 [node name="Theme" type="MarginContainer" parent="Margin/Tabs" node_paths=PackedStringArray("themes", "default_theme")]
 layout_mode = 2

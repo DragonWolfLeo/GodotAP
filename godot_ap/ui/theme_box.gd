@@ -5,7 +5,7 @@ const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 
 signal set_theme(path: String)
 @export var target_theme_path: String:
-	get():
+	get:
 		target_theme_path = target_theme_path.replace("res://godot_ap", _AP.get_folder_base())
 		return target_theme_path
 

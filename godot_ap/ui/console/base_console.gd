@@ -75,6 +75,10 @@ class _ConsoleWriter:
 		part.target = _target if _target else _console
 		return part
 
+	## Make another _ConsoleWriter as an instance of one.
+	func make_another(_console: _BaseConsole, _target: Control = null) -> _ConsoleWriter:
+		return _ConsoleWriter.make(_console, _target)
+
 	## Print the node into the console.
 	func add(node: Control) -> _ConsoleWriter:
 		_add_to_target(node)
@@ -88,7 +92,7 @@ class _ConsoleWriter:
 
 	## Add container into the console. Returns a new _ConsoleWriter with container as the new target.
 	func add_container(node: Control) -> _ConsoleWriter:
-		return make(console, _add_to_target(node))
+		return make_another(console, _add_to_target(node))
 	
 	## Print text into the console.
 	func add_text(text: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleWriter:
@@ -133,7 +137,7 @@ class _ConsoleWriter:
 	func add_header_spacing(vspace: float = -0.5) -> _ConsoleWriter:
 		if vspace < 0:
 			vspace = console.get_line_height() * abs(vspace)
-		return add(_make_spacing(Vector2(0,vspace)))
+		return add(_ConsoleWriter._make_spacing(Vector2(0,vspace)))
 
 	## Add an empty control
 	func add_blank() -> _ConsoleWriter:
@@ -322,7 +326,7 @@ func pop_dropdown(target: Control) -> VBoxContainer:
 	target.resized.connect(resize_window)
 	window.add_child(vbox)
 	window.ready.connect(resize_window)
-	window.tree_exiting.connect(target.resized.disconnect.bind(resize_window))
+	window.tree_exiting.connect(func(): target.resized.disconnect(resize_window))
 	add_child.call_deferred(window) # Defer adding it, to allow caller to add things to the vbox
 	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
 	return vbox
@@ -341,7 +345,7 @@ func add(part: Control) -> Control:
 
 func get_line_height() -> float:
 	var font_size: int = get_theme_font_size(&"font_size", &"Console_Label")
-	var fonts: Array[Font]
+	var fonts: Array[Font] = []
 	fonts.append(console_label_fonts.base_font)
 	fonts.append(console_label_fonts.bold_font)
 	fonts.append(console_label_fonts.italic_font)

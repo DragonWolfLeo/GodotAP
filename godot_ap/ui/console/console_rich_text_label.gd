@@ -18,7 +18,7 @@ var is_table: bool:
 			
 
 static var _scene: PackedScene = null:
-	get():
+	get:
 		if _scene == null:
 			_scene = load((_ConsoleRichTextLabel as GDScript).resource_path.replace(".gd", ".tscn"))
 		return _scene
@@ -66,7 +66,7 @@ static func make_player(id: int) -> _ConsoleRichTextLabelPart:
 
 ## Create and add a player part
 func add_player(id: int) -> _ConsoleRichTextLabelPart:
-	return add(make_player(id))
+	return add(_ConsoleRichTextLabel.make_player(id))
 
 ## Create a location part to add later
 static func make_location(id: int, data: _DataCache) -> _ConsoleRichTextLabelPart:
@@ -157,7 +157,7 @@ func remove_paragraph_and_all_after(paragraph: int = 1) -> void:
 		var removed: bool = false
 		while get_paragraph_count() > paragraph:
 			removed = true
-			remove_paragraph(paragraph, true)
+			remove_paragraph(paragraph)
 		if removed:
 			queue_reset_size()
 
@@ -167,7 +167,7 @@ func remove_paragraph_until(paragraph: int, until: int) -> int:
 	# Start at 1 because get_paragraph_count starts at 1
 	if paragraph >= 0 and paragraph <= until:
 		for i: int in range(paragraph, until):
-			remove_paragraph(paragraph, true)
+			remove_paragraph(paragraph)
 			num_removed += 1
 		queue_reset_size()
 	return num_removed

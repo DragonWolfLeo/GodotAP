@@ -2,7 +2,7 @@
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 const _SignalChooser := _AP._SignalChooser
 
-static var active_choosers: Array[_SignalChooser]
+static var active_choosers: Array[_SignalChooser] = []
 
 signal chosen(idx: int)
 var _choice: int = -1

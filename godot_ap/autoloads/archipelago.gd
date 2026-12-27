@@ -48,15 +48,15 @@ const _Version := preload("res://godot_ap/ap_files/version.gd")
 ## The tags for your game.
 @export var AP_GAME_TAGS: Array[String] = []
 ## The version of your client. Arbitrary number for you to manage.
-@export var AP_CLIENT_VERSION := _Version.val(0,0,0)
+@onready var AP_CLIENT_VERSION := _Version.val(0,0,0)
 ## The target AP version. Not arbitrary - used in [code]Connect[/code] packet.
-@export var AP_VERSION := _Version.val(0,5,0)
+@onready var AP_VERSION := _Version.val(0,5,0)
 ## The [enum ITEM_HANDLING] to use when connecting.
 @export var AP_ITEM_HANDLING := ITEM_HANDLING.ALL
 
 @export_group("Extra Options")
 ## Aliases for Traps in TrapLink. When the key is received, the value will be used instead.
-@export var TRAP_LINK_ALIASES: Dictionary
+@export var TRAP_LINK_ALIASES: Dictionary = {}
 
 @export_group("Client Settings")
 ## Prints what items have been previously collected when reconnecting to a slot.
@@ -134,6 +134,9 @@ signal creds_updated(creds: _APCredentials)
 # Debug purposes
 @warning_ignore("unused_signal")
 signal _logged_message(msg: String)
+
+func _on_creds_updated(_creds: _APCredentials):
+	creds_updated.emit(_creds)
 #endregion
 
 
@@ -321,13 +324,13 @@ var creds: _APCredentials = _APCredentials.new() :
 	set(val):
 		if creds != val:
 			if val is _APCredentials:
-				if val.updated.is_connected(creds_updated.emit):
-					val.updated.disconnect(creds_updated.emit)
+				if val.updated.is_connected(_on_creds_updated):
+					val.updated.disconnect(_on_creds_updated)
 			creds = val
 			if creds:
 				creds_updated.emit(creds)
-				if not creds.updated.is_connected(creds_updated.emit):
-					creds.updated.connect(creds_updated.emit)
+				if not creds.updated.is_connected(_on_creds_updated):
+					creds.updated.connect(_on_creds_updated)
 ## The current APLock object. Saving an APLock object in a save file allows you to lock it to a 
 ## particular room.
 ## [br][br]
@@ -862,7 +865,7 @@ func _handle_command(json: Dictionary) -> void:
 
 #region DATAPACKS
 # Local cache of DataPackages used when connecting
-var _datapack_cache: Dictionary 
+var _datapack_cache: Dictionary = {}
 # List of DataPackages that are still being waited for
 var _datapack_pending: Array[String] = [] 
 
@@ -1181,7 +1184,7 @@ func load_console(console_scene: Node, as_child := true) -> bool:
 func open_console() -> void:
 	if output_console:
 		return
-	var console: Node = load("%s/ui/ap_console_window.tscn" % get_folder_base()).instantiate()
+	var console: Node = load("%s/ui/ap_console_window.tscn" % _AP.get_folder_base()).instantiate()
 	load_console(console)
 	await console.tree_entered
 	if console is Window:
@@ -1509,7 +1512,7 @@ func _enter_tree() -> void:
 func _init():
 	init_command_manager(true)
 	_poll.call_deferred()
-	creds.updated.connect(creds_updated.emit)
+	creds.updated.connect(_on_creds_updated)
 
 
 func _ready():

@@ -10,10 +10,10 @@ const _ConsoleCommand := _AP._ConsoleCommand
 signal debug_toggled(disabled: bool)
 
 # The commands currently available to use.
-var _commands: Array[_ConsoleCommand]
+var _commands: Array[_ConsoleCommand] = []
 
 # Commands currently available to use, indexed by name.
-var _commands_by_name: Dictionary
+var _commands_by_name: Dictionary = {}
 
 ## Controls if debug commands should be hidden.
 ## Cannot be modified in non-debug builds.
@@ -31,7 +31,7 @@ var debug_hidden := true :
 ## [br][br]
 ## Elements should take a [_CommandManager] for the first parameter and a [String] for the second.
 ## Returned values will be ignored.
-var default_procs: Array[Callable] 
+var default_procs: Array[Callable] = []
 
 ## The console to output to.
 var console: _BaseConsole = null

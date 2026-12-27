@@ -25,7 +25,7 @@ func add_text_split(main_label: _ConsoleLabel) -> void:
 		return
 	var words := main_label.text.split(" ")
 	main_label.text = ""
-	var labels: Array[Control]
+	var labels: Array[Control] = []
 	var hspace: int = roundi(main_label.get_theme_font("font").get_string_size(" ",HORIZONTAL_ALIGNMENT_LEFT, -1, main_label.get_theme_font_size("font_size")).x)
 	for word in words:
 		var d := main_label.make_dupe()

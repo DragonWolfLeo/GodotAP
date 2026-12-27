@@ -31,6 +31,10 @@ class _RichTextConsoleWriter extends _ConsoleWriter:
 		part.target_rich_text_label = _target if _target is _ConsoleRichTextLabel else null
 		return part
 
+	## Make another _ConsoleWriter as an instance of one.
+	func make_another(_console: _BaseConsole, _target: Control = null) -> _ConsoleWriter:
+		return _RichTextConsoleWriter.make(_console, _target)
+
 	func _add_to_target(node: Control) -> Control:
 		if is_table:
 			node.queue_free()
@@ -113,7 +117,7 @@ class _RichTextConsoleWriter extends _ConsoleWriter:
 	func add_text_container() -> _ConsoleWriter:
 		if _current_console_rich_text_label and is_instance_valid(_current_console_rich_text_label):
 			_current_console_rich_text_label.add_line()
-			return make(console, _current_console_rich_text_label)
+			return make_another(console, _current_console_rich_text_label)
 		return add_container(_ConsoleRichTextLabel.make())
 
 	## Add table into the console. Returns new _ConsoleWriter with container as the new target.

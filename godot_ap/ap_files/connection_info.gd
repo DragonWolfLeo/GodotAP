@@ -26,11 +26,11 @@ var player_id: int
 ## The ID of your team.
 var team_id: int 
 ## The [code]slot_data[/code] from the server.
-var slot_data: Dictionary 
+var slot_data: Dictionary = {}
 ## The players in this Multiworld.
-var players: Array[_NetworkPlayer] 
+var players: Array[_NetworkPlayer] = []
 ## The slots in this Multiworld.
-var slots: Array[_NetworkSlot] 
+var slots: Array[_NetworkSlot] = []
 ## The checked status of the locations for this slot, by location ID.
 var slot_locations: Dictionary = {}
 ## The NetworkItems received from the server, in index order.
@@ -202,7 +202,7 @@ func set_notify(key: String, proc: Callable) -> void:
 			proc.call(json.get("value")))
 
 # Queue of keys to retrieve values of from the server.
-var _retrieve_queue: Dictionary
+var _retrieve_queue: Dictionary = {}
 
 
 ## Sends a [code]Get[/code] packet, and connects [param proc] to be called once when the result is 
@@ -232,8 +232,8 @@ func update_hint(loc: int, plyr: int, status: _NetworkHint.STATUS) -> void:
 	_AP.archipelago.send_command("UpdateHint", { "location": loc, "player": plyr, "status": status })
 
 
-var _scout_cache: Dictionary
-var _scout_queue: Dictionary
+var _scout_cache: Dictionary = {}
+var _scout_queue: Dictionary = {}
 
 
 ## Sends a [code]LocationScouts[/code] packet, and connects [param proc]

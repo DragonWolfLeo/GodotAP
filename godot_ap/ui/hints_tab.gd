@@ -14,7 +14,7 @@ const _Util := _AP._Util
 @onready var hint_console: _BaseConsole = $Console.console
 
 var hint_container: Container
-var headings: Array[_ConsoleLabel]
+var headings: Array[_ConsoleLabel] = []
 
 var sort_ascending: Array[bool] = [true,true,true,true,false]
 var sort_cols: Array[int] = [4,0,2,1,3]

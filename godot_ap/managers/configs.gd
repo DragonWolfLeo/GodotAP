@@ -33,7 +33,7 @@ var uuid: String :
 
 
 ## Generate a version 4 UUID.
-static func generate_uuid() -> String:
+func generate_uuid() -> String:
 	var ret := ""
 	for q in 8:
 		ret += String.num_int64(randi_range(0, 16), 16, true)

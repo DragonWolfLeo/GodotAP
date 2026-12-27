@@ -28,6 +28,11 @@ func setup():
 		_AP.archipelago.set_tags(["TextOnly"])
 	_AP.archipelago.creds_updated.connect(save_connection)
 	load_connection()
+
+	# Allow console window to be separate from game
+	# IMPORTANT: This may potentially interfere with the game you're modding. Remove this line if it causes problems.
+	get_window().gui_embed_subwindows = false
+
 	# Open the windowed console
 	_AP.archipelago.open_console()
 

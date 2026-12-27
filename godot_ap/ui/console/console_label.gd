@@ -8,7 +8,7 @@ const _DataCache := _AP._DataCache
 const _NetworkPlayer := _AP._NetworkPlayer
 
 static var _scene: PackedScene = null:
-	get():
+	get:
 		if _scene == null:
 			_scene = load((_ConsoleLabel as GDScript).resource_path.replace(".gd", ".tscn"))
 		return _scene
