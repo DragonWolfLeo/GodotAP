@@ -32,7 +32,7 @@ var players: Array[_NetworkPlayer]
 ## The slots in this Multiworld.
 var slots: Array[_NetworkSlot] 
 ## The checked status of the locations for this slot, by location ID.
-var slot_locations: Dictionary[int, bool] = {}
+var slot_locations: Dictionary = {}
 ## The NetworkItems received from the server, in index order.
 var received_items: Array[_NetworkItem] = []
 ## The hints for this slot.
@@ -44,9 +44,9 @@ var hints: Array[_NetworkHint] = [] :
 		return hints
 
 ## All locations, by ID.
-var locations: Dictionary[int, _APLocation] = {}
+var locations: Dictionary = {}
 ## All locations, by name.
-var locs_by_name: Dictionary[String, _APLocation] = {}
+var locs_by_name: Dictionary = {}
 
 
 func _received_index(index: int) -> bool:
@@ -115,38 +115,43 @@ func _load_locations() -> void:
 
 
 # Incoming server packets
-@warning_ignore_start("unused_signal")
 ## Emitted when a [code]Bounce[/code] packet is received.
+@warning_ignore("unused_signal")
 signal bounce(json: Dictionary)
 ## Emitted when a [code]Bounce[/code] packet of type [code]DeathLink[/code] is received.
 ## Sent after [signal bounce].
+@warning_ignore("unused_signal")
 signal deathlink(source: String, cause: String, json: Dictionary)
 ## Emitted when a [code]Bounce[/code] packet of type [code]TrapLink[/code] is received. Sent after 
 ## [signal bounce].
 ## [param trap_name] will be the trap name AFTER resolving the received name through 
 ## [member _AP.TRAP_LINK_ALIASES].
+@warning_ignore("unused_signal")
 signal traplink(source: String, trap_name: String, json: Dictionary)
 ## Emitted when a [code]SetReply[/code] packet is received.
 signal setreply(json: Dictionary)
 ## Emitted when a [code]RoomUpdate[/code] packet is received.
+@warning_ignore("unused_signal")
 signal roomupdate(json: Dictionary)
 ## Emitted for each item received.
+@warning_ignore("unused_signal")
 signal obtained_item(item: _NetworkItem)
 ## Emitted for each item [i]packet[/i] received, after [signal obtained_item]
 ## is emitted for each individual item.
+@warning_ignore("unused_signal")
 signal obtained_items(items: Array[_NetworkItem])
 ## Emitted when the server re-sends ALL obtained items, after
 ## [signal obtained_items] fires.
+@warning_ignore("unused_signal")
 signal refresh_items(items: Array[_NetworkItem])
 ## Used as part of the [method set_hint_notify] / [method install_hint_listener] functions.
 ## Use [method set_hint_notify] instead of connecting to this signal directly.
 signal _on_hint_update(hints: Array[_NetworkHint])
 ## Emitted when a scout packet containing ALL locations is received (see [method force_scout_all]).
 signal all_scout_cached
-@warning_ignore_restore("unused_signal")
 
 # Outgoing server packets
-var _notified_keys: Dictionary[String, bool] = {}
+var _notified_keys: Dictionary = {}
 var _hint_listening: bool = false
 
 
@@ -197,7 +202,7 @@ func set_notify(key: String, proc: Callable) -> void:
 			proc.call(json.get("value")))
 
 # Queue of keys to retrieve values of from the server.
-var _retrieve_queue: Dictionary[String, Array]
+var _retrieve_queue: Dictionary
 
 
 ## Sends a [code]Get[/code] packet, and connects [param proc] to be called once when the result is 
@@ -227,8 +232,8 @@ func update_hint(loc: int, plyr: int, status: _NetworkHint.STATUS) -> void:
 	_AP.archipelago.send_command("UpdateHint", { "location": loc, "player": plyr, "status": status })
 
 
-var _scout_cache: Dictionary[int, _NetworkItem]
-var _scout_queue: Dictionary[int, Array]
+var _scout_cache: Dictionary
+var _scout_queue: Dictionary
 
 
 ## Sends a [code]LocationScouts[/code] packet, and connects [param proc]

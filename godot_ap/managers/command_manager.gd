@@ -13,7 +13,7 @@ signal debug_toggled(disabled: bool)
 var _commands: Array[_ConsoleCommand]
 
 # Commands currently available to use, indexed by name.
-var _commands_by_name: Dictionary[String, _ConsoleCommand]
+var _commands_by_name: Dictionary
 
 ## Controls if debug commands should be hidden.
 ## Cannot be modified in non-debug builds.

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dso4e02l3ba72"]
 
-[ext_resource type="Script" uid="uid://bsaf4ajtj502" path="res://godot_ap/ui/console/console_rich_text_label.gd" id="1_xhbkq"]
+[ext_resource type="Script" path="res://godot_ap/ui/console/console_rich_text_label.gd" id="1_xhbkq"]
 
 [node name="ConsoleRichTextLabel" type="RichTextLabel"]
 anchors_preset = 10

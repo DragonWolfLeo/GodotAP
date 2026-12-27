@@ -25,7 +25,7 @@ enum STATUS {
 }
 
 ## A mapping of [enum STATUS] to [String]s for display purposes.
-static var status_names: Dictionary[STATUS, String] = {
+static var status_names: Dictionary = {
 	STATUS.FOUND: "Found",
 	STATUS.UNSPECIFIED: "Unspecified",
 	STATUS.NON_PRIORITY: "No Priority",
@@ -33,8 +33,8 @@ static var status_names: Dictionary[STATUS, String] = {
 	STATUS.PRIORITY: "Priority",
 	STATUS.NOT_FOUND: "Not Found",
 }
-## A mapping of [enum STATUS] to [enum _AP.RICH_COLOR] for display purposes.
-static var status_colors: Dictionary[STATUS, _AP.RICH_COLOR] = {
+## A mapping of [enum STATUS] to [enum AP.RICH_COLOR] for display purposes.
+static var status_colors: Dictionary = {
 	STATUS.FOUND: _AP.RICH_COLOR.GREEN,
 	STATUS.UNSPECIFIED: _AP.RICH_COLOR.NIL,
 	STATUS.NON_PRIORITY: _AP.RICH_COLOR.SLATEBLUE,

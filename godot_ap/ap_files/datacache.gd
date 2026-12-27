@@ -5,9 +5,9 @@ const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 const _DataCache := _AP._DataCache
 
 ## A [Dictionary] mapping item names to their numerical IDs.
-var item_name_to_id: Dictionary[String, int] = {}
+var item_name_to_id: Dictionary = {}
 ## A [Dictionary] mapping location names to their numerical IDs.
-var location_name_to_id: Dictionary[String, int] = {}
+var location_name_to_id: Dictionary = {}
 ## Checksum for the data.
 var checksum: String = ""
 
@@ -16,11 +16,11 @@ var checksum: String = ""
 static func from(data: Dictionary) -> _DataCache:
 	var c := _DataCache.new()
 	
-	c.item_name_to_id.assign(data.get("item_name_to_id", c.item_name_to_id))
+	c.item_name_to_id = data.get("item_name_to_id", c.item_name_to_id)
 	for k in c.item_name_to_id.keys():
 		c.item_name_to_id[k] = c.item_name_to_id[k] as int
 	
-	c.location_name_to_id.assign(data.get("location_name_to_id", c.location_name_to_id))
+	c.location_name_to_id = data.get("location_name_to_id", c.location_name_to_id)
 	for k in c.location_name_to_id.keys():
 		c.location_name_to_id[k] = c.location_name_to_id[k] as int
 		

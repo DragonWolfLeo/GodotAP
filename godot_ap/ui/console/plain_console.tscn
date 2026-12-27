@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bwamxuo3s7c8n"]
 
-[ext_resource type="Script" uid="uid://clto4u45y5qq0" path="res://godot_ap/ui/console/rich_text_console.gd" id="1_barp2"]
+[ext_resource type="Script" path="res://godot_ap/ui/console/rich_text_console.gd" id="1_barp2"]
 
 [node name="Console" type="Control" node_paths=PackedStringArray("scroll_cont", "parts_cont")]
 custom_minimum_size = Vector2(150, 150)
@@ -30,7 +30,6 @@ theme_type_variation = &"Console_BG"
 [node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer"]
 layout_mode = 2
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 4
 
 [node name="PartsContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer"]
 layout_mode = 2

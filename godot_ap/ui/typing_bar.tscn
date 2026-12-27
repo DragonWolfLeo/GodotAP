@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://hifmj2cuuh1b"]
 
-[ext_resource type="Script" uid="uid://b3a0pgbdh0yqj" path="res://godot_ap/ui/typing_bar.gd" id="1_10hap"]
+[ext_resource type="Script" path="res://godot_ap/ui/typing_bar.gd" id="1_10hap"]
 [ext_resource type="PackedScene" uid="uid://cm123kfw5gslb" path="res://godot_ap/ui/stringbar.tscn" id="3_24fl5"]
 
 [node name="TypingBar" type="LineEdit" node_paths=PackedStringArray("autofill_rect", "autofill_edit")]
-custom_minimum_size = Vector2(0, 47)
+custom_minimum_size = Vector2(0, 35)
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
@@ -33,7 +33,7 @@ layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 offset_left = 30.0
-offset_top = -47.0
+offset_top = -35.0
 offset_right = -30.0
-offset_bottom = -47.0
+offset_bottom = -35.0
 grow_vertical = 0

@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://bx4d5pih77vp4"]
 
 [ext_resource type="PackedScene" uid="uid://c51q4vrwhlcl7" path="res://godot_ap/ui/console_container.tscn" id="1_karta"]
-[ext_resource type="Script" uid="uid://cs0261v4jx4b" path="res://godot_ap/ui/slider_box.gd" id="2_t718y"]
-[ext_resource type="Script" uid="uid://do8ua21ppl1de" path="res://godot_ap/ui/custom_containers/custom_label.gd" id="3_karta"]
-[ext_resource type="Script" uid="uid://cyc8jkqjagswj" path="res://godot_ap/ui/connect_box.gd" id="4_rlrcu"]
+[ext_resource type="Script" path="res://godot_ap/ui/slider_box.gd" id="2_t718y"]
+[ext_resource type="Script" path="res://godot_ap/ui/custom_containers/custom_label.gd" id="3_karta"]
+[ext_resource type="Script" path="res://godot_ap/ui/connect_box.gd" id="4_rlrcu"]
 [ext_resource type="FontVariation" uid="uid://by743jyixqnxb" path="res://godot_ap/ui/themes/symbols_font.tres" id="4_t718y"]
-[ext_resource type="Script" uid="uid://cety6nqnci3n6" path="res://godot_ap/ui/updown_lineedit.gd" id="5_dfvvx"]
+[ext_resource type="Script" path="res://godot_ap/ui/updown_lineedit.gd" id="5_dfvvx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ksdsn"]
 

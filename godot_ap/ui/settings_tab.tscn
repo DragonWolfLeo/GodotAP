@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://dp2yir3r1061y"]
 
-[ext_resource type="Script" uid="uid://nuk1liowalgx" path="res://godot_ap/ui/SettingsTab.gd" id="1_vvcbk"]
-[ext_resource type="Script" uid="uid://b2s7dh7bhjw7m" path="res://godot_ap/ui/theme_manager.gd" id="2_4hq1s"]
-[ext_resource type="Script" uid="uid://cttniyxj6oq7h" path="res://godot_ap/ui/theme_box.gd" id="3_aogvt"]
+[ext_resource type="Script" path="res://godot_ap/ui/SettingsTab.gd" id="1_vvcbk"]
+[ext_resource type="Script" path="res://godot_ap/ui/theme_manager.gd" id="2_4hq1s"]
+[ext_resource type="Script" path="res://godot_ap/ui/theme_box.gd" id="3_aogvt"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_oksvb"]
 

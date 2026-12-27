@@ -56,7 +56,7 @@ const _Version := preload("res://godot_ap/ap_files/version.gd")
 
 @export_group("Extra Options")
 ## Aliases for Traps in TrapLink. When the key is received, the value will be used instead.
-@export var TRAP_LINK_ALIASES: Dictionary[String, String]
+@export var TRAP_LINK_ALIASES: Dictionary
 
 @export_group("Client Settings")
 ## Prints what items have been previously collected when reconnecting to a slot.
@@ -227,7 +227,7 @@ enum SPECIAL_COLOR {
 }
 
 ## Mapping of [enum SPECIAL_COLOR] values to [enum RICH_COLOR] values.
-static var special_colors: Dictionary[SPECIAL_COLOR, RICH_COLOR] = {
+static var special_colors: Dictionary = {
 	SPECIAL_COLOR.ANY_PLAYER: RICH_COLOR.YELLOW,
 	SPECIAL_COLOR.OWN_PLAYER: RICH_COLOR.MAGENTA,
 	SPECIAL_COLOR.ITEM_PROG: RICH_COLOR.PLUM,
@@ -929,7 +929,7 @@ func _cache_datapacks() -> void:
 
 
 # [DataPackage] objects for each game.
-static var _data_caches: Dictionary[String, _DataCache] = {} 
+static var _data_caches: Dictionary = {} 
 
 
 ## Returns a [_DataCache] for the specified game.

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://cgq7n1figlpu3"]
 
-[ext_resource type="Script" uid="uid://ctx0wt81itx32" path="res://godot_ap/ui/console_window_container.gd" id="1_gj1xe"]
+[ext_resource type="Script" path="res://godot_ap/ui/console_window_container.gd" id="1_gj1xe"]
 [ext_resource type="PackedScene" uid="uid://bx4d5pih77vp4" path="res://godot_ap/ui/console_tab.tscn" id="2_704wl"]
 [ext_resource type="PackedScene" uid="uid://dhya6ucgf72i8" path="res://godot_ap/ui/hints_tab.tscn" id="7_sh7qn"]
 
