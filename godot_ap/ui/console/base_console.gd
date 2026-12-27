@@ -509,19 +509,19 @@ func printjson_out(elems: Array, target_writer: _ConsoleWriter) -> String:
 			continue
 		match elem.get("type", "text"):
 			"hint_status":
-				var stat = elem["hint_status"] as _NetworkHint.Status
+				var stat = elem["hint_status"] as _NetworkHint.STATUS
 				var stat_name: String = _NetworkHint.status_names.get(stat, "(unknown)")
-				var color: _AP.RichColor = _NetworkHint.status_colors.get(stat, _AP.RichColor.RED)
+				var color: _AP.RICH_COLOR = _NetworkHint.status_colors.get(stat, _AP.RICH_COLOR.RED)
 
 				target_writer.add_text(txt, stat_name, _AP._ComplexColor.as_rich(color))
 			"player_name":
-				target_writer.add_text(txt, "Arbitrary Player Name", _AP._ComplexColor.as_special(_AP.SpecialColor.ANY_PLAYER))
+				target_writer.add_text(txt, "Arbitrary Player Name", _AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.ANY_PLAYER))
 			"item_name":
-				target_writer.add_text(txt, "Arbitrary Item Name", _AP._ComplexColor.as_special(_AP.SpecialColor.ITEM))
+				target_writer.add_text(txt, "Arbitrary Item Name", _AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.ITEM))
 			"location_name":
-				target_writer.add_text(txt, "Arbitrary Location Name", _AP._ComplexColor.as_special(_AP.SpecialColor.LOCATION))
+				target_writer.add_text(txt, "Arbitrary Location Name", _AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.LOCATION))
 			"entrance_name":
-				target_writer.add_text(txt, "Arbitrary Entrance Name", _AP._ComplexColor.as_special(_AP.SpecialColor.LOCATION))
+				target_writer.add_text(txt, "Arbitrary Entrance Name", _AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.LOCATION))
 			"player_id":
 				var plyr_id = int(txt)
 				target_writer.add_player(plyr_id)

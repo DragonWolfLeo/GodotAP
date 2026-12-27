@@ -134,32 +134,32 @@ func output_helptext(console: _BaseConsole, target: Control = null) -> void:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			writer.add_indented_container(HELPTEXT_INDENT).add_text(ht.text,
 					"",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			
 	elif target is _ConsoleFoldableContainer:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			var vbox_writer := writer.add_indented_container(HELPTEXT_INDENT).add_vbox_container()
 			vbox_writer.add_text(ht.text,
 					"",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			vbox_writer.add_header_spacing(0)
 
 	elif target is Container:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			writer.add_indented_container(HELPTEXT_INDENT).add_text(ht.text,
 					"",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			writer.add_indented_container(-HELPTEXT_INDENT)
 
@@ -168,7 +168,7 @@ func output_helptext(console: _BaseConsole, target: Control = null) -> void:
 func output_usage(console: _BaseConsole) -> void:
 	console.add_text("Usage:\n%s" % get_helptext(),
 			"",
-			_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+			_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 
 
 ## Returns [code]true[/code] if this command is currently disabled. Returns [code]false[/code]

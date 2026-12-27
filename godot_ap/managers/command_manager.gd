@@ -106,7 +106,7 @@ func call_cmd(msg: String) -> void:
 	if cmd and cmd.call_proc:
 		if cmd.is_disabled():
 			console.writer.add_text("Command '%s' is disabled!" % cmd.text, "",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 		else:
 			cmd.call_proc.call(self, cmd, msg)
 	else:
@@ -158,7 +158,7 @@ func setup_basic_commands() -> void:
 			var folder_writer = writer.add_foldable_container("[ COMMAND HELP ]",
 				"Commands shown may vary based on various conditions, such as if you are" +
 				" connected to an Archipelago server or not.",
-				_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+				_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			folder_writer.add_header_spacing()
 			for cmd in mgr.get_commands().filter(func(cmd):
 					return not (cmd.is_disabled() or cmd.is_debug())):
@@ -190,7 +190,7 @@ func setup_debug_commands() -> void:
 		.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 			mgr.console.writer.add_header_spacing()
 			mgr.console.writer.add_text("Debug Help:", "",
-					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			for cmd in mgr.get_commands().filter(func(cmd):
 				return not cmd.is_disabled() and cmd.is_debug()):
 				cmd.output_helptext(mgr.console)
@@ -202,10 +202,10 @@ func setup_debug_commands() -> void:
 			mgr.console.writer.add_header_spacing()
 			if debug_hidden:
 				mgr.console.writer.add_text("Debug mode disabled", "",
-						_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+						_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			else:
 				mgr.console.writer.add_text(
 						"Debug mode enabled. Use '/db_help' for debug commands.",
 						"",
-						_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+						_AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.UI_MESSAGE))
 			mgr.console.writer.add_header_spacing()))

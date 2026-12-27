@@ -223,7 +223,7 @@ func _on_retrieve(json: Dictionary) -> void:
 ## Sends an [code]UpdateHint[/code] packet, updating the status of an existing hint
 ## The hint is identified by [param loc], [param plyr], which are the IDs for the location it is for
 ## and the player who needs to find it respectively.
-func update_hint(loc: int, plyr: int, status: _NetworkHint.Status) -> void:
+func update_hint(loc: int, plyr: int, status: _NetworkHint.STATUS) -> void:
 	_AP.archipelago.send_command("UpdateHint", { "location": loc, "player": plyr, "status": status })
 
 

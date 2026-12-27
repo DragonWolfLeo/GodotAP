@@ -27,7 +27,7 @@ func setup():
 	_AP.archipelago.AP_CLIENT_VERSION = _Version.val(0,1,0) # GodotAP CommonClient version
 	_AP.log(_AP.archipelago.AP_CLIENT_VERSION)
 	_AP.archipelago.set_tags(["TextOnly"])
-	_AP.archipelago.AP_ITEM_HANDLING = _AP.ItemHandling.ALL
+	_AP.archipelago.AP_ITEM_HANDLING = _AP.ITEM_HANDLING.ALL
 	_AP.archipelago.creds_updated.connect(save_connection)
 	load_connection()
 	# Open the windowed console

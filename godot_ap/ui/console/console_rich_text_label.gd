@@ -60,8 +60,8 @@ static func make_player(id: int) -> _ConsoleRichTextLabelPart:
 	var ttip = "Game: %s" % _AP.archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (_AP.SpecialColor.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
-		_AP.SpecialColor.ANY_PLAYER)
+	var color := (_AP.SPECIAL_COLOR.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
+		_AP.SPECIAL_COLOR.ANY_PLAYER)
 	return _ConsoleRichTextLabelPart.make_text(player.name, ttip, _AP._ComplexColor.as_special(color))
 
 ## Create and add a player part
@@ -70,7 +70,7 @@ func add_player(id: int) -> _ConsoleRichTextLabelPart:
 
 ## Create a location part to add later
 static func make_location(id: int, data: _DataCache) -> _ConsoleRichTextLabelPart:
-	return _ConsoleRichTextLabelPart.make_text(data.get_loc_name(id), "", _AP._ComplexColor.as_special(_AP.SpecialColor.LOCATION))
+	return _ConsoleRichTextLabelPart.make_text(data.get_loc_name(id), "", _AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.LOCATION))
 
 ## Create an item part to add later
 static func make_item(id: int, flags: int, data: _DataCache) -> _ConsoleRichTextLabelPart:

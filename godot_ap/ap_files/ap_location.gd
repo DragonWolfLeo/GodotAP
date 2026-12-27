@@ -10,7 +10,7 @@ var id: int
 ## The location's name.
 var name: String
 ## Priority of the location as given by a hint.
-var hint_status: _NetworkHint.Status
+var hint_status: _NetworkHint.STATUS
 
 
 ## Static factory method.
@@ -26,7 +26,7 @@ static func nil() -> _APLocation:
 	var ret := _APLocation.new()
 	ret.id = -9999
 	ret.name = "INVALID"
-	ret.hint_status = _NetworkHint.Status.UNSPECIFIED
+	ret.hint_status = _NetworkHint.STATUS.UNSPECIFIED
 	return ret
 
 

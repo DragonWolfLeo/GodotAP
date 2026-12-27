@@ -51,8 +51,8 @@ const _Version := preload("res://godot_ap/ap_files/version.gd")
 @export var AP_CLIENT_VERSION := _Version.val(0,0,0)
 ## The target AP version. Not arbitrary - used in [code]Connect[/code] packet.
 @export var AP_VERSION := _Version.val(0,5,0)
-## The [enum ItemHandling] to use when connecting.
-@export var AP_ITEM_HANDLING := ItemHandling.ALL
+## The [enum ITEM_HANDLING] to use when connecting.
+@export var AP_ITEM_HANDLING := ITEM_HANDLING.ALL
 
 @export_group("Extra Options")
 ## Aliases for Traps in TrapLink. When the key is received, the value will be used instead.
@@ -140,18 +140,18 @@ signal _logged_message(msg: String)
 #region COLORS
 ## Represents a color in one of multiple formats.
 class _ComplexColor:
-	## The [enum _AP.RichColor] or [code]null[/code].
+	## The [enum _AP.RICH_COLOR] or [code]null[/code].
 	var rich :
 		set(val):
-			if val is RichColor:
+			if val is RICH_COLOR:
 				rich = val
 				special = null
 				plain = null
 			else: rich = null
-	## The [enum _AP.SpecialColor] or [code]null[/code].
+	## The [enum _AP.SPECIAL_COLOR] or [code]null[/code].
 	var special :
 		set(val):
-			if val is SpecialColor:
+			if val is SPECIAL_COLOR:
 				rich = null
 				special = val
 				plain = null
@@ -169,15 +169,15 @@ class _ComplexColor:
 			else: plain = null
 	
 	
-	## Construct a complex color representing a [enum _AP.RichColor] value.
-	static func as_rich(color: RichColor) -> _ComplexColor:
+	## Construct a complex color representing a [enum _AP.RICH_COLOR] value.
+	static func as_rich(color: RICH_COLOR) -> _ComplexColor:
 		var ret := _ComplexColor.new()
 		ret.rich = color
 		return ret
 
 
-	## Construct a complex color representing a [enum _AP.SpecialColor] value.
-	static func as_special(color: SpecialColor) -> _ComplexColor:
+	## Construct a complex color representing a [enum _AP.SPECIAL_COLOR] value.
+	static func as_special(color: SPECIAL_COLOR) -> _ComplexColor:
 		var ret := _ComplexColor.new()
 		ret.special = color
 		return ret
@@ -202,59 +202,59 @@ class _ComplexColor:
 	func calculate(node: Control) -> Color:
 		if rich:
 			return _AP.get_rich_color(node, rich)
-		if special is SpecialColor:
+		if special is SPECIAL_COLOR:
 			return _AP.get_special_color(node, special)
 		return _AP.color_from_name(node, plain if plain is String else "nil")
 		
 		
 	## A default value.
-	static var NIL := as_rich(_AP.RichColor.NIL)
+	static var NIL := as_rich(_AP.RICH_COLOR.NIL)
 
 
 ## Constants representing colors used by the AP console (as color names)
 ## Used with [_AP._ComplexColor] or [method _AP.get_rich_color].
-enum RichColor {
+enum RICH_COLOR {
 	NIL, RED, GREEN, YELLOW, BLUE,
 	MAGENTA, CYAN, WHITE, BLACK, SLATEBLUE,
 	PLUM, SALMON, ORANGE, GOLD,
 }
 ## Constants representing colors used by the AP console (as use purposes)
-## Each of these translates to a [enum RichColor] via the [member _AP.special_colors] dictionary.
+## Each of these translates to a [enum RICH_COLOR] via the [member _AP.special_colors] dictionary.
 ## Used with [_AP._ComplexColor] or [method _AP.get_special_color].
-enum SpecialColor {
+enum SPECIAL_COLOR {
 	ANY_PLAYER, OWN_PLAYER, ITEM_PROG, ITEM, ITEM_USEFUL, ITEM_TRAP, ITEM_PROGUSEFUL,
 	LOCATION, UI_MESSAGE, DEBUG,
 }
 
-## Mapping of [enum SpecialColor] values to [enum RichColor] values.
-static var special_colors: Dictionary[SpecialColor, RichColor] = {
-	SpecialColor.ANY_PLAYER: RichColor.YELLOW,
-	SpecialColor.OWN_PLAYER: RichColor.MAGENTA,
-	SpecialColor.ITEM_PROG: RichColor.PLUM,
-	SpecialColor.ITEM: RichColor.CYAN,
-	SpecialColor.ITEM_USEFUL: RichColor.SLATEBLUE,
-	SpecialColor.ITEM_TRAP: RichColor.SALMON,
-	SpecialColor.ITEM_PROGUSEFUL: RichColor.GOLD,
-	SpecialColor.LOCATION: RichColor.GREEN,
-	SpecialColor.UI_MESSAGE: RichColor.GOLD,
-	SpecialColor.DEBUG: RichColor.MAGENTA,
+## Mapping of [enum SPECIAL_COLOR] values to [enum RICH_COLOR] values.
+static var special_colors: Dictionary[SPECIAL_COLOR, RICH_COLOR] = {
+	SPECIAL_COLOR.ANY_PLAYER: RICH_COLOR.YELLOW,
+	SPECIAL_COLOR.OWN_PLAYER: RICH_COLOR.MAGENTA,
+	SPECIAL_COLOR.ITEM_PROG: RICH_COLOR.PLUM,
+	SPECIAL_COLOR.ITEM: RICH_COLOR.CYAN,
+	SPECIAL_COLOR.ITEM_USEFUL: RICH_COLOR.SLATEBLUE,
+	SPECIAL_COLOR.ITEM_TRAP: RICH_COLOR.SALMON,
+	SPECIAL_COLOR.ITEM_PROGUSEFUL: RICH_COLOR.GOLD,
+	SPECIAL_COLOR.LOCATION: RICH_COLOR.GREEN,
+	SPECIAL_COLOR.UI_MESSAGE: RICH_COLOR.GOLD,
+	SPECIAL_COLOR.DEBUG: RICH_COLOR.MAGENTA,
 }
 
 
-## Checks if [param s] matches a [enum RichColor].
+## Checks if [param s] matches a [enum RICH_COLOR].
 static func is_rich_color_name(s: String) -> bool:
 	if s == "nil":
 		return false
-	return RichColor.keys().map(func(c): return str(c).to_lower()).has(s)
+	return RICH_COLOR.keys().map(func(c): return str(c).to_lower()).has(s)
 
 
-## Gets a [enum RichColor] from [param s]. [member _AP._ComplexColor.NIL] is returned if the string is
+## Gets a [enum RICH_COLOR] from [param s]. [member _AP._ComplexColor.NIL] is returned if the string is
 ## invalid.
-static func rich_color_from_name(s: String) -> RichColor:
-	var ind: int = RichColor.keys().map(func(c): return str(c).to_lower()).find(s)
+static func rich_color_from_name(s: String) -> RICH_COLOR:
+	var ind: int = RICH_COLOR.keys().map(func(c): return str(c).to_lower()).find(s)
 	if ind > -1:
-		return RichColor.values()[ind]
-	return RichColor.NIL
+		return RICH_COLOR.values()[ind]
+	return RICH_COLOR.NIL
 
 
 # Gets a [Color] from the provided [paran node]'s theme, and returns [param default] if none 
@@ -265,25 +265,25 @@ static func _get_rich_color_name(node: Control, s: String, default := Color.WHIT
 	return default
 
 
-## Gets a [Color] represented by a [enum RichColor]. Uses the [Theme] of the specified [param node].
-static func get_rich_color(node: Control, c: RichColor, default := Color.WHITE) -> Color:
-	if c == RichColor.NIL:
+## Gets a [Color] represented by a [enum RICH_COLOR]. Uses the [Theme] of the specified [param node].
+static func get_rich_color(node: Control, c: RICH_COLOR, default := Color.WHITE) -> Color:
+	if c == RICH_COLOR.NIL:
 		return default
-	return _get_rich_color_name(node, RichColor.find_key(c).to_lower(), default)
+	return _get_rich_color_name(node, RICH_COLOR.find_key(c).to_lower(), default)
 
 
-## Gets a [Color] represented by a [enum SpecialColor]. Uses the [Theme] of the specified 
+## Gets a [Color] represented by a [enum SPECIAL_COLOR]. Uses the [Theme] of the specified 
 ## [param node].
-static func get_special_color(node: Control, c: SpecialColor, default := Color.WHITE) -> Color:
-	return get_rich_color(node, special_colors.get(c, RichColor.NIL), default)
+static func get_special_color(node: Control, c: SPECIAL_COLOR, default := Color.WHITE) -> Color:
+	return get_rich_color(node, special_colors.get(c, RICH_COLOR.NIL), default)
 
 
-## Returns the [enum RichColor] that the specified [enum SpecialColor] represents.
-static func special_to_rich_color(c: SpecialColor, default := RichColor.NIL) -> RichColor:
+## Returns the [enum RICH_COLOR] that the specified [enum SPECIAL_COLOR] represents.
+static func special_to_rich_color(c: SPECIAL_COLOR, default := RICH_COLOR.NIL) -> RICH_COLOR:
 	return special_colors.get(c, default)
 
 
-## Gets a [Color] from a [String]. Will use a [enum RichColor] if one matches, else falls back to 
+## Gets a [Color] from a [String]. Will use a [enum RICH_COLOR] if one matches, else falls back to 
 ## Godot's [method Color.from_string] implementation.
 static func color_from_name(node: Control, colname: String, def := Color.TRANSPARENT) -> Color:
 	return _get_rich_color_name(node, colname, Color.from_string(colname, def))
@@ -291,7 +291,7 @@ static func color_from_name(node: Control, colname: String, def := Color.TRANSPA
 
 
 ## The Archipelago item handling values.
-enum ItemHandling {
+enum ITEM_HANDLING {
 	## Don't receive any items from the server.
 	NONE = 0,
 	## Receive your items from other worlds from the server.
@@ -363,7 +363,7 @@ var conn: _ConnectionInfo
 signal connect_step(message: String)
 
 ## The possible connection status states.
-enum APStatus {
+enum AP_STATUS {
 	## Not connected to any Archipelago server.
 	DISCONNECTED,
 	## Socket attempting to connect.
@@ -381,12 +381,12 @@ enum APStatus {
 var _queue_reconnect := false
 
 ## The current connection status.
-var status: APStatus = APStatus.DISCONNECTED :
+var status: AP_STATUS = AP_STATUS.DISCONNECTED :
 	set(val):
 		if status != val:
 			status = val
 			status_updated.emit()
-		if status == APStatus.DISCONNECTED:
+		if status == AP_STATUS.DISCONNECTED:
 			conn = null
 			if _queue_reconnect:
 				_queue_reconnect = false
@@ -395,12 +395,12 @@ var status: APStatus = APStatus.DISCONNECTED :
 
 ## Returns [code]true[/code] if there is an active Archipelago connection.
 func is_ap_connected() -> bool:
-	return status == APStatus.PLAYING
+	return status == AP_STATUS.PLAYING
 
 
 ## Returns [code]true[/code] if there is no active Archipelago connection.
 func is_not_connected() -> bool:
-	return status != APStatus.PLAYING
+	return status != AP_STATUS.PLAYING
 
 
 # Label in the [member _AP.output_console] displaying the messages from [signal connect_step]
@@ -418,12 +418,12 @@ func get_url() -> String:
 
 ## Reconnect to an Archipelago room using the same information as before.
 func ap_reconnect() -> void:
-	if status != APStatus.DISCONNECTED:
+	if status != AP_STATUS.DISCONNECTED:
 		ap_disconnect()
 		_queue_reconnect = true
 		return
 	connect_step.emit("Connecting...")
-	status = APStatus.SOCKET_CONNECTING
+	status = AP_STATUS.SOCKET_CONNECTING
 	_connect_attempts = 1
 	_wss = true
 	preconnect.emit()
@@ -431,7 +431,7 @@ func ap_reconnect() -> void:
 
 ## Connect to an Archipelago room with the specified connection information.
 func ap_connect(room_ip: String, room_port: String, slot_name: String, room_pwd := "") -> void:
-	if status != APStatus.DISCONNECTED:
+	if status != AP_STATUS.DISCONNECTED:
 		ap_disconnect() # Do it here so the ip/port/slot are correct in the disconnect message
 	_AP.open_logger()
 	creds.update(room_ip, room_port, slot_name, room_pwd)
@@ -442,9 +442,9 @@ func ap_connect(room_ip: String, room_port: String, slot_name: String, room_pwd 
 func ap_disconnect() -> void:
 	if _connecting_part:
 		_connecting_part = null
-	if status == APStatus.DISCONNECTED or status == APStatus.DISCONNECTING:
+	if status == AP_STATUS.DISCONNECTED or status == AP_STATUS.DISCONNECTING:
 		return
-	status = APStatus.DISCONNECTING
+	status = AP_STATUS.DISCONNECTING
 	connect_step.emit("Disconnecting...")
 	_socket.close()
 	if hang_clock and hang_clock.is_inside_tree():
@@ -453,8 +453,8 @@ func ap_disconnect() -> void:
 	if output_console:
 		var part := output_console.writer.add_text("Disconnecting...",
 				"%s:%s %s" % [creds.ip, creds.port, creds.slot],
-				_ComplexColor.as_special(SpecialColor.UI_MESSAGE)).last_label
-		while status != APStatus.DISCONNECTED:
+				_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE)).last_label
+		while status != AP_STATUS.DISCONNECTED:
 			await status_updated
 		if part:
 			part.text = "Disconnected from AP."
@@ -462,10 +462,10 @@ func ap_disconnect() -> void:
 
 ## Forcibly disconnect. Use [method _AP.ap_disconnect] to disconnect normally if possible.
 func force_disconnect() -> void:
-	if status == APStatus.DISCONNECTED: return
+	if status == AP_STATUS.DISCONNECTED: return
 	_socket.close()
 	_create_socket()
-	status = APStatus.DISCONNECTED
+	status = AP_STATUS.DISCONNECTED
 	disconnected.emit()
 
 	for c in all_datapacks_loaded.get_connections():
@@ -571,10 +571,10 @@ var _socket_state: WebSocketPeer.State = WebSocketPeer.STATE_CLOSED
 func _poll() -> void: 
 	while true:
 		await get_tree().process_frame
-		if status == APStatus.DISCONNECTED:
+		if status == AP_STATUS.DISCONNECTED:
 			continue
 			
-		if status == APStatus.SOCKET_CONNECTING:
+		if status == AP_STATUS.SOCKET_CONNECTING:
 			match _socket_state:
 				WebSocketPeer.STATE_OPEN: # Already connected, disconnect that connection
 					ap_disconnect()
@@ -584,7 +584,7 @@ func _poll() -> void:
 					var err: Error = _socket.connect_to_url(get_url())
 					if err:
 						if _connect_attempts >= 50:
-							status = APStatus.DISCONNECTING
+							status = AP_STATUS.DISCONNECTING
 							_AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
 							if output_console and _connecting_part:
 								_connecting_part.text = "Connection Failed!"
@@ -601,7 +601,7 @@ func _poll() -> void:
 					elif output_console and not _connecting_part:
 						_connecting_part = output_console.writer.add_text("Connecting...",
 										"%s:%s %s" % [creds.ip, creds.port, creds.slot],
-										_ComplexColor.as_special(SpecialColor.UI_MESSAGE)).last_label
+										_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE)).last_label
 					_socket_state = _socket.get_ready_state()
 					
 				WebSocketPeer.STATE_CONNECTING: # Continue trying to make new connection
@@ -609,11 +609,11 @@ func _poll() -> void:
 					_socket_state = _socket.get_ready_state()
 					if _socket_state == WebSocketPeer.STATE_OPEN:
 						_AP.log("Connected to '%s'!" % get_url())
-						status = APStatus.CONNECTING
+						status = AP_STATUS.CONNECTING
 					elif _socket_state != WebSocketPeer.STATE_CONNECTING:
 						if _connect_attempts >= 50:
 							_socket.close()
-							status = APStatus.DISCONNECTING
+							status = AP_STATUS.DISCONNECTING
 							_AP.log("Connection to '%s' failed too much! Giving up!" % get_url())
 							if output_console and _connecting_part:
 								_connecting_part.text = "Connection Failed!"
@@ -639,8 +639,8 @@ func _poll() -> void:
 		match _socket_state:
 			WebSocketPeer.STATE_CLOSED: # Exited; handle reconnection, or concluding intentional disconnection
 				hang_clock.stop()
-				if status == APStatus.DISCONNECTING:
-					status = APStatus.DISCONNECTED
+				if status == AP_STATUS.DISCONNECTING:
+					status = AP_STATUS.DISCONNECTED
 					disconnected.emit()
 				else:
 					_AP.log("Accidental disconnection; reconnecting!")
@@ -680,7 +680,7 @@ func _handle_command(json: Dictionary) -> void:
 	comm_log("RECV", str(json))
 	match command:
 		"RoomInfo":
-			status = APStatus.CONNECTED
+			status = AP_STATUS.CONNECTED
 			connect_step.emit("Parsing RoomInfo...")
 			if output_console and _connecting_part:
 				_connecting_part.text = "Authenticating..."
@@ -755,7 +755,7 @@ func _handle_command(json: Dictionary) -> void:
 			# Deathlink stuff?
 			# If deathlink stuff, possibly ConnectUpdate to add DeathLink tag?
 
-			status = APStatus.PLAYING
+			status = AP_STATUS.PLAYING
 			if output_console and _connecting_part:
 				_connecting_part.text = "Connected Successfully!"
 				_connecting_part = null
@@ -782,8 +782,8 @@ func _handle_command(json: Dictionary) -> void:
 			_send_datapack_request()
 			
 		"ReceivedItems":
-			while status != APStatus.PLAYING:
-				if status == APStatus.CONNECTED:
+			while status != AP_STATUS.PLAYING:
+				if status == AP_STATUS.CONNECTED:
 					await status_updated
 				else: 
 					return
@@ -1102,13 +1102,13 @@ func ap_reconnect_to_save() -> void:
 			else:
 				s += "Connect to a room when ready."
 			output_console.writer.add_text(s, "",
-					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 	else:
 		ap_reconnect()
 
 
 func _exit_tree():
-	if status != APStatus.DISCONNECTED:
+	if status != AP_STATUS.DISCONNECTED:
 		ap_disconnect()
 
 
@@ -1210,7 +1210,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			mgr.console.writer.add_text(
 					"Unknown command '%s' - use '/help' to see commands" % msg.split(" ", true, 1)[0],
 					"",
-					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 		else:
 			if _ensure_connected(mgr.console):
 				send_command("Say", { "text": msg }))
@@ -1272,12 +1272,12 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			var title := "LOCATIONS"
 			if filt: title += " (%s)" % filt
 			var folder_writer := mgr.console.writer.add_foldable_container("[ %s ]" % title, msg,
-					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 			var grid_writer := folder_writer.add_grid_container(2, 80)
 			folder_writer.target.fold(false)
 			
 			grid_writer.add_text("Location Name:", ("Filter: " + filt) if filt else "")
-			grid_writer.add_text("Status:")
+			grid_writer.add_text("STATUS:")
 			
 			var ids: Array = data.location_name_to_id.values()
 			var _index_dict := {}
@@ -1289,9 +1289,9 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			for lid in ids:
 				var loc_name = data.get_loc_name(lid)
 				if not filt or (filt.to_lower() in loc_name.to_lower()):
-					var loc_status := find_hint_status(lid, _NetworkHint.Status.NOT_FOUND)
+					var loc_status := find_hint_status(lid, _NetworkHint.STATUS.NOT_FOUND)
 					var color := _ComplexColor.as_rich(
-							_NetworkHint.status_colors.get(loc_status, RichColor.RED))
+							_NetworkHint.status_colors.get(loc_status, RICH_COLOR.RED))
 					var stat_name: String = _NetworkHint.status_names.get(loc_status, "Not Found")
 					grid_writer.add_text(loc_name, "Location %d" % lid, color)
 					grid_writer.add_text(stat_name, "", color)
@@ -1311,7 +1311,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			var title := "ITEMS"
 			if filt: title += " (%s)" % filt
 			var folder_writer := mgr.console.writer.add_foldable_container("[ %s ]" % title, msg,
-					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 			folder_writer.target.fold(false)
 
 			var item_dict := {}
@@ -1367,7 +1367,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			elif filt:
 				grid_writer.add_text(
 					"No%s items found!" % (" matching" if filt else ""), filt_ttip, 
-					_ComplexColor.as_rich(_AP.RichColor.SALMON))
+					_ComplexColor.as_rich(_AP.RICH_COLOR.SALMON))
 			mgr.console.writer.add_header_spacing()
 			))
 			
@@ -1411,18 +1411,18 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 						if loc_name.strip_edges().to_lower() == command_args[1].strip_edges().to_lower():
 							if conn.slot_locations[loc]:
 								mgr.console.writer.add_text("Location already sent!", "",
-										_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+										_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 							else:
 								mgr.console.writer.add_text(
 										"Sending location '%s'!" % loc_name,
 										"",
-										_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+										_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 								collect_location(loc)
 							return
 					mgr.console.writer.add_text(
 							"Location '%s' not found! Check spelling?" % command_args[1].strip_edges(),
 							"",
-							_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+							_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 				else:
 					cmd.output_usage(mgr.console)))
 		
@@ -1432,7 +1432,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 				mgr.console.writer.add_text(
 						"%s" % (str(aplock) if aplock else "No Lock Active"),
 						"",
-						_ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
+						_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))))
 				
 		cmd_manager.register_command(_ConsoleCommand.new("/unlock_connection").debug()
 			.add_help("", "Unlocks the connection lock, so that any valid slot can be connected to (instead of only the slot previously connected to)")
@@ -1482,20 +1482,20 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 						return
 				set_tag(tag, state)
 				mgr.console.writer.add_text("Set tag '%s' to %s" % [args[1], state], "",
-						_ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
+						_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))))
 				
 		cmd_manager.register_command(_ConsoleCommand.new("/tags").debug()
 			.add_help("", "Prints out your connection tags")
 			.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 					mgr.console.writer.add_text(str(AP_GAME_TAGS), "",
-					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
+					_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))))
 				
 		cmd_manager.register_command(_ConsoleCommand.new("/slot_data").debug()
 			.add_help("", "Prints slot_data")
 			.add_disable(is_not_connected)
 			.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 					var folder_writer := mgr.console.writer.add_foldable_container("[ SLOT_DATA ]", "/slot_data",
-							_ComplexColor.as_special(SpecialColor.UI_MESSAGE)
+							_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE)
 							)
 					folder_writer.target.fold(false)
 					folder_writer.add_json(_AP.archipelago.conn.slot_data, 25)
@@ -1531,7 +1531,7 @@ func _ready():
 
 
 ## Item Classification bits.
-enum ItemClassification {
+enum ITEM_CLASSIFICATION {
 	## Filler item.
 	FILLER = 0b000,
 	## Progression item.
@@ -1543,30 +1543,30 @@ enum ItemClassification {
 }
 
 
-## Converts a set of [enum ItemClassification] flags to a [enum SpecialColor].
-static func get_item_class_color(flags: int) -> SpecialColor:
-	if flags & ItemClassification.PROG:
-		if _AP.archipelago.AP_ENABLE_PROGUSEFUL and (flags & ItemClassification.USEFUL):
-			return SpecialColor.ITEM_PROGUSEFUL
+## Converts a set of [enum ITEM_CLASSIFICATION] flags to a [enum SPECIAL_COLOR].
+static func get_item_class_color(flags: int) -> SPECIAL_COLOR:
+	if flags & ITEM_CLASSIFICATION.PROG:
+		if _AP.archipelago.AP_ENABLE_PROGUSEFUL and (flags & ITEM_CLASSIFICATION.USEFUL):
+			return SPECIAL_COLOR.ITEM_PROGUSEFUL
 		else:
-			return SpecialColor.ITEM_PROG
-	elif flags & ItemClassification.TRAP:
-		return SpecialColor.ITEM_TRAP
-	elif flags & ItemClassification.USEFUL:
-		return SpecialColor.ITEM_USEFUL
-	return SpecialColor.ITEM
+			return SPECIAL_COLOR.ITEM_PROG
+	elif flags & ITEM_CLASSIFICATION.TRAP:
+		return SPECIAL_COLOR.ITEM_TRAP
+	elif flags & ITEM_CLASSIFICATION.USEFUL:
+		return SPECIAL_COLOR.ITEM_USEFUL
+	return SPECIAL_COLOR.ITEM
 
 
-## Returns the string name representing the combined [enum ItemClassification] flags.
+## Returns the string name representing the combined [enum ITEM_CLASSIFICATION] flags.
 static func get_item_classification(flags: int) -> String:
 	match flags:
-		ItemClassification.PROG:
+		ITEM_CLASSIFICATION.PROG:
 			return "Progression"
-		ItemClassification.USEFUL:
+		ITEM_CLASSIFICATION.USEFUL:
 			return "Useful"
-		ItemClassification.TRAP:
+		ITEM_CLASSIFICATION.TRAP:
 			return "Trap"
-		ItemClassification.FILLER:
+		ITEM_CLASSIFICATION.FILLER:
 			return "Filler"
 		_: # If multiple bits are combined, make a comma-delimited list.
 			var s := ""
@@ -1646,7 +1646,7 @@ var _is_nongame_client := false
 
 
 func _update_tags() -> void:
-	if status == APStatus.PLAYING:
+	if status == AP_STATUS.PLAYING:
 		send_command("ConnectUpdate", { "tags": AP_GAME_TAGS })
 	_is_nongame_client = false
 	for tag in AP_GAME_TAGS:
@@ -1697,10 +1697,10 @@ func set_misc_tags(tags: Array[String]) -> void:
 
 
 func _ensure_connected(console: _BaseConsole) -> bool:
-	if status == APStatus.PLAYING:
+	if status == AP_STATUS.PLAYING:
 		return true
 	console.writer.add_text("Not connected to Archipelago! Please connect first!", "",
-			_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+			_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE))
 	return false
 
 
@@ -1763,7 +1763,7 @@ func is_traplink() -> bool:
 
 
 ## Archipelago client statuses.
-enum ClientStatus {
+enum CLIENT_STATUS {
 	## Error value.
 	CLIENT_UNKNOWN = 0, 
 	## At least one client has connected to this slot.
@@ -1779,14 +1779,14 @@ enum ClientStatus {
 
 ## Set the current Archipelago status.
 ## Set to [code]CLIENT_GOAL[/code] when the player has won.
-func set_client_status(stat: ClientStatus) -> void:
+func set_client_status(stat: CLIENT_STATUS) -> void:
 	send_command("StatusUpdate", { "status": stat })
 
 
 ## Gets the status of the specified hint.
-func find_hint_status(loc_id: int, default := _NetworkHint.Status.UNSPECIFIED) -> _NetworkHint.Status:
+func find_hint_status(loc_id: int, default := _NetworkHint.STATUS.UNSPECIFIED) -> _NetworkHint.STATUS:
 	if location_checked(loc_id):
-		return _NetworkHint.Status.FOUND
+		return _NetworkHint.STATUS.FOUND
 	for hint in conn.hints:
 		if (
 			hint.item.src_player_id == conn.player_id

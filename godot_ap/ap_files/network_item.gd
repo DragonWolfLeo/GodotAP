@@ -16,7 +16,7 @@ var loc_id: int
 var src_player_id: int
 ## The ID of the player who will receive this item.
 var dest_player_id: int
-## Combination of bit flags with information about the item. See [enum _AP.ItemClassification] for
+## Combination of bit flags with information about the item. See [enum _AP.ITEM_CLASSIFICATION] for
 ## more information.
 var flags: int
 ## The data cache of the receiver of the item's game.
@@ -67,7 +67,7 @@ func is_local() -> bool:
 ## Returns [code]true[/code] if the item is a progression item. Returns [code]false[/code] if it
 ## isn't.
 func is_prog() -> bool:
-	return flags & _AP.ItemClassification.PROG
+	return flags & _AP.ITEM_CLASSIFICATION.PROG
 
 
 ## Get the name of the item.

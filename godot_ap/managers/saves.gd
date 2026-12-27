@@ -73,10 +73,10 @@ func _ready() -> void:
 				):
 					cmd.output_usage(mgr.console)
 				else:
-					var is_conn: bool = _AP.archipelago.status != _AP.APStatus.DISCONNECTED
+					var is_conn: bool = _AP.archipelago.status != _AP.AP_STATUS.DISCONNECTED
 					if is_conn:
 						_AP.archipelago.ap_disconnect()
-						while _AP.archipelago.status != _AP.APStatus.DISCONNECTED:
+						while _AP.archipelago.status != _AP.AP_STATUS.DISCONNECTED:
 							await _AP.archipelago.status_updated
 					read_save(int(command_args[1]))
 					if is_conn:

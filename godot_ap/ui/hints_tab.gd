@@ -27,7 +27,7 @@ const ITEMS_TRAP := "[Trap]"
 const ITEMS_FILLER := "[Filler]"
 var status_filters: Dictionary[Variant, bool] = {
 	FORCE_ALL: false,
-	_NetworkHint.Status.FOUND: false,
+	_NetworkHint.STATUS.FOUND: false,
 }
 var recv_filters: Dictionary[String, bool] = {}
 var finding_filters: Dictionary[String, bool] = {}
@@ -66,10 +66,10 @@ func do_sort(a: _NetworkHint, b: _NetworkHint) -> bool:
 		elif c > 0: return not sort_ascending[sort_cols[q]]
 	return sort_by_prev_index(a,b) >= 0
 
-func _status_filter(s: _NetworkHint.Status) -> bool:
+func _status_filter(s: _NetworkHint.STATUS) -> bool:
 	match s:
-		_NetworkHint.Status.FOUND: return true
-		_NetworkHint.Status.NOT_FOUND: return old_status_system
+		_NetworkHint.STATUS.FOUND: return true
+		_NetworkHint.STATUS.NOT_FOUND: return old_status_system
 		_: return not old_status_system
 
 func sort_click(mouse_button: MouseButton, index: int) -> bool:
@@ -226,7 +226,7 @@ func refresh_hints():
 	hint_container.add_theme_constant_override("v_separation", hint_vertical_separation)
 
 	for hint in _stored_hints:
-		if hint.status != _NetworkHint.Status.NOT_FOUND and hint.status != _NetworkHint.Status.FOUND:
+		if hint.status != _NetworkHint.STATUS.NOT_FOUND and hint.status != _NetworkHint.STATUS.FOUND:
 			old_status_system = false
 		if filter_allow(hint):
 			var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
@@ -237,11 +237,11 @@ func refresh_hints():
 			var loc := _ConsoleLabel.make_location(hint.item.loc_id, data).centered()
 			var status := hint.make_status().centered()
 			if hint.item.dest_player_id == _AP.archipelago.conn.player_id:
-				if hint.status not in [_NetworkHint.Status.FOUND,_NetworkHint.Status.NOT_FOUND]:
+				if hint.status not in [_NetworkHint.STATUS.FOUND,_NetworkHint.STATUS.NOT_FOUND]:
 					status.clicked.connect(func(_btn):
 						var vbox := hint_console.pop_dropdown(status)
 						vbox.add_theme_constant_override("separation", 0)
-						for s in [_NetworkHint.Status.AVOID,_NetworkHint.Status.NON_PRIORITY,_NetworkHint.Status.PRIORITY]:
+						for s in [_NetworkHint.STATUS.AVOID,_NetworkHint.STATUS.NON_PRIORITY,_NetworkHint.STATUS.PRIORITY]:
 							var btn := Button.new()
 							btn.text = _NetworkHint.status_names[s]
 							btn.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
@@ -284,11 +284,11 @@ func filter_allow(hint: _NetworkHint) -> bool:
 	if hint.is_local() and not recv_filters.get(LOCAL_ITEMS, true):
 		return false
 	var flags := hint.item.flags
-	if (flags & _AP.ItemClassification.PROG) and not item_filters.get(ITEMS_PROG, true):
+	if (flags & _AP.ITEM_CLASSIFICATION.PROG) and not item_filters.get(ITEMS_PROG, true):
 		return false
-	if (flags & _AP.ItemClassification.USEFUL) and not item_filters.get(ITEMS_USEFUL, true):
+	if (flags & _AP.ITEM_CLASSIFICATION.USEFUL) and not item_filters.get(ITEMS_USEFUL, true):
 		return false
-	if (flags & _AP.ItemClassification.TRAP) and not item_filters.get(ITEMS_TRAP, true):
+	if (flags & _AP.ITEM_CLASSIFICATION.TRAP) and not item_filters.get(ITEMS_TRAP, true):
 		return false
 	if (not flags) and not item_filters.get(ITEMS_FILLER, true):
 		return false

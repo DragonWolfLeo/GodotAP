@@ -14,7 +14,7 @@ static var _scene: PackedScene = null:
 		return _scene
 
 signal clicked(index: MouseButton)
-signal changed_rich_color(color: _AP.RichColor)
+signal changed_rich_color(color: _AP.RICH_COLOR)
 
 func _get_color() -> Color:
 	return _AP.get_rich_color(self, rich_color)
@@ -39,12 +39,12 @@ var wrapping: bool = true :
 		else:
 			size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		refresh_size()
-var rich_color := _AP.RichColor.NIL : set = set_rich_color, get = get_rich_color
+var rich_color := _AP.RICH_COLOR.NIL : set = set_rich_color, get = get_rich_color
 var color_override := ""
 
-func get_rich_color() -> _AP.RichColor:
+func get_rich_color() -> _AP.RICH_COLOR:
 	return rich_color
-func set_rich_color(c: _AP.RichColor) -> void:
+func set_rich_color(c: _AP.RICH_COLOR) -> void:
 	rich_color = c
 	refresh_color()
 	changed_rich_color.emit(c)
@@ -59,7 +59,7 @@ func _ready() -> void:
 	refresh_size()
 func refresh_color() -> void:
 	if color_override.is_empty():
-		if rich_color == _AP.RichColor.NIL:
+		if rich_color == _AP.RICH_COLOR.NIL:
 			if has_theme_color_override("font_color"):
 				remove_theme_color_override("font_color")
 				queue_redraw()
@@ -92,11 +92,11 @@ static func make(txt: String, ttip := "") -> _ConsoleLabel:
 	ret.set_content(txt, ttip)
 	return ret
 
-static func make_rich(txt: String, col: _AP.RichColor, ttip := "") -> _ConsoleLabel:
+static func make_rich(txt: String, col: _AP.RICH_COLOR, ttip := "") -> _ConsoleLabel:
 	var ret := make(txt, ttip)
 	ret.rich_color = col
 	return ret
-static func make_special(txt: String, col: _AP.SpecialColor, ttip := "") -> _ConsoleLabel:
+static func make_special(txt: String, col: _AP.SPECIAL_COLOR, ttip := "") -> _ConsoleLabel:
 	var ret := make(txt, ttip)
 	ret.rich_color = _AP.special_to_rich_color(col, ret.rich_color)
 	return ret
@@ -128,7 +128,7 @@ static func make_c_text(txt: String, ttip := "", col := _AP._ComplexColor.NIL) -
 	part.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return part
 static func make_location(id: int, data: _DataCache) -> _ConsoleLabel:
-	return make_text(data.get_loc_name(id), "", _AP._ComplexColor.as_special(_AP.SpecialColor.LOCATION))
+	return make_text(data.get_loc_name(id), "", _AP._ComplexColor.as_special(_AP.SPECIAL_COLOR.LOCATION))
 static func make_item(id: int, flags: int, data: _DataCache) -> _ConsoleLabel:
 	var ttip = "Type: %s" % _AP.get_item_classification(flags)
 	var color := _AP._ComplexColor.as_special(_AP.get_item_class_color(flags))
@@ -139,8 +139,8 @@ static func make_player(id: int) -> _ConsoleLabel:
 	var ttip = "Game: %s" % _AP.archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (_AP.SpecialColor.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
-		_AP.SpecialColor.ANY_PLAYER)
+	var color := (_AP.SPECIAL_COLOR.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
+		_AP.SPECIAL_COLOR.ANY_PLAYER)
 	return make_text(player.name, ttip, _AP._ComplexColor.as_special(color))
 
 var __theme_changing: bool = false
