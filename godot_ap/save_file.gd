@@ -2,13 +2,13 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APLock := _AP.APLock
-const APCredentials := _AP.APCredentials
+const _APLock := _AP._APLock
+const _APCredentials := _AP._APCredentials
 
 ## A room lock, preventing the save from connecting to the wrong room once locked.
-var aplock: APLock = APLock.new()
+var aplock: _APLock = _APLock.new()
 ## Room connection information.
-var creds: APCredentials = APCredentials.new()
+var creds: _APCredentials = _APCredentials.new()
 
 
 ## Read save from file on disk. Returns [code]true[/code] if successful, [code]false[/code]
@@ -35,5 +35,5 @@ func write(file: FileAccess) -> bool:
 
 ## Clear currently loaded save information.
 func clear() -> void:
-	aplock = APLock.new()
-	creds = APCredentials.new()
+	aplock = _APLock.new()
+	creds = _APCredentials.new()

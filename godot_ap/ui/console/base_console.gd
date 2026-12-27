@@ -2,17 +2,17 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := _AP.BaseConsole
-const ConsoleFoldableContainer := _AP.ConsoleFoldableContainer
-const ConsoleHFlow := _AP.ConsoleHFlow
-const ConsoleLabel := _AP.ConsoleLabel
-const ConsoleWindowContainer := _AP.ConsoleWindowContainer
-const DataCache := _AP.DataCache
-const FontStorage := _AP.FontStorage
-const NetworkHint := _AP.NetworkHint
-const NetworkItem := _AP.NetworkItem
-const NetworkPlayer := _AP.NetworkPlayer
-const Util := _AP.Util
+const _BaseConsole := _AP._BaseConsole
+const _ConsoleFoldableContainer := _AP._ConsoleFoldableContainer
+const _ConsoleHFlow := _AP._ConsoleHFlow
+const _ConsoleLabel := _AP._ConsoleLabel
+const _ConsoleWindowContainer := _AP._ConsoleWindowContainer
+const _DataCache := _AP._DataCache
+const _FontStorage := _AP._FontStorage
+const _NetworkHint := _AP._NetworkHint
+const _NetworkItem := _AP._NetworkItem
+const _NetworkPlayer := _AP._NetworkPlayer
+const _Util := _AP._Util
 
 @export_group("Nodes")
 @export var scroll_cont: ScrollContainer
@@ -31,22 +31,22 @@ const Util := _AP.Util
 ## Maximum number of elements that can be in the parts container. Setting to 0 disables this.
 @export var max_parts: int = 1000
 
-static var console_label_fonts: FontStorage
+static var console_label_fonts: _FontStorage
 
 ## The console's base writer.
-var writer: ConsoleWriter = make_console_writer(self)
+var writer: _ConsoleWriter = make_console_writer(self)
 
-class ConsoleWriter:
+class _ConsoleWriter:
 	## The root console.
-	var console: BaseConsole
+	var console: _BaseConsole
 	## The target container nodes are added to.
 	var target: Control
 	## The last control added.
 	var last_added: Control
 	## The last added control casted into a label. This may return null on extended classes.
-	var last_label: ConsoleLabel:
+	var last_label: _ConsoleLabel:
 		get:
-			if last_added is ConsoleLabel:
+			if last_added is _ConsoleLabel:
 				return last_added
 			return null
 	## The text of the last label added.
@@ -60,65 +60,65 @@ class ConsoleWriter:
 
 	func _add_to_target(node: Control) -> Control:
 		last_added = node
-		if target is BaseConsole or target is ConsoleFoldableContainer:
+		if target is _BaseConsole or target is _ConsoleFoldableContainer:
 			return target.add(node)
-		if target is ConsoleHFlow:
+		if target is _ConsoleHFlow:
 			target.add_text_split(node)
 			return node
 		target.add_child(node)
 		return node
 	
-	## Make a new ConsoleWriter attached to a console and a target. See `BaseConsole.make_console_writer`.
-	static func make(_console: BaseConsole, _target: Control = null) -> ConsoleWriter:
-		var part := ConsoleWriter.new()
+	## Make a new _ConsoleWriter attached to a console and a target. See `_BaseConsole.make_console_writer`.
+	static func make(_console: _BaseConsole, _target: Control = null) -> _ConsoleWriter:
+		var part := _ConsoleWriter.new()
 		part.console = _console
 		part.target = _target if _target else _console
 		return part
 
 	## Print the node into the console.
-	func add(node: Control) -> ConsoleWriter:
+	func add(node: Control) -> _ConsoleWriter:
 		_add_to_target(node)
 		node_added.emit(node)
 		return self
 
 	## Print nothing into the console, clearing context of previously added parts.
-	func add_nil() -> ConsoleWriter:
+	func add_nil() -> _ConsoleWriter:
 		last_added = null
 		return self
 
-	## Add container into the console. Returns a new ConsoleWriter with container as the new target.
-	func add_container(node: Control) -> ConsoleWriter:
+	## Add container into the console. Returns a new _ConsoleWriter with container as the new target.
+	func add_container(node: Control) -> _ConsoleWriter:
 		return make(console, _add_to_target(node))
 	
 	## Print text into the console.
-	func add_text(text: String, ttip := "", col := _AP.ComplexColor.NIL) -> ConsoleWriter:
-		add(ConsoleLabel.make_text(text, ttip, col))
+	func add_text(text: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleWriter:
+		add(_ConsoleLabel.make_text(text, ttip, col))
 		return self
 
 	## Add text onto the last label if applicable, otherwise add new label
-	func append_text(text: String) -> ConsoleWriter:
+	func append_text(text: String) -> _ConsoleWriter:
 		if last_label:
 			last_label.text += text
-			if target is ConsoleHFlow:
+			if target is _ConsoleHFlow:
 				target.last_text += text
 			return self
 		return add_text(text)
 		
 	## Print location into the console
-	func add_location(id: int, data: DataCache) -> ConsoleWriter:
-		return add(ConsoleLabel.make_location(id, data))
+	func add_location(id: int, data: _DataCache) -> _ConsoleWriter:
+		return add(_ConsoleLabel.make_location(id, data))
 	## Print item into the console
-	func add_item(id: int, flags: int, data: DataCache) -> ConsoleWriter:
-		return add(ConsoleLabel.make_item(id, flags, data))
+	func add_item(id: int, flags: int, data: _DataCache) -> _ConsoleWriter:
+		return add(_ConsoleLabel.make_item(id, flags, data))
 	## Print network item into the console
-	func add_item_from_network_item(item: NetworkItem) -> ConsoleWriter:
+	func add_item_from_network_item(item: _NetworkItem) -> _ConsoleWriter:
 		if item: return add(item.output())
 		return add_nil()
 	## Print player into the console
-	func add_player(id: int) -> ConsoleWriter:
-		return add(ConsoleLabel.make_player(id))
+	func add_player(id: int) -> _ConsoleWriter:
+		return add(_ConsoleLabel.make_player(id))
 	## Print player into the console
-	func add_player_from_network_player(player: NetworkPlayer) -> ConsoleWriter:
+	func add_player_from_network_player(player: _NetworkPlayer) -> _ConsoleWriter:
 		if player:
 			return add(player.output())
 		return add_nil()
@@ -130,19 +130,19 @@ class ConsoleWriter:
 		return part
 
 	## Add spacing into the console.
-	func add_header_spacing(vspace: float = -0.5) -> ConsoleWriter:
+	func add_header_spacing(vspace: float = -0.5) -> _ConsoleWriter:
 		if vspace < 0:
 			vspace = console.get_line_height() * abs(vspace)
 		return add(_make_spacing(Vector2(0,vspace)))
 
 	## Add an empty control
-	func add_blank() -> ConsoleWriter:
+	func add_blank() -> _ConsoleWriter:
 		var part := Control.new()
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return add(part)
 
 	## Add indented container into the console.
-	func add_indented_container(indent: int) -> ConsoleWriter:
+	func add_indented_container(indent: int) -> _ConsoleWriter:
 		var node := MarginContainer.new()
 		node.add_theme_constant_override(&"margin_left", indent)
 		node.add_theme_constant_override(&"margin_right", 0)
@@ -151,7 +151,7 @@ class ConsoleWriter:
 		return add_container(node)
 	
 	## Print indented block of text into the console.
-	func add_indented_block(s: String, indent: float) -> ConsoleWriter:
+	func add_indented_block(s: String, indent: float) -> _ConsoleWriter:
 		var root := VBoxContainer.new()
 		root.theme_type_variation = "Console_VBox"
 		var container: VBoxContainer
@@ -172,11 +172,11 @@ class ConsoleWriter:
 				indent_depth = sz
 				root.add_child(margin)
 
-			container.add_child(ConsoleLabel.make_text(line, ""))
+			container.add_child(_ConsoleLabel.make_text(line, ""))
 		return add(root)
 
 	## Print json into the console.
-	func add_json(json: Variant, indent: int, dictionary_key: Variant = null) -> ConsoleWriter:
+	func add_json(json: Variant, indent: int, dictionary_key: Variant = null) -> _ConsoleWriter:
 		var prepend_str: String = "\"%s\": " % dictionary_key if dictionary_key != null else ""
 		if json is Array:
 			if json.size():
@@ -185,7 +185,7 @@ class ConsoleWriter:
 				(vbox_writer.target as VBoxContainer).theme_type_variation = "Console_VBox"
 				for v: Variant in json:
 					vbox_writer.add_json(v, indent)
-				var folder := folder_writer.target as ConsoleFoldableContainer
+				var folder := folder_writer.target as _ConsoleFoldableContainer
 				folder.add_tail("]", true)
 				folder.show_text = " (Expand)"
 				folder.hide_text = " (Collapse)"
@@ -199,7 +199,7 @@ class ConsoleWriter:
 				(vbox_writer.target as VBoxContainer).theme_type_variation = "Console_VBox"
 				for k: String in json.keys():
 					vbox_writer.add_json(json[k], indent, k)
-				var folder := folder_writer.target as ConsoleFoldableContainer
+				var folder := folder_writer.target as _ConsoleFoldableContainer
 				folder.add_tail("}", true)
 				folder.show_text = " (Expand)"
 				folder.hide_text = " (Collapse)"
@@ -210,46 +210,46 @@ class ConsoleWriter:
 			add_text(prepend_str + str(json))
 		return self
 
-	## Add foldable container into the console. Returns new ConsoleWriter with container as the new target.
-	func add_foldable_container(text: String, ttip := "", color := _AP.ComplexColor.NIL) -> ConsoleWriter:
-		return add_container(ConsoleFoldableContainer.make(text, ttip, color))
+	## Add foldable container into the console. Returns new _ConsoleWriter with container as the new target.
+	func add_foldable_container(text: String, ttip := "", color := _AP._ComplexColor.NIL) -> _ConsoleWriter:
+		return add_container(_ConsoleFoldableContainer.make(text, ttip, color))
 
-	## Add flowbox container into the console. Returns new ConsoleWriter with container as the new target.
-	func add_text_container() -> ConsoleWriter:
-		return add_container(ConsoleHFlow.new())
+	## Add flowbox container into the console. Returns new _ConsoleWriter with container as the new target.
+	func add_text_container() -> _ConsoleWriter:
+		return add_container(_ConsoleHFlow.new())
 
-	## Add grid container into the console. Returns new ConsoleWriter with container as the new target.
-	func add_grid_container(columns: int, separation: int = -1) -> ConsoleWriter:
+	## Add grid container into the console. Returns new _ConsoleWriter with container as the new target.
+	func add_grid_container(columns: int, separation: int = -1) -> _ConsoleWriter:
 		var grid: GridContainer = GridContainer.new()
 		grid.columns = columns
 		if separation >= 0:
 			grid.add_theme_constant_override(&"h_separation", separation)
 		return add_container(grid)
 
-	## Add vbox container into the console. Returns new ConsoleWriter with container as the new target.
-	func add_vbox_container() -> ConsoleWriter:
+	## Add vbox container into the console. Returns new _ConsoleWriter with container as the new target.
+	func add_vbox_container() -> _ConsoleWriter:
 		return add_container(VBoxContainer.new())
 
 	## Set to make bold text
-	func push_bold(val: bool = true, single: bool = true) -> ConsoleWriter:
+	func push_bold(val: bool = true, single: bool = true) -> _ConsoleWriter:
 		bold = val
 		_connect_apply_fn(_apply_bold, val, single)
 		return self
 	## Overridible - Apply bold to node
 	func _apply_bold(node: Control) -> void:
-		if node is ConsoleLabel:
+		if node is _ConsoleLabel:
 			node.bold = true
 	## Set to make italic text
-	func push_italic(val: bool = true, single: bool = true) -> ConsoleWriter:
+	func push_italic(val: bool = true, single: bool = true) -> _ConsoleWriter:
 		italic = val
 		_connect_apply_fn(_apply_italic, val, single)
 		return self
 	## Overridible - Apply italic to node
 	func _apply_italic(node: Control) -> void:
-		if node is ConsoleLabel:
+		if node is _ConsoleLabel:
 			node.italic = true
 	## Set to make underline text
-	func push_underline(val: bool = true, single: bool = true) -> ConsoleWriter:
+	func push_underline(val: bool = true, single: bool = true) -> _ConsoleWriter:
 		underline = val
 		_connect_apply_fn(_apply_underline, val, single)
 		return self
@@ -264,13 +264,13 @@ class ConsoleWriter:
 			node_added.disconnect(fn)
 
 	## Do extra steps when done building a text container. Override `_finalize` to control what is done here.
-	func finalize() -> ConsoleWriter:
+	func finalize() -> _ConsoleWriter:
 		_finalize()
 		return self
 
 	## Overridible - Get the text of the last part added.
 	func _get_last_label_text() -> String:
-		if target is ConsoleHFlow:
+		if target is _ConsoleHFlow:
 			return target.last_text
 		if last_label:
 			return last_label.text
@@ -282,8 +282,8 @@ class ConsoleWriter:
 			target.queue_free()
 
 ## Create a console writer for a container, or the console itself if null.
-func make_console_writer(target: Control = null) -> ConsoleWriter:
-	return ConsoleWriter.make(self, target)
+func make_console_writer(target: Control = null) -> _ConsoleWriter:
+	return _ConsoleWriter.make(self, target)
 
 func pop_dropdown(target: Control) -> VBoxContainer:
 	var parent_window := get_window()
@@ -340,7 +340,7 @@ func add(part: Control) -> Control:
 	return part
 
 func get_line_height() -> float:
-	var font_size: int = get_theme_font_size(&"font_size", "ConsoleLabel")
+	var font_size: int = get_theme_font_size(&"font_size", "_ConsoleLabel")
 	var fonts: Array[Font]
 	fonts.append(console_label_fonts.base_font)
 	fonts.append(console_label_fonts.bold_font)
@@ -382,12 +382,12 @@ func _resize_scroll_to_bottom() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED:
 		if not console_label_fonts:
-			console_label_fonts = FontStorage.new(get_theme_font(&"font", "ConsoleLabel"))
+			console_label_fonts = _FontStorage.new(get_theme_font(&"font", "_ConsoleLabel"))
 		else:
-			console_label_fonts.populate(get_theme_font(&"font", "ConsoleLabel"))
+			console_label_fonts.populate(get_theme_font(&"font", "_ConsoleLabel"))
 
 func _get_mouse_pos() -> Vector2:
-	return get_viewport().get_mouse_position() - global_position + Util.MOUSE_OFFSET
+	return get_viewport().get_mouse_position() - global_position + _Util.MOUSE_OFFSET
 
 func scroll_bottom() -> void:
 	var bar := scroll_cont.get_v_scroll_bar()
@@ -424,7 +424,7 @@ func queue_locked_redraw() -> void:
 func close() -> void:
 	if Engine.is_editor_hint(): return
 	var p = self
-	while p and not p is ConsoleWindowContainer:
+	while p and not p is _ConsoleWindowContainer:
 		p = p.get_parent()
 	if p:
 		p.close()
@@ -463,20 +463,20 @@ func printjson_command(json: Dictionary) -> String:
 			elif int(json["receiving"]) == _AP.archipelago.conn.player_id:
 				output_data = true
 			else:
-				var ni := NetworkItem.from(json["item"], true)
+				var ni := _NetworkItem.from(json["item"], true)
 				if ni.src_player_id == _AP.archipelago.conn.player_id:
 					output_data = true
 		"Hint":
 			if int(json["receiving"]) == _AP.archipelago.conn.player_id:
 				output_data = true
 			else:
-				var ni := NetworkItem.from(json["item"], true)
+				var ni := _NetworkItem.from(json["item"], true)
 				if ni.src_player_id == _AP.archipelago.conn.player_id:
 					output_data = true
 		"Join", "Part":
 			var data: Array = json["data"]
 			var elem: Dictionary = data.pop_front()
-			var plyr: NetworkPlayer = _AP.archipelago.conn.get_player(json["slot"])
+			var plyr: _NetworkPlayer = _AP.archipelago.conn.get_player(json["slot"])
 			var spl := (elem["text"] as String).split(plyr.get_name(), true, 1)
 			if spl.size() == 2:
 				elem["text"] = spl[0]
@@ -501,7 +501,7 @@ func printjson_command(json: Dictionary) -> String:
 	return s
 
 
-func printjson_out(elems: Array, target_writer: ConsoleWriter) -> String:
+func printjson_out(elems: Array, target_writer: _ConsoleWriter) -> String:
 	var s := ""
 	for elem in elems:
 		var txt: String = elem["text"]
@@ -509,32 +509,32 @@ func printjson_out(elems: Array, target_writer: ConsoleWriter) -> String:
 			continue
 		match elem.get("type", "text"):
 			"hint_status":
-				var stat = elem["hint_status"] as NetworkHint.Status
-				var stat_name: String = NetworkHint.status_names.get(stat, "(unknown)")
-				var color: _AP.RichColor = NetworkHint.status_colors.get(stat, _AP.RichColor.RED)
+				var stat = elem["hint_status"] as _NetworkHint.Status
+				var stat_name: String = _NetworkHint.status_names.get(stat, "(unknown)")
+				var color: _AP.RichColor = _NetworkHint.status_colors.get(stat, _AP.RichColor.RED)
 
-				target_writer.add_text(txt, stat_name, _AP.ComplexColor.as_rich(color))
+				target_writer.add_text(txt, stat_name, _AP._ComplexColor.as_rich(color))
 			"player_name":
-				target_writer.add_text(txt, "Arbitrary Player Name", _AP.ComplexColor.as_special(_AP.SpecialColor.ANY_PLAYER))
+				target_writer.add_text(txt, "Arbitrary Player Name", _AP._ComplexColor.as_special(_AP.SpecialColor.ANY_PLAYER))
 			"item_name":
-				target_writer.add_text(txt, "Arbitrary Item Name", _AP.ComplexColor.as_special(_AP.SpecialColor.ITEM))
+				target_writer.add_text(txt, "Arbitrary Item Name", _AP._ComplexColor.as_special(_AP.SpecialColor.ITEM))
 			"location_name":
-				target_writer.add_text(txt, "Arbitrary Location Name", _AP.ComplexColor.as_special(_AP.SpecialColor.LOCATION))
+				target_writer.add_text(txt, "Arbitrary Location Name", _AP._ComplexColor.as_special(_AP.SpecialColor.LOCATION))
 			"entrance_name":
-				target_writer.add_text(txt, "Arbitrary Entrance Name", _AP.ComplexColor.as_special(_AP.SpecialColor.LOCATION))
+				target_writer.add_text(txt, "Arbitrary Entrance Name", _AP._ComplexColor.as_special(_AP.SpecialColor.LOCATION))
 			"player_id":
 				var plyr_id = int(txt)
 				target_writer.add_player(plyr_id)
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				var flags := int(elem["flags"])
 				target_writer.add_item(item_id, flags, data)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				target_writer.add_location(loc_id, data)
 			"text":
 				target_writer.add_text(txt)
@@ -550,7 +550,7 @@ func printjson_out(elems: Array, target_writer: ConsoleWriter) -> String:
 						target_writer.push_underline()
 					_:
 						col = col_str
-				target_writer.add_text(txt, "", _AP.ComplexColor.as_plain_str(col))
+				target_writer.add_text(txt, "", _AP._ComplexColor.as_plain_str(col))
 		s += target_writer.last_text
 	return s
 
@@ -567,12 +567,12 @@ static func printjson_out_str(elems: Array) -> String:
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_item_name(item_id)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_loc_name(loc_id)
 		s += txt
 	return s

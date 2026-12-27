@@ -4,7 +4,7 @@ extends Resource
 ## @tutorial(Semantic Versioning): https://semver.org/
 
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const Version := _AP.Version
+const _Version := _AP._Version
 
 ## The major version.
 @export var major := 0
@@ -15,10 +15,10 @@ const Version := _AP.Version
 
 
 ## Deserialize a version object from a [Dictionary].
-static func from(json: Dictionary) -> Version:
+static func from(json: Dictionary) -> _Version:
 	if json["class"] != "Version":
 		return null
-	var v := Version.new()
+	var v := _Version.new()
 	v.major = json["major"]
 	v.minor = json["minor"]
 	v.build = json["build"]
@@ -26,8 +26,8 @@ static func from(json: Dictionary) -> Version:
 
 
 ## Create a version object from provided [int]s.
-static func val(v1:int, v2:int, v3:int) -> Version:
-	var v := Version.new()
+static func val(v1:int, v2:int, v3:int) -> _Version:
+	var v := _Version.new()
 	v.major = v1
 	v.minor = v2
 	v.build = v3
@@ -41,7 +41,7 @@ func _to_string():
 ## Compare two version numbers. Returns a value less than [code]0[/code] if [param other] is
 ## a newer version, and a value greater than [code]0[/code] if [param other] is older. Returns
 ## [code]0[/code] if both versions are identical.
-func compare(other: Version) -> int:
+func compare(other: _Version) -> int:
 	if major != other.major:
 		return major - other.major
 	if minor != other.minor:

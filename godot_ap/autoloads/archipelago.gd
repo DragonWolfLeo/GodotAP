@@ -9,38 +9,38 @@ extends Node
 
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 static var archipelago: _AP
-const BaseConsole := preload("res://godot_ap/ui/console/base_console.gd")
-const CommandManager := preload("res://godot_ap/managers/command_manager.gd")
-const APConfigManager := preload("res://godot_ap/managers/configs.gd")
-const ConnectionInfo := preload("res://godot_ap/ap_files/connection_info.gd")
-const ConsoleCommand := preload("res://godot_ap/ap_files/console_command.gd")
-const ConsoleContainer := preload("res://godot_ap/ui/console_container.gd")
-const ConsoleFoldableContainer := preload("res://godot_ap/ui/console/foldable_container.gd")
-const ConsoleHFlow := preload("res://godot_ap/ui/console/console_hflow.gd")
-const ConsoleLabel := preload("res://godot_ap/ui/console/console_label.gd")
-const ConsoleRichTextLabel := preload("res://godot_ap/ui/console/console_rich_text_label.gd")
-const ConsoleWindowContainer := preload("res://godot_ap/ui/console_window_container.gd")
-const APCredentials := preload("res://godot_ap/ap_files/connect_creds.gd")
-const CustomLabel := preload("res://godot_ap/ui/custom_containers/custom_label.gd")
-const DataCache := preload("res://godot_ap/ap_files/datacache.gd")
-const FontStorage := preload("res://godot_ap/util/font_storage.gd")
-const GUI := preload("res://godot_ap/managers/gui.gd")
-const APLocation := preload("res://godot_ap/ap_files/ap_location.gd")
-const APLock := preload("res://godot_ap/ap_files/ap_lock.gd")
-const NetworkHint := preload("res://godot_ap/ap_files/network_hint.gd")
-const NetworkItem := preload("res://godot_ap/ap_files/network_item.gd")
-const NetworkPlayer := preload("res://godot_ap/ap_files/network_player.gd")
-const NetworkSlot := preload("res://godot_ap/ap_files/network_slot.gd")
-const SaveFile := preload("res://godot_ap/save_file.gd")
-const APSaveManager := preload("res://godot_ap/managers/saves.gd")
-const SignalChooser := preload("res://godot_ap/util/signal_chooser.gd")
-const SliderBox := preload("res://godot_ap/ui/slider_box.gd")
-const Spacing := preload("res://godot_ap/ui/console/spacing.gd")
-const StringBar := preload("res://godot_ap/ui/autofill_bar.gd")
-const ThemeBox := preload("res://godot_ap/ui/theme_box.gd")
-const TypingBar := preload("res://godot_ap/ui/typing_bar.gd")
-const Util := preload("res://godot_ap/util/util.gd")
-const Version := preload("res://godot_ap/ap_files/version.gd")
+const _BaseConsole := preload("res://godot_ap/ui/console/base_console.gd")
+const _CommandManager := preload("res://godot_ap/managers/command_manager.gd")
+const _APConfigManager := preload("res://godot_ap/managers/configs.gd")
+const _ConnectionInfo := preload("res://godot_ap/ap_files/connection_info.gd")
+const _ConsoleCommand := preload("res://godot_ap/ap_files/console_command.gd")
+const _ConsoleContainer := preload("res://godot_ap/ui/console_container.gd")
+const _ConsoleFoldableContainer := preload("res://godot_ap/ui/console/foldable_container.gd")
+const _ConsoleHFlow := preload("res://godot_ap/ui/console/console_hflow.gd")
+const _ConsoleLabel := preload("res://godot_ap/ui/console/console_label.gd")
+const _ConsoleRichTextLabel := preload("res://godot_ap/ui/console/console_rich_text_label.gd")
+const _ConsoleWindowContainer := preload("res://godot_ap/ui/console_window_container.gd")
+const _APCredentials := preload("res://godot_ap/ap_files/connect_creds.gd")
+const _CustomLabel := preload("res://godot_ap/ui/custom_containers/custom_label.gd")
+const _DataCache := preload("res://godot_ap/ap_files/datacache.gd")
+const _FontStorage := preload("res://godot_ap/util/font_storage.gd")
+const _GUI := preload("res://godot_ap/managers/gui.gd")
+const _APLocation := preload("res://godot_ap/ap_files/ap_location.gd")
+const _APLock := preload("res://godot_ap/ap_files/ap_lock.gd")
+const _NetworkHint := preload("res://godot_ap/ap_files/network_hint.gd")
+const _NetworkItem := preload("res://godot_ap/ap_files/network_item.gd")
+const _NetworkPlayer := preload("res://godot_ap/ap_files/network_player.gd")
+const _NetworkSlot := preload("res://godot_ap/ap_files/network_slot.gd")
+const _SaveFile := preload("res://godot_ap/save_file.gd")
+const _APSaveManager := preload("res://godot_ap/managers/saves.gd")
+const _SignalChooser := preload("res://godot_ap/util/signal_chooser.gd")
+const _SliderBox := preload("res://godot_ap/ui/slider_box.gd")
+const _Spacing := preload("res://godot_ap/ui/console/spacing.gd")
+const _StringBar := preload("res://godot_ap/ui/autofill_bar.gd")
+const _ThemeBox := preload("res://godot_ap/ui/theme_box.gd")
+const _TypingBar := preload("res://godot_ap/ui/typing_bar.gd")
+const _Util := preload("res://godot_ap/util/util.gd")
+const _Version := preload("res://godot_ap/ap_files/version.gd")
 
 ## The game name to connect to. Empty string for [code]TextOnly[/code] / [code]Tracker[/code] /
 ## [code]HintGame[/code] clients.
@@ -48,9 +48,9 @@ const Version := preload("res://godot_ap/ap_files/version.gd")
 ## The tags for your game.
 @export var AP_GAME_TAGS: Array[String] = []
 ## The version of your client. Arbitrary number for you to manage.
-@export var AP_CLIENT_VERSION := Version.val(0,0,0)
+@export var AP_CLIENT_VERSION := _Version.val(0,0,0)
 ## The target AP version. Not arbitrary - used in [code]Connect[/code] packet.
-@export var AP_VERSION := Version.val(0,5,0)
+@export var AP_VERSION := _Version.val(0,5,0)
 ## The [enum ItemHandling] to use when connecting.
 @export var AP_ITEM_HANDLING := ItemHandling.ALL
 
@@ -102,15 +102,15 @@ const Version := preload("res://godot_ap/ap_files/version.gd")
 @onready var hang_clock: Timer = $HangTimer
 
 #region Connection packets
-# See `ConnectionInfo` (_AP.archipelago.conn) for more signals
+# See `_ConnectionInfo` (_AP.archipelago.conn) for more signals
 ## Emitted before connection is attempted.
 signal preconnect
 ## Emitted when [code]RoomInfo[/code] is received.
-signal roominfo(conn: ConnectionInfo, json: Dictionary)
+signal roominfo(conn: _ConnectionInfo, json: Dictionary)
 ## Emitted when [code]ConnectionRefused[/code] is received.
-signal connectionrefused(conn: ConnectionInfo, json: Dictionary)
+signal connectionrefused(conn: _ConnectionInfo, json: Dictionary)
 ## Emitted when [code]Connected[/code] is received.
-signal connected(conn: ConnectionInfo, json: Dictionary)
+signal connected(conn: _ConnectionInfo, json: Dictionary)
 ## Emitted when [code]PrintJSON[/code] is received.
 signal printjson(json: Dictionary, plaintext: String)
 ## Emitted when the connection is lost.
@@ -130,7 +130,7 @@ signal on_tag_change
 ## Emitted when an output console is attached.
 signal on_attach_console
 ## Signals when [member _AP.archipelago.creds] changes. 
-signal creds_updated(creds: APCredentials)
+signal creds_updated(creds: _APCredentials)
 # Debug purposes
 @warning_ignore("unused_signal")
 signal _logged_message(msg: String)
@@ -139,7 +139,7 @@ signal _logged_message(msg: String)
 
 #region COLORS
 ## Represents a color in one of multiple formats.
-class ComplexColor:
+class _ComplexColor:
 	## The [enum _AP.RichColor] or [code]null[/code].
 	var rich :
 		set(val):
@@ -170,29 +170,29 @@ class ComplexColor:
 	
 	
 	## Construct a complex color representing a [enum _AP.RichColor] value.
-	static func as_rich(color: RichColor) -> ComplexColor:
-		var ret := ComplexColor.new()
+	static func as_rich(color: RichColor) -> _ComplexColor:
+		var ret := _ComplexColor.new()
 		ret.rich = color
 		return ret
 
 
 	## Construct a complex color representing a [enum _AP.SpecialColor] value.
-	static func as_special(color: SpecialColor) -> ComplexColor:
-		var ret := ComplexColor.new()
+	static func as_special(color: SpecialColor) -> _ComplexColor:
+		var ret := _ComplexColor.new()
 		ret.special = color
 		return ret
 
 
 	## Construct a complex color representing a [String] value.
-	static func as_plain_str(color: String) -> ComplexColor:
-		var ret := ComplexColor.new()
+	static func as_plain_str(color: String) -> _ComplexColor:
+		var ret := _ComplexColor.new()
 		ret.plain = color
 		return ret
 
 
 	## Construct a complex color representing a [Color] value.
-	static func as_plain_col(color: Color) -> ComplexColor:
-		var ret := ComplexColor.new()
+	static func as_plain_col(color: Color) -> _ComplexColor:
+		var ret := _ComplexColor.new()
 		ret.plain = color
 		return ret
 
@@ -212,7 +212,7 @@ class ComplexColor:
 
 
 ## Constants representing colors used by the AP console (as color names)
-## Used with [_AP.ComplexColor] or [method _AP.get_rich_color].
+## Used with [_AP._ComplexColor] or [method _AP.get_rich_color].
 enum RichColor {
 	NIL, RED, GREEN, YELLOW, BLUE,
 	MAGENTA, CYAN, WHITE, BLACK, SLATEBLUE,
@@ -220,7 +220,7 @@ enum RichColor {
 }
 ## Constants representing colors used by the AP console (as use purposes)
 ## Each of these translates to a [enum RichColor] via the [member _AP.special_colors] dictionary.
-## Used with [_AP.ComplexColor] or [method _AP.get_special_color].
+## Used with [_AP._ComplexColor] or [method _AP.get_special_color].
 enum SpecialColor {
 	ANY_PLAYER, OWN_PLAYER, ITEM_PROG, ITEM, ITEM_USEFUL, ITEM_TRAP, ITEM_PROGUSEFUL,
 	LOCATION, UI_MESSAGE, DEBUG,
@@ -248,7 +248,7 @@ static func is_rich_color_name(s: String) -> bool:
 	return RichColor.keys().map(func(c): return str(c).to_lower()).has(s)
 
 
-## Gets a [enum RichColor] from [param s]. [member _AP.ComplexColor.NIL] is returned if the string is
+## Gets a [enum RichColor] from [param s]. [member _AP._ComplexColor.NIL] is returned if the string is
 ## invalid.
 static func rich_color_from_name(s: String) -> RichColor:
 	var ind: int = RichColor.keys().map(func(c): return str(c).to_lower()).find(s)
@@ -305,10 +305,10 @@ enum ItemHandling {
 }
 
 ## Timestamp of the last sent DeathLink packet. Automatically updated by 
-## [method ConnectionInfo.send_deathlink]
+## [method _ConnectionInfo.send_deathlink]
 var last_sent_deathlink_time: float
 ## Timestamp of the last sent TrapLink packet. Automatically updated by 
-## [method ConnectionInfo.send_traplink]
+## [method _ConnectionInfo.send_traplink]
 var last_sent_traplink_time: float
 ## The group that is used for DeathLink for this connection
 var deathlink_group: String : set = set_deathlink_group, get = get_deathlink_group
@@ -317,10 +317,10 @@ var deathlink_group: String : set = set_deathlink_group, get = get_deathlink_gro
 var traplink_group: String : set = set_traplink_group, get = get_traplink_group
 
 ## The current connection credentials to be used.
-var creds: APCredentials = APCredentials.new() :
+var creds: _APCredentials = _APCredentials.new() :
 	set(val):
 		if creds != val:
-			if val is APCredentials:
+			if val is _APCredentials:
 				if val.updated.is_connected(creds_updated.emit):
 					val.updated.disconnect(creds_updated.emit)
 			creds = val
@@ -338,25 +338,25 @@ var creds: APCredentials = APCredentials.new() :
 ## different from the one it locked to.
 ## [br][br]
 ## [member save_manager] can handle the lock for you, along with handling local save files.
-var aplock: APLock = null
+var aplock: _APLock = null
 
 # The websocket connection to the server.
 var _socket: WebSocketPeer
 
 ## A config manager, designed to handle configs not tied to a specific save file.
 ## Will always exist, as GodotAP's own configs are managed by this.
-## Can be customized by adding a node inheriting from [APConfigManager] to 
+## Can be customized by adding a node inheriting from [_APConfigManager] to 
 ## [code]godot_ap/autoloads/archipelago.tscn[/code].
-var config : APConfigManager
+var config : _APConfigManager
 ## A save manager, designed to handle local save files tied to a specific room/slot.
 ## [br][br]
-## Is [code]null[/code] unless a node inheriting from [APSaveManager] is added to
+## Is [code]null[/code] unless a node inheriting from [_APSaveManager] is added to
 ## [code]godot_ap/autoloads/archipelago.tscn[/code].
-var save_manager : APSaveManager
+var save_manager : _APSaveManager
 
 #region CONNECTION
 ## The active Archipelago connection.
-var conn: ConnectionInfo 
+var conn: _ConnectionInfo 
 
 ## Emits strings representing stages of the connection process.
 ## Useful for displaying connection progress to users.
@@ -453,7 +453,7 @@ func ap_disconnect() -> void:
 	if output_console:
 		var part := output_console.writer.add_text("Disconnecting...",
 				"%s:%s %s" % [creds.ip, creds.port, creds.slot],
-				ComplexColor.as_special(SpecialColor.UI_MESSAGE)).last_label
+				_ComplexColor.as_special(SpecialColor.UI_MESSAGE)).last_label
 		while status != APStatus.DISCONNECTED:
 			await status_updated
 		if part:
@@ -601,7 +601,7 @@ func _poll() -> void:
 					elif output_console and not _connecting_part:
 						_connecting_part = output_console.writer.add_text("Connecting...",
 										"%s:%s %s" % [creds.ip, creds.port, creds.slot],
-										ComplexColor.as_special(SpecialColor.UI_MESSAGE)).last_label
+										_ComplexColor.as_special(SpecialColor.UI_MESSAGE)).last_label
 					_socket_state = _socket.get_ready_state()
 					
 				WebSocketPeer.STATE_CONNECTING: # Continue trying to make new connection
@@ -684,9 +684,9 @@ func _handle_command(json: Dictionary) -> void:
 			connect_step.emit("Parsing RoomInfo...")
 			if output_console and _connecting_part:
 				_connecting_part.text = "Authenticating..."
-			conn = ConnectionInfo.new()
-			conn.serv_version = Version.from(json["version"])
-			conn.gen_version = Version.from(json["generator_version"])
+			conn = _ConnectionInfo.new()
+			conn.serv_version = _Version.from(json["version"])
+			conn.gen_version = _Version.from(json["generator_version"])
 			conn.seed_name = json["seed_name"]
 			handle_datapackage_checksums(json["datapackage_checksums"])
 			var args: Dictionary = {
@@ -700,9 +700,9 @@ func _handle_command(json: Dictionary) -> void:
 				"items_handling": AP_ITEM_HANDLING,
 			}
 			roominfo.emit(conn, json)
-			SignalChooser.new().register_multiple(
+			_SignalChooser.new().register_multiple(
 				[all_datapacks_loaded, disconnected],
-				[send_command.bind("Connect",args), Util.nil])
+				[send_command.bind("Connect",args), _Util.nil])
 			_send_datapack_request()
 			
 		"ConnectionRefused":
@@ -721,10 +721,10 @@ func _handle_command(json: Dictionary) -> void:
 			conn.team_id = json["team"]
 			conn.slot_data = json["slot_data"]
 			for plyr in json["players"]:
-				conn.players.append(NetworkPlayer.from(plyr))
+				conn.players.append(_NetworkPlayer.from(plyr))
 			var slot_info = json["slot_info"]
 			for key in slot_info:
-				conn.slots.append(NetworkSlot.from(slot_info[key]))
+				conn.slots.append(_NetworkSlot.from(slot_info[key]))
 
 			if aplock:
 				var lock_err := aplock.lock(conn)
@@ -771,7 +771,7 @@ func _handle_command(json: Dictionary) -> void:
 		"PrintJSON":
 			_preparse_json(json)
 			var s: String = (output_console.printjson_command(json) if output_console
-				else BaseConsole.printjson_out_str(json["data"]))
+				else _BaseConsole.printjson_out_str(json["data"]))
 			_AP.log("[PRINT] %s" % s)
 			printjson.emit(json, s)
 			
@@ -788,10 +788,10 @@ func _handle_command(json: Dictionary) -> void:
 				else: 
 					return
 			var idx: int = json["index"]
-			var items: Array[NetworkItem] = []
+			var items: Array[_NetworkItem] = []
 			for obj in json["items"]:
-				items.append(NetworkItem.from(obj, true))
-			var refr_items: Array[NetworkItem] = []
+				items.append(_NetworkItem.from(obj, true))
+			var refr_items: Array[_NetworkItem] = []
 			if idx == 0:
 				refr_items.assign(items)
 			if items:
@@ -816,7 +816,7 @@ func _handle_command(json: Dictionary) -> void:
 			if json.has("players"):
 				conn.players.clear()
 				for plyr in json["players"]:
-					conn.players.append(NetworkPlayer.from(plyr))
+					conn.players.append(_NetworkPlayer.from(plyr))
 			conn.roomupdate.emit(json)
 			
 		"Bounced":
@@ -891,7 +891,7 @@ func handle_datapackage_checksums(checksums: Dictionary) -> void:
 		_datapack_pending.append(game)
 
 
-# Caches and stores to disk [param data] as the [DataCache] file for [param game]
+# Caches and stores to disk [param data] as the [_DataCache] file for [param game]
 func _handle_datapack(game: String, data: Dictionary) -> void:
 	var data_file := FileAccess.open(
 			"user://ap/datapacks/%s.json" % game.validate_filename(),
@@ -904,7 +904,7 @@ func _handle_datapack(game: String, data: Dictionary) -> void:
 		if not key in datapack_cached_fields:
 			data.erase(key)
 	data_file.store_string(JSON.stringify(data, "\t" if READABLE_DATAPACK_FILES else ""))
-	_data_caches[game] = DataCache.from(data)
+	_data_caches[game] = _DataCache.from(data)
 	data_file.close()
 
 
@@ -930,22 +930,22 @@ func _cache_datapacks() -> void:
 
 
 # [DataPackage] objects for each game.
-static var _data_caches: Dictionary[String, DataCache] = {} 
+static var _data_caches: Dictionary[String, _DataCache] = {} 
 
 
-## Returns a [DataCache] for the specified game.
-## If one can't be found, returns an empty (invalid) [DataCache], which can still be used, but will
+## Returns a [_DataCache] for the specified game.
+## If one can't be found, returns an empty (invalid) [_DataCache], which can still be used, but will
 ## not have the desired data within.
-static func get_datacache(game: String) -> DataCache:
-	var ret: DataCache = _data_caches.get(game)
+static func get_datacache(game: String) -> _DataCache:
+	var ret: _DataCache = _data_caches.get(game)
 	if ret:
 		return ret
 	
 	var data_file := FileAccess.open("user://ap/datapacks/%s.json" % game.validate_filename(),
 			FileAccess.READ)
 	if not data_file:
-		return DataCache.new()
-	ret = DataCache.from_file(data_file)
+		return _DataCache.new()
+	ret = _DataCache.from_file(data_file)
 	data_file.close()
 	_data_caches[game] = ret
 	return ret
@@ -954,11 +954,11 @@ static func get_datacache(game: String) -> DataCache:
 
 #region ITEMS
 # Handle a received item
-func _receive_item(index: int, item: NetworkItem) -> bool:
+func _receive_item(index: int, item: _NetworkItem) -> bool:
 	assert(item.dest_player_id == conn.player_id)
 	if conn._received_index(index):
 		return false # Already recieved, skip
-	var data: DataCache = conn.get_gamedata_for_player(conn.player_id)
+	var data: _DataCache = conn.get_gamedata_for_player(conn.player_id)
 	var msg := ""
 	if item.loc_id < 0:
 		if output_console and _printout_recieved_items:
@@ -993,7 +993,7 @@ func _receive_item(index: int, item: NetworkItem) -> bool:
 		_remove_loc(item.loc_id)
 		
 	else:
-		var src_data: DataCache = conn.get_gamedata_for_player(item.src_player_id)
+		var src_data: _DataCache = conn.get_gamedata_for_player(item.src_player_id)
 		if output_console and _printout_recieved_items:
 			var text_writer := output_console.writer.add_text_container()
 			text_writer.add_player_from_network_player(conn.get_player(item.src_player_id))
@@ -1102,7 +1102,7 @@ func ap_reconnect_to_save() -> void:
 			else:
 				s += "Connect to a room when ready."
 			output_console.writer.add_text(s, "",
-					ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 	else:
 		ap_reconnect()
 
@@ -1119,9 +1119,9 @@ func _notification(what):
 
 #region CONSOLE
 ## Container for the current output console.
-var output_console_container: ConsoleContainer = null 
+var output_console_container: _ConsoleContainer = null 
 ## The currently attached GodotAP console, if one exists.
-var output_console: BaseConsole :
+var output_console: _BaseConsole :
 	get:
 		return cmd_manager.console
 	set(val):
@@ -1132,7 +1132,7 @@ var output_console: BaseConsole :
 func load_packed_console_as_scene(tree: SceneTree, console: PackedScene) -> bool:
 	if output_console: return false
 	var dummy_console = console.instantiate()
-	var found_node := Util.for_all_nodes(dummy_console, func(node): return node is ConsoleContainer)
+	var found_node := _Util.for_all_nodes(dummy_console, func(node): return node is _ConsoleContainer)
 	dummy_console.queue_free()
 	if not found_node: return false
 	await tree.process_frame
@@ -1149,13 +1149,13 @@ func load_console(console_scene: Node, as_child := true) -> bool:
 	if output_console:
 		return false
 	
-	if console_scene is ConsoleContainer:
+	if console_scene is _ConsoleContainer:
 		output_console_container = console_scene
 	
 	elif console_scene is Node:
-		output_console_container = Util.for_all_nodes(console_scene,
+		output_console_container = _Util.for_all_nodes(console_scene,
 			func(node):
-				return node is ConsoleContainer)
+				return node is _ConsoleContainer)
 		if not output_console_container:
 			return false
 	
@@ -1198,25 +1198,25 @@ func close_console() -> void:
 #endregion CONSOLE
 
 
-## The [CommandManager] for console commands. New commands can be registered as you like.
-var cmd_manager: CommandManager = CommandManager.new()
+## The [_CommandManager] for console commands. New commands can be registered as you like.
+var cmd_manager: _CommandManager = _CommandManager.new()
 
 
-## Resets the [CommandManager] used by the archipelago console.
+## Resets the [_CommandManager] used by the archipelago console.
 func init_command_manager(can_connect: bool, server_autofills: bool = true):
 	cmd_manager.reset()
-	cmd_manager.register_default(func(mgr: CommandManager, msg: String):
+	cmd_manager.register_default(func(mgr: _CommandManager, msg: String):
 		if msg[0] == "/":
 			mgr.console.writer.add_text(
 					"Unknown command '%s' - use '/help' to see commands" % msg.split(" ", true, 1)[0],
 					"",
-					ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 		else:
 			if _ensure_connected(mgr.console):
 				send_command("Say", { "text": msg }))
 	
 	if can_connect:
-		cmd_manager.register_command(ConsoleCommand.new("/connect")
+		cmd_manager.register_command(_ConsoleCommand.new("/connect")
 			.add_help("port", "Connects to a new port, with the same ip/slot/password.")
 			.add_help(
 					"ip[:port]",
@@ -1224,7 +1224,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			.add_help(
 					"ip[:port] slot [pwd]",
 					"Connects to a new ip+port, with a new slot and [optional] password. (if port omitted, uses 38281)")
-			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
+			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 3)
 				if command_args.size() == 2:
 					command_args.append(creds.slot)
@@ -1243,36 +1243,36 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 						ipport.append("38281")
 					ap_connect(ipport[0], ipport[1], command_args[2], command_args[3])))
 		
-		cmd_manager.register_command(ConsoleCommand.new("/reconnect")
+		cmd_manager.register_command(_ConsoleCommand.new("/reconnect")
 			.add_help("", "Refreshes the connection to the Archipelago server")
 			.set_call(func(
-					_mgr: CommandManager,
-					_cmd: ConsoleCommand,
+					_mgr: _CommandManager,
+					_cmd: _ConsoleCommand,
 					_msg: String):
 						ap_reconnect()))
 		
-		cmd_manager.register_command(ConsoleCommand.new("/disconnect")
+		cmd_manager.register_command(_ConsoleCommand.new("/disconnect")
 			.add_help_cond("", "Kills the connection to the Archipelago server", is_ap_connected)
 			.set_call(func(
-					_mgr: CommandManager,
-					_cmd: ConsoleCommand,
+					_mgr: _CommandManager,
+					_cmd: _ConsoleCommand,
 					_msg: String):
 						ap_disconnect()))
 	
-	cmd_manager.register_command(ConsoleCommand.new("/locations")
+	cmd_manager.register_command(_ConsoleCommand.new("/locations")
 		.add_help_cond("[filter]",
 				"Lists all locations (optionally matching a filter) for the current slot's game.",
 				is_ap_connected)
-		.set_call(func(mgr: CommandManager, _cmd: ConsoleCommand, msg: String):
+		.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, msg: String):
 			if not _ensure_connected(mgr.console):
 				return
 			var filt := msg.substr(11)
-			var data: DataCache = conn.get_gamedata_for_player()
+			var data: _DataCache = conn.get_gamedata_for_player()
 			
 			var title := "LOCATIONS"
 			if filt: title += " (%s)" % filt
 			var folder_writer := mgr.console.writer.add_foldable_container("[ %s ]" % title, msg,
-					ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 			var grid_writer := folder_writer.add_grid_container(2, 80)
 			folder_writer.target.fold(false)
 			
@@ -1289,29 +1289,29 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			for lid in ids:
 				var loc_name = data.get_loc_name(lid)
 				if not filt or (filt.to_lower() in loc_name.to_lower()):
-					var loc_status := find_hint_status(lid, NetworkHint.Status.NOT_FOUND)
-					var color := ComplexColor.as_rich(
-							NetworkHint.status_colors.get(loc_status, RichColor.RED))
-					var stat_name: String = NetworkHint.status_names.get(loc_status, "Not Found")
+					var loc_status := find_hint_status(lid, _NetworkHint.Status.NOT_FOUND)
+					var color := _ComplexColor.as_rich(
+							_NetworkHint.status_colors.get(loc_status, RichColor.RED))
+					var stat_name: String = _NetworkHint.status_names.get(loc_status, "Not Found")
 					grid_writer.add_text(loc_name, "Location %d" % lid, color)
 					grid_writer.add_text(stat_name, "", color)
 			mgr.console.writer.add_header_spacing()
 			))
 	
-	cmd_manager.register_command(ConsoleCommand.new("/items")
+	cmd_manager.register_command(_ConsoleCommand.new("/items")
 		.add_help_cond("[filter]",
 				"Lists all items (optionally matching a filter) for the current slot's game.",
 				is_ap_connected)
-		.set_call(func(mgr: CommandManager, _cmd: ConsoleCommand, msg: String):
+		.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, msg: String):
 			if not _ensure_connected(mgr.console):
 				return
 			var filt := msg.substr(7)
-			var data: DataCache = conn.get_gamedata_for_player()
+			var data: _DataCache = conn.get_gamedata_for_player()
 
 			var title := "ITEMS"
 			if filt: title += " (%s)" % filt
 			var folder_writer := mgr.console.writer.add_foldable_container("[ %s ]" % title, msg,
-					ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 			folder_writer.target.fold(false)
 
 			var item_dict := {}
@@ -1359,7 +1359,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 							for flags in flag_options.keys():
 								grid_writer.add_item(iid, flags, data)
 								grid_writer.add_text("x%d" % flag_options[flags], "",
-												_AP.ComplexColor.as_special(_AP.get_item_class_color(flags)))
+												_AP._ComplexColor.as_special(_AP.get_item_class_color(flags)))
 						else:
 							grid_writer.add_text(itm_name, "Item %d" % iid)
 							if found_second_column:
@@ -1367,40 +1367,40 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			elif filt:
 				grid_writer.add_text(
 					"No%s items found!" % (" matching" if filt else ""), filt_ttip, 
-					ComplexColor.as_rich(_AP.RichColor.SALMON))
+					_ComplexColor.as_rich(_AP.RichColor.SALMON))
 			mgr.console.writer.add_header_spacing()
 			))
 			
 	if server_autofills: # Autofill for some AP commands
-		cmd_manager.register_command(ConsoleCommand.new("!hint_location")
+		cmd_manager.register_command(_ConsoleCommand.new("!hint_location")
 			.set_autofill(_autofill_locs)
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!hint")
+		cmd_manager.register_command(_ConsoleCommand.new("!hint")
 			.set_autofill(_autofill_items)
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!help")
+		cmd_manager.register_command(_ConsoleCommand.new("!help")
 			.add_help("", "Displays server-based command help")
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!remaining")
+		cmd_manager.register_command(_ConsoleCommand.new("!remaining")
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!missing")
+		cmd_manager.register_command(_ConsoleCommand.new("!missing")
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!checked")
+		cmd_manager.register_command(_ConsoleCommand.new("!checked")
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!collect")
+		cmd_manager.register_command(_ConsoleCommand.new("!collect")
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!release")
+		cmd_manager.register_command(_ConsoleCommand.new("!release")
 			.add_disable(is_not_connected))
-		cmd_manager.register_command(ConsoleCommand.new("!players")
+		cmd_manager.register_command(_ConsoleCommand.new("!players")
 			.add_disable(is_not_connected))
 			
 	cmd_manager.setup_basic_commands()
 	if OS.is_debug_build():
-		cmd_manager.register_command(ConsoleCommand.new("/send").debug()
+		cmd_manager.register_command(_ConsoleCommand.new("/send").debug()
 			.add_help("", "Cheat-Collects the given location")
 			.add_disable(func(): return _is_nongame_client)
 			.set_autofill(_autofill_locs)
-			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
+			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				if not _ensure_connected(mgr.console):
 					return
 				var command_args = msg.split(" ", true, 1)
@@ -1411,36 +1411,36 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 						if loc_name.strip_edges().to_lower() == command_args[1].strip_edges().to_lower():
 							if conn.slot_locations[loc]:
 								mgr.console.writer.add_text("Location already sent!", "",
-										ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+										_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 							else:
 								mgr.console.writer.add_text(
 										"Sending location '%s'!" % loc_name,
 										"",
-										ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+										_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 								collect_location(loc)
 							return
 					mgr.console.writer.add_text(
 							"Location '%s' not found! Check spelling?" % command_args[1].strip_edges(),
 							"",
-							ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+							_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 				else:
 					cmd.output_usage(mgr.console)))
 		
-		cmd_manager.register_command(ConsoleCommand.new("/lock_info").debug()
+		cmd_manager.register_command(_ConsoleCommand.new("/lock_info").debug()
 			.add_help("", "Prints the connection lock info")
-			.set_call(func(mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
+			.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 				mgr.console.writer.add_text(
 						"%s" % (str(aplock) if aplock else "No Lock Active"),
 						"",
-						ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
+						_ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
 				
-		cmd_manager.register_command(ConsoleCommand.new("/unlock_connection").debug()
+		cmd_manager.register_command(_ConsoleCommand.new("/unlock_connection").debug()
 			.add_help("", "Unlocks the connection lock, so that any valid slot can be connected to (instead of only the slot previously connected to)")
-			.set_call(func(_mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
+			.set_call(func(_mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 				if aplock:
 					aplock.unlock()))
 					
-		cmd_manager.register_command(ConsoleCommand.new("/set_tag").debug()
+		cmd_manager.register_command(_ConsoleCommand.new("/set_tag").debug()
 			.add_help("tag [bool]", "Sets a tag for the current connection")
 			.set_autofill(func(msg: String):
 				var args = msg.split(" ", 2)
@@ -1466,7 +1466,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 					if arg_count < 3 or opt.to_lower().begins_with(args[2].to_lower()):
 						ret.append("%s %s %s" % [args[0], args[1], opt])
 				return ret)
-			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
+			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var args = msg.split(" ", true, 2)
 				var state := true
 				var tag: String = args[1].strip_edges() if args.size() > 1 else ""
@@ -1482,20 +1482,20 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 						return
 				set_tag(tag, state)
 				mgr.console.writer.add_text("Set tag '%s' to %s" % [args[1], state], "",
-						ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
+						_ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
 				
-		cmd_manager.register_command(ConsoleCommand.new("/tags").debug()
+		cmd_manager.register_command(_ConsoleCommand.new("/tags").debug()
 			.add_help("", "Prints out your connection tags")
-			.set_call(func(mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
+			.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 					mgr.console.writer.add_text(str(AP_GAME_TAGS), "",
-					ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
+					_ComplexColor.as_special(SpecialColor.UI_MESSAGE))))
 				
-		cmd_manager.register_command(ConsoleCommand.new("/slot_data").debug()
+		cmd_manager.register_command(_ConsoleCommand.new("/slot_data").debug()
 			.add_help("", "Prints slot_data")
 			.add_disable(is_not_connected)
-			.set_call(func(mgr: CommandManager, _cmd: ConsoleCommand, _msg: String):
+			.set_call(func(mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
 					var folder_writer := mgr.console.writer.add_foldable_container("[ SLOT_DATA ]", "/slot_data",
-							ComplexColor.as_special(SpecialColor.UI_MESSAGE)
+							_ComplexColor.as_special(SpecialColor.UI_MESSAGE)
 							)
 					folder_writer.target.fold(false)
 					folder_writer.add_json(_AP.archipelago.conn.slot_data, 25)
@@ -1520,12 +1520,12 @@ func _ready():
 		get_tree().create_timer(2.0).timeout.connect(open_console)
 	_create_socket()
 	for node in get_children():
-		if node is APConfigManager:
+		if node is _APConfigManager:
 			config = node
-		elif node is APSaveManager:
+		elif node is _APSaveManager:
 			save_manager = node
 	if not config:
-		config = APConfigManager.new()
+		config = _APConfigManager.new()
 		add_child(config)
 	# 'save_manager' can be null
 
@@ -1591,7 +1591,7 @@ func _autofill_locs(msg: String) -> Array[String]:
 	if not conn:
 		return []
 	var args = msg.split(" ", true, 1)
-	var data: DataCache = conn.get_gamedata_for_player(conn.player_id)
+	var data: _DataCache = conn.get_gamedata_for_player(conn.player_id)
 	var locs: Array[String] = []
 	locs.assign(data.location_name_to_id.keys())
 	var ind := 0
@@ -1621,7 +1621,7 @@ func _autofill_locs(msg: String) -> Array[String]:
 func _autofill_items(msg: String) -> Array[String]:
 	if not conn: return []
 	var args = msg.split(" ", true, 1)
-	var data: DataCache = conn.get_gamedata_for_player(conn.player_id)
+	var data: _DataCache = conn.get_gamedata_for_player(conn.player_id)
 	var itms: Array[String] = []
 	itms.assign(data.item_name_to_id.keys())
 	if args.size() > 1 and args[1]:
@@ -1696,11 +1696,11 @@ func set_misc_tags(tags: Array[String]) -> void:
 	set_tags(tags)
 
 
-func _ensure_connected(console: BaseConsole) -> bool:
+func _ensure_connected(console: _BaseConsole) -> bool:
 	if status == APStatus.PLAYING:
 		return true
 	console.writer.add_text("Not connected to Archipelago! Please connect first!", "",
-			ComplexColor.as_special(SpecialColor.UI_MESSAGE))
+			_ComplexColor.as_special(SpecialColor.UI_MESSAGE))
 	return false
 
 
@@ -1784,9 +1784,9 @@ func set_client_status(stat: ClientStatus) -> void:
 
 
 ## Gets the status of the specified hint.
-func find_hint_status(loc_id: int, default := NetworkHint.Status.UNSPECIFIED) -> NetworkHint.Status:
+func find_hint_status(loc_id: int, default := _NetworkHint.Status.UNSPECIFIED) -> _NetworkHint.Status:
 	if location_checked(loc_id):
-		return NetworkHint.Status.FOUND
+		return _NetworkHint.Status.FOUND
 	for hint in conn.hints:
 		if (
 			hint.item.src_player_id == conn.player_id

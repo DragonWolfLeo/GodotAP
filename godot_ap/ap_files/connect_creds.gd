@@ -2,10 +2,10 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APCredentials := _AP.APCredentials
+const _APCredentials := _AP._APCredentials
 
 ## Emits updated credentials when credentials are changed.
-signal updated(creds: APCredentials)
+signal updated(creds: _APCredentials)
 
 ## The host to connect to.
 var ip: String = "archipelago.gg"

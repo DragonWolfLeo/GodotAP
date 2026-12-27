@@ -2,8 +2,8 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const CommandManager := _AP.CommandManager
-const StringBar := _AP.StringBar
+const _CommandManager := _AP._CommandManager
+const _StringBar := _AP._StringBar
 
 @export var clear_text_on_send := true
 @export var store_history := true
@@ -16,11 +16,11 @@ const StringBar := _AP.StringBar
 		focus_mode = Control.FOCUS_NONE if disabled else Control.FOCUS_ALL
 
 @export_group("Nodes")
-@export var autofill_rect: StringBar
+@export var autofill_rect: _StringBar
 @export var autofill_edit: LineEdit
 @export_group("")
 
-var cmd_manager: CommandManager = null
+var cmd_manager: _CommandManager = null
 
 const VMARGIN: float = 6
 const HMARGIN: float = 6

@@ -4,9 +4,9 @@
  
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := _AP.ConsoleLabel
-const NetworkHint := _AP.NetworkHint
-const NetworkItem := _AP.NetworkItem
+const _ConsoleLabel := _AP._ConsoleLabel
+const _NetworkHint := _AP._NetworkHint
+const _NetworkItem := _AP._NetworkItem
 
 ## Priority information for the hint.
 enum Status {
@@ -44,7 +44,7 @@ static var status_colors: Dictionary[Status, _AP.RichColor] = {
 }
 
 ## The item that has been hinted.
-var item: NetworkItem
+var item: _NetworkItem
 ## The entrance the item's location is behind.
 var entrance: String
 ## The priority of the hinted item.
@@ -52,11 +52,11 @@ var status: Status = Status.NOT_FOUND
 
 
 ## Deserialize a received hint.
-static func from(json: Dictionary) -> NetworkHint:
+static func from(json: Dictionary) -> _NetworkHint:
 	if json["class"] != "Hint":
 		return null
-	var hint := NetworkHint.new()
-	hint.item = NetworkItem.from_hint(json)
+	var hint := _NetworkHint.new()
+	hint.item = _NetworkItem.from_hint(json)
 	if json.get("found", false):
 		hint.status = Status.FOUND
 	else:
@@ -72,21 +72,21 @@ func is_local() -> bool:
 
 
 ## Create a label displaying this object's [member status].
-func make_status() -> ConsoleLabel:
-	return NetworkHint.make_hint_status(status)
+func make_status() -> _ConsoleLabel:
+	return _NetworkHint.make_hint_status(status)
 
 
 ## Create a label displaying the given [enum Status] value.
-static func make_hint_status(targ_status: Status) -> ConsoleLabel:
-	var txt = NetworkHint.status_names.get(targ_status, "Unknown")
-	var color: _AP.RichColor = NetworkHint.status_colors.get(targ_status, _AP.RichColor.RED)
-	return ConsoleLabel.make_text(txt, "", _AP.ComplexColor.as_rich(color))
+static func make_hint_status(targ_status: Status) -> _ConsoleLabel:
+	var txt = _NetworkHint.status_names.get(targ_status, "Unknown")
+	var color: _AP.RichColor = _NetworkHint.status_colors.get(targ_status, _AP.RichColor.RED)
+	return _ConsoleLabel.make_text(txt, "", _AP._ComplexColor.as_rich(color))
 
 
 ## Update label [param part] to display a different [enum Status].
-static func update_hint_status(targ_status: Status, part: ConsoleLabel):
-	part.text = NetworkHint.status_names.get(targ_status, "Unknown")
-	part.rich_color = NetworkHint.status_colors.get(targ_status, _AP.RichColor.RED)
+static func update_hint_status(targ_status: Status, part: _ConsoleLabel):
+	part.text = _NetworkHint.status_names.get(targ_status, "Unknown")
+	part.rich_color = _NetworkHint.status_colors.get(targ_status, _AP.RichColor.RED)
 
 
 ## Create a plain text description of this hint.

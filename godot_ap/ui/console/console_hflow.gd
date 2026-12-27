@@ -2,8 +2,8 @@ extends HFlowContainer
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := _AP.ConsoleLabel
-const Spacing := _AP.Spacing
+const _ConsoleLabel := _AP._ConsoleLabel
+const _Spacing := _AP._Spacing
 
 var last_text: String
 
@@ -18,7 +18,7 @@ func _notification(what):
 				if child.has_method("handle_sizing"):
 					child.handle_sizing.call_deferred(self)
 
-func add_text_split(main_label: ConsoleLabel) -> void:
+func add_text_split(main_label: _ConsoleLabel) -> void:
 	last_text = main_label.text # Save label text before it frees
 	if not main_label.text.contains(" "):
 		add_child(main_label)
@@ -31,7 +31,7 @@ func add_text_split(main_label: ConsoleLabel) -> void:
 		var d := main_label.make_dupe()
 		d.text = word
 		labels.append(d)
-		var spacing := Spacing.new(self, hspace)
+		var spacing := _Spacing.new(self, hspace)
 		labels.append(spacing)
 	main_label.queue_free()
 	if labels.is_empty(): return

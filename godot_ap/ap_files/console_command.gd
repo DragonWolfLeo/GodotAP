@@ -2,16 +2,16 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := _AP.BaseConsole
-const ConsoleCommand := _AP.ConsoleCommand
-const ConsoleFoldableContainer := _AP.ConsoleFoldableContainer
+const _BaseConsole := _AP._BaseConsole
+const _ConsoleCommand := _AP._ConsoleCommand
+const _ConsoleFoldableContainer := _AP._ConsoleFoldableContainer
 
 ## How deep the indentation is for help text display on the console.
 const HELPTEXT_INDENT = 20
 
 
 ## Contains the help text for the usage of a command.
-class CmdHelpText:
+class _CmdHelpText:
 	## The arguments the command takes, to be displayed to the user.
 	var args: String = ""
 	## A description of the command and the uses of the variables.
@@ -27,13 +27,13 @@ class CmdHelpText:
 var text: String = ""
 ## An array of descriptions to inform the user of how to use this command. Different elements may
 ## describe variations on commands with different argument types or counts. See
-## [ConsoleCommand.CmdHelpText] for more information.
-var help_text: Array[CmdHelpText] = []
+## [_ConsoleCommand._CmdHelpText] for more information.
+var help_text: Array[_CmdHelpText] = []
 ## A [Callable] to be called when the command is input. May be [code]null[/code].
 ## [br][br]
-## Must take a [ConsoleCommand] as its first parameter and a [String] as its second. The second
+## Must take a [_ConsoleCommand] as its first parameter and a [String] as its second. The second
 ## parameter contains all arguments passed to the command. Any returned values will be ignored.
-var call_proc: Variant = null # Callable(ConsoleCommand,String)->void | null
+var call_proc: Variant = null # Callable(_ConsoleCommand,String)->void | null
 ## A [Callable] that returns autofill information as an [Array] of [String]s. May be 
 ## [code]null[/code].
 ## [br][br]
@@ -55,35 +55,35 @@ func _init(txt: String):
 
 
 ## Set [member call_proc].
-func set_call(caller: Callable) -> ConsoleCommand:
+func set_call(caller: Callable) -> _ConsoleCommand:
 	call_proc = caller
 	return self
 
 
 ## Set [member autofill_proc].
-func set_autofill(caller: Variant) -> ConsoleCommand:
+func set_autofill(caller: Variant) -> _ConsoleCommand:
 	assert(caller is Callable)
 	autofill_proc = caller
 	return self
 
 
-## Register a [ConsoleCommand.CmdHelpText] to [member help_text]. [param args] should be a text
+## Register a [_ConsoleCommand._CmdHelpText] to [member help_text]. [param args] should be a text
 ## display of the arguments to the command and [param helptxt] should be a description of the
 ## command's effects.
-func add_help(args: String, helptxt: String) -> ConsoleCommand:
-	var ht := CmdHelpText.new()
+func add_help(args: String, helptxt: String) -> _ConsoleCommand:
+	var ht := _CmdHelpText.new()
 	ht.args = args
 	ht.text = helptxt
 	help_text.append(ht)
 	return self
 
 
-## Register a [ConsoleCommand.CmdHelpText] to [member help_text]. Similar to [method add_help], but
+## Register a [_ConsoleCommand._CmdHelpText] to [member help_text]. Similar to [method add_help], but
 ## takes an additional [param cond] parameter to determine if the help text should be displayed.
 ## [br][br]
-## See [member ConsoleCommand.CmdHelpText.cond] for more information on the requirements for
+## See [member _ConsoleCommand._CmdHelpText.cond] for more information on the requirements for
 ## [param cond].
-func add_help_cond(args: String, helptxt: String, cond: Callable) -> ConsoleCommand:
+func add_help_cond(args: String, helptxt: String, cond: Callable) -> _ConsoleCommand:
 	add_help(args, helptxt)
 	help_text.back().cond = cond
 	return self
@@ -91,13 +91,13 @@ func add_help_cond(args: String, helptxt: String, cond: Callable) -> ConsoleComm
 
 ## Add a [Callable] to determine if the command should be disabled. See [member disabled_procs] for
 ## information on the requirements for [param proc].
-func add_disable(proc: Callable) -> ConsoleCommand:
+func add_disable(proc: Callable) -> _ConsoleCommand:
 	disabled_procs.append(proc)
 	return self
 
 
 ## Enable or disable debug-only status for this command.
-func debug(state := true) -> ConsoleCommand:
+func debug(state := true) -> _ConsoleCommand:
 	_debug = state
 	return self
 #endregion
@@ -121,10 +121,10 @@ func get_helptext() -> String:
 ## Output help text to the given [param console]. [param target] may optionally also be supplied to
 ## specify where to output to.
 ## [br][br]
-## [param target] may only be [code]null[/code] or of type [ConsoleFoldableContainer] or 
+## [param target] may only be [code]null[/code] or of type [_ConsoleFoldableContainer] or 
 ## [Container].
-func output_helptext(console: BaseConsole, target: Control = null) -> void:
-	var texts: Array[CmdHelpText] = []
+func output_helptext(console: _BaseConsole, target: Control = null) -> void:
+	var texts: Array[_CmdHelpText] = []
 	for ht in help_text:
 		if ht.cond and not ht.cond.call(): continue
 		texts.append(ht)
@@ -134,41 +134,41 @@ func output_helptext(console: BaseConsole, target: Control = null) -> void:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_indented_container(HELPTEXT_INDENT).add_text(ht.text,
 					"",
-					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			
-	elif target is ConsoleFoldableContainer:
+	elif target is _ConsoleFoldableContainer:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			var vbox_writer := writer.add_indented_container(HELPTEXT_INDENT).add_vbox_container()
 			vbox_writer.add_text(ht.text,
 					"",
-					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			vbox_writer.add_header_spacing(0)
 
 	elif target is Container:
 		for ht in texts:
 			writer.add_text("%s %s" % [text, ht.args],
 					"",
-					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			writer.add_indented_container(HELPTEXT_INDENT).add_text(ht.text,
 					"",
-					_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+					_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 			writer.add_header_spacing(0)
 			writer.add_indented_container(-HELPTEXT_INDENT)
 
 
 ## Output usage instructions to [param console].
-func output_usage(console: BaseConsole) -> void:
+func output_usage(console: _BaseConsole) -> void:
 	console.add_text("Usage:\n%s" % get_helptext(),
 			"",
-			_AP.ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
+			_AP._ComplexColor.as_special(_AP.SpecialColor.UI_MESSAGE))
 
 
 ## Returns [code]true[/code] if this command is currently disabled. Returns [code]false[/code]

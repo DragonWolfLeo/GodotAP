@@ -1,30 +1,30 @@
 extends Node
 ## Save file manager.
 ##
-## Manages saving information stored in [SaveFile] instances to disk. If more information should be
+## Manages saving information stored in [_SaveFile] instances to disk. If more information should be
 ## saved to disk, extend this class and override [method make_save_file] to return a subclass of
-## [SaveFile] with the desired extra information.
+## [_SaveFile] with the desired extra information.
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APSaveManager := _AP.APSaveManager
-const CommandManager := _AP.CommandManager
-const ConsoleCommand := _AP.ConsoleCommand
-const SaveFile := _AP.SaveFile
+const _APSaveManager := _AP._APSaveManager
+const _CommandManager := _AP._CommandManager
+const _ConsoleCommand := _AP._ConsoleCommand
+const _SaveFile := _AP._SaveFile
 
 ## Header for save files.
 @export var SAVE_HEADER: String = "GodotAP_Save_File"
 
 ## Currently open save file.
-var open_save: SaveFile
+var open_save: _SaveFile
 
 ## Index number of the currently open save file.
 var open_save_ind := -1
 
 
 ## Create a new save file.
-func make_save_file() -> SaveFile: 
-	return SaveFile.new()
+func make_save_file() -> _SaveFile: 
+	return _SaveFile.new()
 
 
 func _init() -> void:
@@ -34,9 +34,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	if OS.is_debug_build(): # Debug commands for forcibly saving/loading via console
-		_AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/save").debug()
+		_AP.archipelago.cmd_manager.register_command(_ConsoleCommand.new("/save").debug()
 			.add_help("[num]", "Saves the save file, optionally to a different-numbered slot. num >= 0.")
-			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
+			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
 				if command_args.size() == 1:
 					save()
@@ -49,9 +49,9 @@ func _ready() -> void:
 				else:
 					write_save(int(command_args[1]))))
 		
-		_AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/delsave").debug()
+		_AP.archipelago.cmd_manager.register_command(_ConsoleCommand.new("/delsave").debug()
 			.add_help("num", "Deletes the specified save file. num >= 0.")
-			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
+			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
 				if (
 						command_args.size() != 2 
@@ -62,9 +62,9 @@ func _ready() -> void:
 				else:
 					delete_save(int(command_args[1]))))
 		
-		_AP.archipelago.cmd_manager.register_command(ConsoleCommand.new("/loadsave").debug()
+		_AP.archipelago.cmd_manager.register_command(_ConsoleCommand.new("/loadsave").debug()
 			.add_help("num", "Loads the specified save file. num >= 0.")
-			.set_call(func(mgr: CommandManager, cmd: ConsoleCommand, msg: String):
+			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
 				if (
 						command_args.size() != 2 
@@ -83,7 +83,7 @@ func _ready() -> void:
 						_AP.archipelago.ap_reconnect_to_save()))
 
 
-## Write save data to [SaveFile] on disk at index [member open_save_ind].
+## Write save data to [_SaveFile] on disk at index [member open_save_ind].
 func save() -> void:
 	write_save(open_save_ind)
 

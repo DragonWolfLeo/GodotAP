@@ -2,7 +2,7 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const DataCache := _AP.DataCache
+const _DataCache := _AP._DataCache
 
 ## A [Dictionary] mapping item names to their numerical IDs.
 var item_name_to_id: Dictionary[String, int] = {}
@@ -13,8 +13,8 @@ var checksum: String = ""
 
 
 ## Load data cache from a [Dictionary].
-static func from(data: Dictionary) -> DataCache:
-	var c := DataCache.new()
+static func from(data: Dictionary) -> _DataCache:
+	var c := _DataCache.new()
 	
 	c.item_name_to_id.assign(data.get("item_name_to_id", c.item_name_to_id))
 	for k in c.item_name_to_id.keys():
@@ -29,7 +29,7 @@ static func from(data: Dictionary) -> DataCache:
 
 
 ## Load data cache from [param file].
-static func from_file(file: FileAccess) -> DataCache:
+static func from_file(file: FileAccess) -> _DataCache:
 	if not file:
 		return null
 	var dict = JSON.parse_string(file.get_as_text())

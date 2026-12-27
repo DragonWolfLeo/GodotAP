@@ -1,6 +1,6 @@
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const Util := _AP.Util
+const _Util := _AP._Util
 
 const MOUSE_OFFSET := Vector2(0,-2)
 const GAMMA = 0.0001
@@ -38,7 +38,7 @@ static func log(s: Variant) -> void:
 	print("%s" % str(s))
 static func dblog(s: Variant) -> void:
 	if not OS.is_debug_build(): return
-	Util.log(s)
+	_Util.log(s)
 
 static func freeze_popup(tree: SceneTree, title: String, text: String, cancel := true) -> AcceptDialog:
 	return freeze_sub_popup(tree.root, title, text, cancel)

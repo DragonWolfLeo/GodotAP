@@ -2,13 +2,13 @@ extends VBoxContainer
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleFoldableContainer := _AP.ConsoleFoldableContainer
-const ConsoleLabel := _AP.ConsoleLabel
+const _ConsoleFoldableContainer := _AP._ConsoleFoldableContainer
+const _ConsoleLabel := _AP._ConsoleLabel
 
-var label: ConsoleLabel
+var label: _ConsoleLabel
 var base_text: String = ""
 var body: VBoxContainer
-var tail: ConsoleLabel
+var tail: _ConsoleLabel
 var cuddle_tail: bool
 var folded: bool :
 	set = fold, get = is_folded
@@ -33,7 +33,7 @@ func _init() -> void:
 	add_theme_constant_override(&"separation", 4)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-	label = ConsoleLabel.make("")
+	label = _ConsoleLabel.make("")
 	add_child(label)
 
 	body = VBoxContainer.new()
@@ -47,16 +47,16 @@ func add(node: Control) -> Control:
 	body.add_child(node)
 	return node
 
-func add_tail(text: String, cuddle: bool = true) -> ConsoleLabel:
-	tail = ConsoleLabel.make(text)
+func add_tail(text: String, cuddle: bool = true) -> _ConsoleLabel:
+	tail = _ConsoleLabel.make(text)
 	cuddle_tail = cuddle
 	add_child(tail)
 	return tail
 
-static func make(text: String, ttip := "", color := _AP.ComplexColor.NIL) -> ConsoleFoldableContainer:
-	var ret := ConsoleFoldableContainer.new()
+static func make(text: String, ttip := "", color := _AP._ComplexColor.NIL) -> _ConsoleFoldableContainer:
+	var ret := _ConsoleFoldableContainer.new()
 	ret.label.set_content(text, ttip)
 	ret.base_text = text
-	if color != _AP.ComplexColor.NIL:
+	if color != _AP._ComplexColor.NIL:
 		ret.label.set_color(color)
 	return ret

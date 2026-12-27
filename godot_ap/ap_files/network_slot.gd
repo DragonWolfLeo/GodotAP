@@ -4,7 +4,7 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const NetworkSlot := _AP.NetworkSlot
+const _NetworkSlot := _AP._NetworkSlot
 
 ## The name of the slot.
 var name : String
@@ -18,10 +18,10 @@ var group_members: Array[int] = []
 
 
 ## Deserialize slot information from a [Dictionary].
-static func from(json: Dictionary) -> NetworkSlot:
+static func from(json: Dictionary) -> _NetworkSlot:
 	if json["class"] != "NetworkSlot":
 		return null
-	var v := NetworkSlot.new()
+	var v := _NetworkSlot.new()
 	v.name = json["name"]
 	v.game = json["game"]
 	v.type = json["type"]

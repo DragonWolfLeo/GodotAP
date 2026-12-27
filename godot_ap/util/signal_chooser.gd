@@ -1,8 +1,8 @@
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const SignalChooser := _AP.SignalChooser
+const _SignalChooser := _AP._SignalChooser
 
-static var active_choosers: Array[SignalChooser]
+static var active_choosers: Array[_SignalChooser]
 
 signal chosen(idx: int)
 var _choice: int = -1
@@ -14,7 +14,7 @@ func _choose(idx: int) -> void:
 	_choice = idx
 	choices[idx].call()
 	chosen.emit(idx)
-	SignalChooser.deregister(self)
+	_SignalChooser.deregister(self)
 
 func _reg_signal(sig: Signal, idx: int) -> void:
 	await sig
@@ -23,19 +23,19 @@ func _reg_call(proc: Callable, idx: int) -> void:
 	await proc.call()
 	_choose(idx)
 
-func register_signal(sig: Signal, on_chosen: Callable) -> SignalChooser:
-	SignalChooser.register(self)
+func register_signal(sig: Signal, on_chosen: Callable) -> _SignalChooser:
+	_SignalChooser.register(self)
 	choices.append(on_chosen)
 	_reg_signal(sig, choices.size()-1)
 	return self
 
-func register_call(proc: Callable, on_chosen: Callable) -> SignalChooser:
-	SignalChooser.register(self)
+func register_call(proc: Callable, on_chosen: Callable) -> _SignalChooser:
+	_SignalChooser.register(self)
 	choices.append(on_chosen)
 	_reg_call(proc, choices.size()-1)
 	return self
 
-func register_multiple(causes: Array, effects: Array[Callable]) -> SignalChooser:
+func register_multiple(causes: Array, effects: Array[Callable]) -> _SignalChooser:
 	assert(causes.size() == effects.size())
 	for q in causes.size():
 		if causes[q] is Signal:
@@ -53,10 +53,10 @@ func finished() -> int:
 func is_finished() -> bool:
 	return _choice > -1
 
-static func register(chooser: SignalChooser) -> void:
+static func register(chooser: _SignalChooser) -> void:
 	if chooser not in active_choosers:
 		active_choosers.append(chooser)
 
-static func deregister(chooser: SignalChooser) -> void:
+static func deregister(chooser: _SignalChooser) -> void:
 	if chooser in active_choosers:
 		active_choosers.erase(chooser)

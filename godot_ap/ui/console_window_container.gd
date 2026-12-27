@@ -2,19 +2,19 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := _AP.BaseConsole
-const ConsoleContainer := _AP.ConsoleContainer
-const SliderBox := _AP.SliderBox
-const TypingBar := _AP.TypingBar
-const Util := _AP.Util
+const _BaseConsole := _AP._BaseConsole
+const _ConsoleContainer := _AP._ConsoleContainer
+const _SliderBox := _AP._SliderBox
+const _TypingBar := _AP._TypingBar
+const _Util := _AP._Util
 
 @onready var tabs: TabContainer = $Tabs
 @onready var console_tab: Control = $Tabs/Console
 @onready var hints_tab: Control = $Tabs/Hints
-@onready var console_container: ConsoleContainer = $Tabs/Console/Console
+@onready var console_container: _ConsoleContainer = $Tabs/Console/Console
 @onready var console_margin: MarginContainer = console_container.margin
-@onready var console: BaseConsole = console_container.console
-@onready var typing_bar: TypingBar = console_container.typing_bar
+@onready var console: _BaseConsole = console_container.console
+@onready var typing_bar: _TypingBar = console_container.typing_bar
 
 @export var hide_console_tab := false :
 	set(val):
@@ -52,12 +52,12 @@ func _ready() -> void:
 
 	var right_bar_ws: Array[float] = []
 	var register_bar_w: Callable = func(n):
-			if n is SliderBox:
+			if n is _SliderBox:
 				right_bar_ws.push_back(n.get_closed_width())
 	for node in console_tab.get_children():
 		if node == console_margin: continue
 		register_bar_w.call(node)
-		Util.for_all_nodes(node, register_bar_w)
+		_Util.for_all_nodes(node, register_bar_w)
 	var right_bar_w := 0.0
 	for w in right_bar_ws:
 		if w > right_bar_w:

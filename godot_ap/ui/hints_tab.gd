@@ -2,19 +2,19 @@ extends MarginContainer
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const BaseConsole := _AP.BaseConsole
-const ConnectionInfo := _AP.ConnectionInfo
-const ConsoleLabel := _AP.ConsoleLabel
-const DataCache := _AP.DataCache
-const GUI := _AP.GUI
-const NetworkHint := _AP.NetworkHint
-const Util := _AP.Util
+const _BaseConsole := _AP._BaseConsole
+const _ConnectionInfo := _AP._ConnectionInfo
+const _ConsoleLabel := _AP._ConsoleLabel
+const _DataCache := _AP._DataCache
+const _GUI := _AP._GUI
+const _NetworkHint := _AP._NetworkHint
+const _Util := _AP._Util
 
 @export_range(0.0, 20.0, 0.5, "or_greater") var hint_vertical_separation: int = 15
-@onready var hint_console: BaseConsole = $Console.console
+@onready var hint_console: _BaseConsole = $Console.console
 
 var hint_container: Container
-var headings: Array[ConsoleLabel]
+var headings: Array[_ConsoleLabel]
 
 var sort_ascending: Array[bool] = [true,true,true,true,false]
 var sort_cols: Array[int] = [4,0,2,1,3]
@@ -27,7 +27,7 @@ const ITEMS_TRAP := "[Trap]"
 const ITEMS_FILLER := "[Filler]"
 var status_filters: Dictionary[Variant, bool] = {
 	FORCE_ALL: false,
-	NetworkHint.Status.FOUND: false,
+	_NetworkHint.Status.FOUND: false,
 }
 var recv_filters: Dictionary[String, bool] = {}
 var finding_filters: Dictionary[String, bool] = {}
@@ -36,29 +36,29 @@ var loc_filters: Dictionary[String, bool] = {}
 
 var old_status_system := false
 
-var _sort_index_data: Dictionary[NetworkHint, int] = {}
-func sort_by_dest(a: NetworkHint, b: NetworkHint) -> int:
+var _sort_index_data: Dictionary[_NetworkHint, int] = {}
+func sort_by_dest(a: _NetworkHint, b: _NetworkHint) -> int:
 	return (_AP.archipelago.conn.get_player_name(a.item.dest_player_id).nocasecmp_to(
 		_AP.archipelago.conn.get_player_name(b.item.dest_player_id)))
-func sort_by_item(a: NetworkHint, b: NetworkHint) -> int:
-	var a_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.dest_player_id)
-	var b_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.dest_player_id)
+func sort_by_item(a: _NetworkHint, b: _NetworkHint) -> int:
+	var a_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.dest_player_id)
+	var b_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.dest_player_id)
 	return (a_data.get_item_name(a.item.id).nocasecmp_to(
 		b_data.get_item_name(b.item.id)))
-func sort_by_src(a: NetworkHint, b: NetworkHint) -> int:
+func sort_by_src(a: _NetworkHint, b: _NetworkHint) -> int:
 	return (_AP.archipelago.conn.get_player_name(a.item.src_player_id).nocasecmp_to(
 		_AP.archipelago.conn.get_player_name(b.item.src_player_id)))
-func sort_by_loc(a: NetworkHint, b: NetworkHint) -> int:
-	var a_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.src_player_id)
-	var b_data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.src_player_id)
+func sort_by_loc(a: _NetworkHint, b: _NetworkHint) -> int:
+	var a_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.src_player_id)
+	var b_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.src_player_id)
 	return (a_data.get_loc_name(a.item.loc_id).nocasecmp_to(
 		b_data.get_loc_name(b.item.loc_id)))
-func sort_by_status(a: NetworkHint, b: NetworkHint) -> int:
+func sort_by_status(a: _NetworkHint, b: _NetworkHint) -> int:
 	return (a.status - b.status)
-func sort_by_prev_index(a: NetworkHint, b: NetworkHint) -> int:
+func sort_by_prev_index(a: _NetworkHint, b: _NetworkHint) -> int:
 	return _sort_index_data.get(b, 99999) - _sort_index_data.get(a, 99999)
 
-func do_sort(a: NetworkHint, b: NetworkHint) -> bool:
+func do_sort(a: _NetworkHint, b: _NetworkHint) -> bool:
 	var sorters = [sort_by_dest,sort_by_item,sort_by_src,sort_by_loc,sort_by_status]
 	for q in sort_cols.size():
 		var c: int = sorters[sort_cols[q]].call(a,b)
@@ -66,10 +66,10 @@ func do_sort(a: NetworkHint, b: NetworkHint) -> bool:
 		elif c > 0: return not sort_ascending[sort_cols[q]]
 	return sort_by_prev_index(a,b) >= 0
 
-func _status_filter(s: NetworkHint.Status) -> bool:
+func _status_filter(s: _NetworkHint.Status) -> bool:
 	match s:
-		NetworkHint.Status.FOUND: return true
-		NetworkHint.Status.NOT_FOUND: return old_status_system
+		_NetworkHint.Status.FOUND: return true
+		_NetworkHint.Status.NOT_FOUND: return old_status_system
 		_: return not old_status_system
 
 func sort_click(mouse_button: MouseButton, index: int) -> bool:
@@ -93,14 +93,14 @@ func sort_click(mouse_button: MouseButton, index: int) -> bool:
 		btn_checkall.text = "Check All"
 		btn_checkall.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn_checkall.pressed.connect(func():
-			Util.for_all_nodes(vbox, func(node: Node):
+			_Util.for_all_nodes(vbox, func(node: Node):
 				if node is CheckBox:
 					node.button_pressed = true))
 		var btn_uncheckall := Button.new()
 		btn_uncheckall.text = "Uncheck All"
 		btn_uncheckall.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn_uncheckall.pressed.connect(func():
-			Util.for_all_nodes(vbox, func(node: Node):
+			_Util.for_all_nodes(vbox, func(node: Node):
 				if node is CheckBox:
 					node.button_pressed = false))
 		btnrow.add_child(btn_checkall)
@@ -122,13 +122,13 @@ func sort_click(mouse_button: MouseButton, index: int) -> bool:
 						proc = func(state: bool):
 							recv_filters[s] = state
 							queue_refresh()
-					var hbox := GUI.make_cbox_row(s, recv_filters.get(s, true), proc)
+					var hbox := _GUI.make_cbox_row(s, recv_filters.get(s, true), proc)
 					vbox.add_child(hbox)
 			1: # Item
 				var arr: Array = [ITEMS_FILLER,ITEMS_TRAP,ITEMS_USEFUL,ITEMS_PROG]
 				arr.append_array(item_filters.keys().filter(func(s): return not s in arr))
 				for s in arr:
-					var hbox := GUI.make_cbox_row(s, item_filters.get(s, true), func(state: bool):
+					var hbox := _GUI.make_cbox_row(s, item_filters.get(s, true), func(state: bool):
 						item_filters[s] = state
 						queue_refresh())
 					vbox.add_child(hbox)
@@ -146,20 +146,20 @@ func sort_click(mouse_button: MouseButton, index: int) -> bool:
 						proc = func(state: bool):
 							finding_filters[s] = state
 							queue_refresh()
-					var hbox := GUI.make_cbox_row(s, finding_filters.get(s, true), proc)
+					var hbox := _GUI.make_cbox_row(s, finding_filters.get(s, true), proc)
 					vbox.add_child(hbox)
 			3: # Location
 				var arr: Array = loc_filters.keys()
 				for s in arr:
-					var hbox := GUI.make_cbox_row(s, loc_filters.get(s, true), func(state: bool):
+					var hbox := _GUI.make_cbox_row(s, loc_filters.get(s, true), func(state: bool):
 						loc_filters[s] = state
 						queue_refresh())
 					vbox.add_child(hbox)
 			4: # Status
 				var arr: Array = [FORCE_ALL]
-				arr.append_array(Util.reversed(NetworkHint.status_names.keys()).filter(_status_filter))
+				arr.append_array(_Util.reversed(_NetworkHint.status_names.keys()).filter(_status_filter))
 				for s in arr:
-					var hbox := GUI.make_cbox_row(s if s is String else NetworkHint.status_names[s],
+					var hbox := _GUI.make_cbox_row(s if s is String else _NetworkHint.status_names[s],
 						status_filters.get(s, true),
 						func(state: bool):
 							status_filters[s] = state
@@ -184,14 +184,14 @@ func reset_hints_to_empty() -> void:
 	loc_filters = {}
 	load_hints([])
 func _ready():
-	_AP.archipelago.connected.connect(func(conn: ConnectionInfo, _j: Dictionary):
+	_AP.archipelago.connected.connect(func(conn: _ConnectionInfo, _j: Dictionary):
 		conn.set_hint_notify(self.load_hints))
 	_AP.archipelago.disconnected.connect(reset_hints_to_empty)
-	headings.append(ConsoleLabel.make_c_text("Receiving Player"))
-	headings.append(ConsoleLabel.make_c_text("Item"))
-	headings.append(ConsoleLabel.make_c_text("Finding Player"))
-	headings.append(ConsoleLabel.make_c_text("Location"))
-	headings.append(ConsoleLabel.make_c_text("Status ↓"))
+	headings.append(_ConsoleLabel.make_c_text("Receiving Player"))
+	headings.append(_ConsoleLabel.make_c_text("Item"))
+	headings.append(_ConsoleLabel.make_c_text("Finding Player"))
+	headings.append(_ConsoleLabel.make_c_text("Location"))
+	headings.append(_ConsoleLabel.make_c_text("Status ↓"))
 	for q in headings.size():
 		headings[q].clicked.connect(sort_click.bind(q))
 	hint_container = GridContainer.new()
@@ -209,8 +209,8 @@ func _process(_delta):
 func queue_refresh() -> void:
 	_queued_refresh_hints = true
 
-var _stored_hints: Array[NetworkHint] = []
-func load_hints(hints: Array[NetworkHint]) -> void:
+var _stored_hints: Array[_NetworkHint] = []
+func load_hints(hints: Array[_NetworkHint]) -> void:
 	_stored_hints.assign(hints)
 	refresh_hints()
 func refresh_hints():
@@ -226,24 +226,24 @@ func refresh_hints():
 	hint_container.add_theme_constant_override("v_separation", hint_vertical_separation)
 
 	for hint in _stored_hints:
-		if hint.status != NetworkHint.Status.NOT_FOUND and hint.status != NetworkHint.Status.FOUND:
+		if hint.status != _NetworkHint.Status.NOT_FOUND and hint.status != _NetworkHint.Status.FOUND:
 			old_status_system = false
 		if filter_allow(hint):
-			var data: DataCache = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
+			var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
 
-			var dest := ConsoleLabel.make_player(hint.item.dest_player_id).centered()
+			var dest := _ConsoleLabel.make_player(hint.item.dest_player_id).centered()
 			var itm := hint.item.output().centered()
-			var src := ConsoleLabel.make_player(hint.item.src_player_id).centered()
-			var loc := ConsoleLabel.make_location(hint.item.loc_id, data).centered()
+			var src := _ConsoleLabel.make_player(hint.item.src_player_id).centered()
+			var loc := _ConsoleLabel.make_location(hint.item.loc_id, data).centered()
 			var status := hint.make_status().centered()
 			if hint.item.dest_player_id == _AP.archipelago.conn.player_id:
-				if hint.status not in [NetworkHint.Status.FOUND,NetworkHint.Status.NOT_FOUND]:
+				if hint.status not in [_NetworkHint.Status.FOUND,_NetworkHint.Status.NOT_FOUND]:
 					status.clicked.connect(func(_btn):
 						var vbox := hint_console.pop_dropdown(status)
 						vbox.add_theme_constant_override("separation", 0)
-						for s in [NetworkHint.Status.AVOID,NetworkHint.Status.NON_PRIORITY,NetworkHint.Status.PRIORITY]:
+						for s in [_NetworkHint.Status.AVOID,_NetworkHint.Status.NON_PRIORITY,_NetworkHint.Status.PRIORITY]:
 							var btn := Button.new()
-							btn.text = NetworkHint.status_names[s]
+							btn.text = _NetworkHint.status_names[s]
 							btn.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
 							btn.pressed.connect(func():
 								_AP.archipelago.conn.update_hint(hint.item.loc_id, hint.item.src_player_id, s)
@@ -258,7 +258,7 @@ func refresh_hints():
 	hint_console.is_max_scroll = false # Prevent auto-scrolling
 	hint_console.queue_redraw()
 
-func filter_allow(hint: NetworkHint) -> bool:
+func filter_allow(hint: _NetworkHint) -> bool:
 	var recv_name: String = _AP.archipelago.conn.get_player_name(hint.item.dest_player_id, false)
 	var item_name: String = hint.item.get_name()
 	var find_name: String = _AP.archipelago.conn.get_player_name(hint.item.src_player_id, false)

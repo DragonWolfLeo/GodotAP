@@ -4,8 +4,8 @@ extends Node
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APCredentials := _AP.APCredentials
-const Version := _AP.Version
+const _APCredentials := _AP._APCredentials
+const _Version := _AP._Version
 
 @export var archipelago_scene: PackedScene = load("%s/autoloads/archipelago.tscn" % _AP.get_folder_base())
 
@@ -24,7 +24,7 @@ func setup():
 	if OS.is_debug_build():
 		_AP.archipelago.cmd_manager.debug_hidden = false
 
-	_AP.archipelago.AP_CLIENT_VERSION = Version.val(0,1,0) # GodotAP CommonClient version
+	_AP.archipelago.AP_CLIENT_VERSION = _Version.val(0,1,0) # GodotAP CommonClient version
 	_AP.log(_AP.archipelago.AP_CLIENT_VERSION)
 	_AP.archipelago.set_tags(["TextOnly"])
 	_AP.archipelago.AP_ITEM_HANDLING = _AP.ItemHandling.ALL
@@ -41,7 +41,7 @@ func load_connection():
 	var slot = conn_info_file.get_line()
 	_AP.archipelago.creds.update(ip, port, slot, "")
 	conn_info_file.close()
-func save_connection(creds: APCredentials):
+func save_connection(creds: _APCredentials):
 	DirAccess.make_dir_recursive_absolute("user://ap/")
 	var conn_info_file: FileAccess = FileAccess.open("user://ap/connection.dat", FileAccess.WRITE)
 	if not conn_info_file: return

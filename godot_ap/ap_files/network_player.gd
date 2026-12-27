@@ -4,9 +4,9 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := _AP.ConsoleLabel
-const NetworkPlayer := _AP.NetworkPlayer
-const NetworkSlot := _AP.NetworkSlot
+const _ConsoleLabel := _AP._ConsoleLabel
+const _NetworkPlayer := _AP._NetworkPlayer
+const _NetworkSlot := _AP._NetworkSlot
 
 ## The ID of the team that the player is on.
 var team: int
@@ -19,7 +19,7 @@ var name : String
 
 
 ## Get the slot information for this player.
-func get_slot() -> NetworkSlot:
+func get_slot() -> _NetworkSlot:
 	return _AP.archipelago.conn.get_slot(slot)
 
 
@@ -35,10 +35,10 @@ func get_name(use_alias := true) -> String:
 
 
 ## Deserialize player information from a [Dictionary].
-static func from(json: Dictionary) -> NetworkPlayer:
+static func from(json: Dictionary) -> _NetworkPlayer:
 	if json["class"] != "NetworkPlayer":
 		return null
-	var v := NetworkPlayer.new()
+	var v := _NetworkPlayer.new()
 	v.team = json["team"]
 	v.slot = json["slot"]
 	v.name = json["name"]
@@ -54,5 +54,5 @@ func _to_string():
 
 
 ## Create a label to display on a console.
-func output() -> ConsoleLabel:
-	return ConsoleLabel.make_player(slot)
+func output() -> _ConsoleLabel:
+	return _ConsoleLabel.make_player(slot)

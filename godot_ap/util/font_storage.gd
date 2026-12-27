@@ -1,15 +1,15 @@
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const Util := _AP.Util
+const _Util := _AP._Util
 
 func _init(_base_font: Font):
 	populate(_base_font)
 
 func populate(_base_font: Font):
 	base_font = _base_font
-	bold_font = Util.font_mod(_get_font_for_mod(), true, false)
-	italic_font = Util.font_mod(_get_font_for_mod(), false, true)
-	bold_italic_font = Util.font_mod(_get_font_for_mod(), true, true)
+	bold_font = _Util.font_mod(_get_font_for_mod(), true, false)
+	italic_font = _Util.font_mod(_get_font_for_mod(), false, true)
+	bold_italic_font = _Util.font_mod(_get_font_for_mod(), true, true)
 
 func get_font(bold: bool, italic: bool) -> Font:
 	if not italic:

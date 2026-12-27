@@ -2,12 +2,12 @@ extends MarginContainer
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const CustomLabel := _AP.CustomLabel
+const _CustomLabel := _AP._CustomLabel
 
 @export var total_slide_dur: float = 0.5
 @onready var row: HBoxContainer = $Row
 @onready var handle: Control = $Row/Handle
-@onready var handle_label: CustomLabel = $Row/Handle/Margin/CustomLabel
+@onready var handle_label: _CustomLabel = $Row/Handle/Margin/CustomLabel
 @onready var box: Control = $Row/Box
 @onready var connect_btn: Button = $Row/Box/Margins/VBox/ButtonRow/ConnectBtn
 @onready var disconnect_btn: Button = $Row/Box/Margins/VBox/ButtonRow/DisconnectBtn

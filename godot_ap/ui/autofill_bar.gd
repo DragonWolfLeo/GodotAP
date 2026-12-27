@@ -2,7 +2,7 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const Util := _AP.Util
+const _Util := _AP._Util
 
 signal clicked(index: int)
 
@@ -51,7 +51,7 @@ func _gui_input(event):
 var _has_mouse := false
 func _process(_delta):
 	if _has_mouse:
-		var pos = get_viewport().get_mouse_position() + Util.MOUSE_OFFSET - global_position
+		var pos = get_viewport().get_mouse_position() + _Util.MOUSE_OFFSET - global_position
 		var found := false
 		for q in _hitboxes.size():
 			if _hitboxes[q].has_point(pos):

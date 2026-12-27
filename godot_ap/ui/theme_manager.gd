@@ -2,13 +2,13 @@ extends MarginContainer
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleWindowContainer := _AP.ConsoleWindowContainer
-const ThemeBox := _AP.ThemeBox
+const _ConsoleWindowContainer := _AP._ConsoleWindowContainer
+const _ThemeBox := _AP._ThemeBox
 
 signal update_theme(new_theme: Theme)
 
-@export var themes: Array[ThemeBox]
-@export var default_theme: ThemeBox
+@export var themes: Array[_ThemeBox]
+@export var default_theme: _ThemeBox
 
 func _ready():
 	for themebox in themes:
@@ -24,9 +24,9 @@ func set_console_theme(path: String) -> void:
 	if not theme_res: return
 	if _AP.archipelago.output_console_container:
 		var p: Node = _AP.archipelago.output_console_container
-		while p and not p is ConsoleWindowContainer:
+		while p and not p is _ConsoleWindowContainer:
 			p = p.get_parent()
-		if p is ConsoleWindowContainer:
+		if p is _ConsoleWindowContainer:
 			if p.parent_window:
 				p.parent_window.theme = theme_res
 	elif _AP.archipelago.output_console:

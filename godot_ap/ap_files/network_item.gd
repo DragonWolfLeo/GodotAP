@@ -4,9 +4,9 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConsoleLabel := _AP.ConsoleLabel
-const DataCache := _AP.DataCache
-const NetworkItem := _AP.NetworkItem
+const _ConsoleLabel := _AP._ConsoleLabel
+const _DataCache := _AP._DataCache
+const _NetworkItem := _AP._NetworkItem
 
 ## The item's ID.
 var id: int
@@ -20,7 +20,7 @@ var dest_player_id: int
 ## more information.
 var flags: int
 ## The data cache of the receiver of the item's game.
-var dest_gamedata: DataCache :
+var dest_gamedata: _DataCache :
 	get:
 		return _AP.archipelago.conn.get_gamedata_for_player(dest_player_id)
 
@@ -33,10 +33,10 @@ func get_classification() -> String:
 ## Deserialize item information. If [param recv] is [code]true[/code], the 
 ## information is interpreted as an item found in another world. Otherwise the item is
 ## assumed to be found in the client's world.
-static func from(json: Dictionary, recv: bool) -> NetworkItem:
+static func from(json: Dictionary, recv: bool) -> _NetworkItem:
 	if json["class"] != "NetworkItem":
 		return null
-	var v := NetworkItem.new()
+	var v := _NetworkItem.new()
 	v.id = json["item"]
 	v.loc_id = json["location"]
 	v.src_player_id = json["player"] if recv else _AP.archipelago.conn.player_id
@@ -46,10 +46,10 @@ static func from(json: Dictionary, recv: bool) -> NetworkItem:
 
 
 ## Deserialize item information from a [Dictionary] describing a hint.
-static func from_hint(json: Dictionary) -> NetworkItem:
+static func from_hint(json: Dictionary) -> _NetworkItem:
 	if json["class"] != "Hint":
 		return null
-	var v := NetworkItem.new()
+	var v := _NetworkItem.new()
 	v.id = json["item"]
 	v.loc_id = json["location"]
 	v.src_player_id = json["finding_player"]
@@ -86,5 +86,5 @@ func _to_string():
 
 
 ## Create a label describing this item for outputting to a console.
-func output() -> ConsoleLabel:
-	return ConsoleLabel.make_item(id, flags, dest_gamedata)
+func output() -> _ConsoleLabel:
+	return _ConsoleLabel.make_item(id, flags, dest_gamedata)

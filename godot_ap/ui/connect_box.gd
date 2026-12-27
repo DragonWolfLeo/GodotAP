@@ -2,8 +2,8 @@ extends GridContainer
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APCredentials := _AP.APCredentials
-const ConnectionInfo := _AP.ConnectionInfo
+const _APCredentials := _AP._APCredentials
+const _ConnectionInfo := _AP._ConnectionInfo
 
 @onready var ipbox: LineEdit = $IP_Box
 @onready var portbox: LineEdit = $Port_Box
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_AP.archipelago.disconnected.connect(func(): update_connection(false))
 	pwdbox.secret = true
 	showpwd.toggled.connect(_on_showpwd_toggled)
-func refresh_creds(creds: APCredentials) -> void:
+func refresh_creds(creds: _APCredentials) -> void:
 	ipbox.text = creds.ip
 	portbox.text = creds.port
 	slotbox.text = creds.slot
@@ -46,10 +46,10 @@ func _connect_signals() -> void:
 func _disconnect_signals() -> void:
 	_AP.archipelago.connected.disconnect(_on_connect_success)
 	_AP.archipelago.connectionrefused.disconnect(_on_connect_refused)
-func _on_connect_success(_conn: ConnectionInfo, _json: Dictionary) -> void:
+func _on_connect_success(_conn: _ConnectionInfo, _json: Dictionary) -> void:
 	_disconnect_signals()
 	errlbl.text = ""
-func _on_connect_refused(_conn: ConnectionInfo, json: Dictionary) -> void:
+func _on_connect_refused(_conn: _ConnectionInfo, json: Dictionary) -> void:
 	_disconnect_signals()
 	errlbl.text = "ERROR: " + (", ".join(json.get("errors", ["Unknown"])))
 func _on_showpwd_toggled(button_pressed):

@@ -6,19 +6,19 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const APLocation := _AP.APLocation
-const DataCache := _AP.DataCache
-const NetworkHint := _AP.NetworkHint
-const NetworkItem := _AP.NetworkItem
-const NetworkPlayer := _AP.NetworkPlayer
-const NetworkSlot := _AP.NetworkSlot
-const Version := _AP.Version
+const _APLocation := _AP._APLocation
+const _DataCache := _AP._DataCache
+const _NetworkHint := _AP._NetworkHint
+const _NetworkItem := _AP._NetworkItem
+const _NetworkPlayer := _AP._NetworkPlayer
+const _NetworkSlot := _AP._NetworkSlot
+const _Version := _AP._Version
 
 # Variables / data
 ## The server's Archipelago version.
-var serv_version: Version 
+var serv_version: _Version 
 ## The generator's Archipelago version.
-var gen_version: Version 
+var gen_version: _Version 
 ## The [code]seed_name[/code] received from the server.
 var seed_name: String 
 ## The ID of your player.
@@ -28,15 +28,15 @@ var team_id: int
 ## The [code]slot_data[/code] from the server.
 var slot_data: Dictionary 
 ## The players in this Multiworld.
-var players: Array[NetworkPlayer] 
+var players: Array[_NetworkPlayer] 
 ## The slots in this Multiworld.
-var slots: Array[NetworkSlot] 
+var slots: Array[_NetworkSlot] 
 ## The checked status of the locations for this slot, by location ID.
 var slot_locations: Dictionary[int, bool] = {}
 ## The NetworkItems received from the server, in index order.
-var received_items: Array[NetworkItem] = []
+var received_items: Array[_NetworkItem] = []
 ## The hints for this slot.
-var hints: Array[NetworkHint] = [] :
+var hints: Array[_NetworkHint] = [] :
 	get:
 		if not _hint_listening:
 			_AP.warn("""Tried to access hint information, but the client isn't listening for hints from the server!
@@ -44,9 +44,9 @@ var hints: Array[NetworkHint] = [] :
 		return hints
 
 ## All locations, by ID.
-var locations: Dictionary[int, APLocation] = {}
+var locations: Dictionary[int, _APLocation] = {}
 ## All locations, by name.
-var locs_by_name: Dictionary[String, APLocation] = {}
+var locs_by_name: Dictionary[String, _APLocation] = {}
 
 
 func _received_index(index: int) -> bool:
@@ -60,7 +60,7 @@ func _to_string():
 
 # TODO: Handle teams
 ## Returns the player for the given ID (or the current slot).
-func get_player(id: int = -1) -> NetworkPlayer:
+func get_player(id: int = -1) -> _NetworkPlayer:
 	if id < 0:
 		return players[player_id - 1]
 	return players[id - 1]
@@ -68,7 +68,7 @@ func get_player(id: int = -1) -> NetworkPlayer:
 
 # TODO: Handle teams
 ## Returns the slot for the given ID (or the current slot).
-func get_slot(id: int = -1) -> NetworkSlot:
+func get_slot(id: int = -1) -> _NetworkSlot:
 	if id < 0:
 		return slots[player_id - 1]
 	return slots[id - 1]
@@ -89,18 +89,18 @@ func get_game_for_player(plyr_id: int = -1) -> String:
 	
 	
 ## Returns the DataCache for the given player ID (or the current slot).
-func get_gamedata_for_player(plyr_id: int = -1) -> DataCache:
+func get_gamedata_for_player(plyr_id: int = -1) -> _DataCache:
 	return _AP.get_datacache(get_game_for_player(plyr_id))
 
 
 ## Returns the APLocation (name + ID + current hint status) for the given location ID.
-func get_location(locid: int) -> APLocation:
-	return locations.get(locid, APLocation.nil())
+func get_location(locid: int) -> _APLocation:
+	return locations.get(locid, _APLocation.nil())
 	
 	
 ## Returns the APLocation (name + ID + current hint status) for the given location name.
-func get_loc_by_name(loc_name: String) -> APLocation:
-	return locs_by_name.get(loc_name, APLocation.nil())
+func get_loc_by_name(loc_name: String) -> _APLocation:
+	return locs_by_name.get(loc_name, _APLocation.nil())
 
 
 # Loads (or reloads) all locations from the datapackage.
@@ -109,7 +109,7 @@ func _load_locations() -> void:
 	locs_by_name.clear()
 	assert(not _AP.archipelago._datapack_pending) # should never be called before datapacks are loaded...
 	for locid in _AP.archipelago.location_list():
-		var loc := APLocation.make(locid)
+		var loc := _APLocation.make(locid)
 		locations[locid] = loc
 		locs_by_name[loc.name] = loc
 
@@ -131,16 +131,16 @@ signal setreply(json: Dictionary)
 ## Emitted when a [code]RoomUpdate[/code] packet is received.
 signal roomupdate(json: Dictionary)
 ## Emitted for each item received.
-signal obtained_item(item: NetworkItem)
+signal obtained_item(item: _NetworkItem)
 ## Emitted for each item [i]packet[/i] received, after [signal obtained_item]
 ## is emitted for each individual item.
-signal obtained_items(items: Array[NetworkItem])
+signal obtained_items(items: Array[_NetworkItem])
 ## Emitted when the server re-sends ALL obtained items, after
 ## [signal obtained_items] fires.
-signal refresh_items(items: Array[NetworkItem])
+signal refresh_items(items: Array[_NetworkItem])
 ## Used as part of the [method set_hint_notify] / [method install_hint_listener] functions.
 ## Use [method set_hint_notify] instead of connecting to this signal directly.
-signal _on_hint_update(hints: Array[NetworkHint])
+signal _on_hint_update(hints: Array[_NetworkHint])
 ## Emitted when a scout packet containing ALL locations is received (see [method force_scout_all]).
 signal all_scout_cached
 @warning_ignore_restore("unused_signal")
@@ -163,7 +163,7 @@ func install_hint_listener() -> void:
 func _load_hints_from_json(new_hints: Array) -> void:
 	hints = []
 	for json in new_hints:
-		hints.append(NetworkHint.from(json))
+		hints.append(_NetworkHint.from(json))
 	hints.make_read_only()
 	_on_hint_update.emit(hints)
 
@@ -223,11 +223,11 @@ func _on_retrieve(json: Dictionary) -> void:
 ## Sends an [code]UpdateHint[/code] packet, updating the status of an existing hint
 ## The hint is identified by [param loc], [param plyr], which are the IDs for the location it is for
 ## and the player who needs to find it respectively.
-func update_hint(loc: int, plyr: int, status: NetworkHint.Status) -> void:
+func update_hint(loc: int, plyr: int, status: _NetworkHint.Status) -> void:
 	_AP.archipelago.send_command("UpdateHint", { "location": loc, "player": plyr, "status": status })
 
 
-var _scout_cache: Dictionary[int, NetworkItem]
+var _scout_cache: Dictionary[int, _NetworkItem]
 var _scout_queue: Dictionary[int, Array]
 
 
@@ -235,10 +235,10 @@ var _scout_queue: Dictionary[int, Array]
 ## to be called with the returned information.
 ## If the location has already been scouted this session, returns the cached info.
 ## [br][br]
-## [param proc] must accpet a value of [NetworkItem] as its first parameter, and need no other
+## [param proc] must accpet a value of [_NetworkItem] as its first parameter, and need no other
 ## parameters. Any returned values will be ignored.
 func scout(location: int, create_as_hint: int, proc: Callable) -> void:
-	var item: NetworkItem = _scout_cache.get(location)
+	var item: _NetworkItem = _scout_cache.get(location)
 	if create_as_hint or not item: # Always send if `create_as_hint`!
 		_AP.archipelago.send_command("LocationScouts",
 				{ "locations": [location], "create_as_hint": create_as_hint })
@@ -256,7 +256,7 @@ func _on_locinfo(json: Dictionary) -> void:
 	var locs = json.get("locations", [])
 	for loc in locs:
 		var locid = loc["location"] as int
-		_scout_cache[locid] = NetworkItem.from(loc, false)
+		_scout_cache[locid] = _NetworkItem.from(loc, false)
 		for proc in _scout_queue.get(locid, []):
 			proc.call(_scout_cache[locid])
 		_scout_queue.erase(locid)

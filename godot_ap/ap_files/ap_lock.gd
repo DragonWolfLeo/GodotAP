@@ -2,7 +2,7 @@
 
 # Migrate global classes
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-const ConnectionInfo := _AP.ConnectionInfo
+const _ConnectionInfo := _AP._ConnectionInfo
 
 ## Whether or not the lock is valid.
 var valid: bool = false
@@ -20,7 +20,7 @@ var seed_name: String = ""
 ## invalid parameters on the connection. If everything matches the array will be empty.
 ## [br][br]
 ## If [member valid] is [code]false[/code] all members will be set to the values of [param conn].
-func lock(conn: ConnectionInfo) -> Array[String]:
+func lock(conn: _ConnectionInfo) -> Array[String]:
 	if not valid:
 		player_id = conn.player_id
 		team_id = conn.team_id
