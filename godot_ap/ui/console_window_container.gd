@@ -37,18 +37,22 @@ func recount() -> int: ## Returns the number of visible tabs, and sets the tabba
 
 func refresh_hidden() -> void:
 	if Engine.is_editor_hint(): return
-	if not is_node_ready(): return
-	tabs.set_tab_hidden(tabs.get_tab_idx_from_control(console_tab), hide_console_tab)
-	tabs.set_tab_hidden(tabs.get_tab_idx_from_control(hints_tab), hide_hints_tab)
-	while tabs.is_tab_hidden(tabs.get_tab_idx_from_control(tabs.get_current_tab_control())):
-		tabs.select_next_available()
+	if not tabs:
+		return
+	if console_tab: tabs.set_tab_hidden(tabs.get_tab_idx_from_control(console_tab), hide_console_tab)
+	if hints_tab: tabs.set_tab_hidden(tabs.get_tab_idx_from_control(hints_tab), hide_hints_tab)
+	if tabs.is_tab_hidden(tabs.current_tab):
+		for i in tabs.get_tab_count():
+			if not tabs.is_tab_hidden(i):
+				tabs.current_tab = i
+				break
 	recount()
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
+
 	refresh_hidden()
 	typing_bar.grab_focus()
-
-	if Engine.is_editor_hint(): return
 
 	var right_bar_ws: Array[float] = []
 	var register_bar_w: Callable = func(n):
