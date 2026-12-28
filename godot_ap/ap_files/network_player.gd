@@ -20,7 +20,7 @@ var name : String
 
 ## Get the slot information for this player.
 func get_slot() -> _NetworkSlot:
-	return _AP.archipelago.conn.get_slot(slot)
+	return _AP.get_inst().conn.get_slot(slot)
 
 
 ## Get the player's name. If [param use_alias] is true the player's alias will be returned instead,
@@ -29,7 +29,7 @@ func get_name(use_alias := true) -> String:
 	var ret := ""
 	if use_alias:
 		ret = alias
-	if not ret:
+	if ret.is_empty():
 		ret = name
 	return ret
 

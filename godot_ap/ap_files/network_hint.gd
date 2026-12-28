@@ -25,7 +25,7 @@ enum STATUS {
 }
 
 ## A mapping of [enum STATUS] to [String]s for display purposes.
-static var status_names: Dictionary = {
+const status_names: Dictionary = {
 	STATUS.FOUND: "Found",
 	STATUS.UNSPECIFIED: "Unspecified",
 	STATUS.NON_PRIORITY: "No Priority",
@@ -34,7 +34,7 @@ static var status_names: Dictionary = {
 	STATUS.NOT_FOUND: "Not Found",
 }
 ## A mapping of [enum STATUS] to [enum AP.RICH_COLOR] for display purposes.
-static var status_colors: Dictionary = {
+const status_colors: Dictionary = {
 	STATUS.FOUND: _AP.RICH_COLOR.GREEN,
 	STATUS.UNSPECIFIED: _AP.RICH_COLOR.NIL,
 	STATUS.NON_PRIORITY: _AP.RICH_COLOR.SLATEBLUE,
@@ -91,12 +91,13 @@ static func update_hint_status(targ_status: STATUS, part: _ConsoleLabel):
 
 ## Create a plain text description of this hint.
 func as_plain_string() -> String:
+	var archipelago := _AP.get_inst()
 	return "%s %s '%s' (%s) for %s at '%s'" % [
-		_AP.archipelago.conn.get_player_name(item.src_player_id),
+		archipelago.conn.get_player_name(item.src_player_id),
 		"found" if status == STATUS.FOUND else "will find",
 		item.get_name(), item.get_classification(),
-		_AP.archipelago.conn.get_player_name(item.dest_player_id),
-		_AP.archipelago.conn.get_gamedata_for_player(item.src_player_id).get_loc_name(item.loc_id)
+		archipelago.conn.get_player_name(item.dest_player_id),
+		archipelago.conn.get_gamedata_for_player(item.src_player_id).get_loc_name(item.loc_id)
 	]
 
 func _to_string():

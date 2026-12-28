@@ -56,7 +56,7 @@ func generate_uuid() -> String:
 
 func _ready():
 	load_cfg()
-	if not uuid:
+	if uuid.is_empty():
 		uuid = generate_uuid()
 
 

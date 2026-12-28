@@ -13,10 +13,11 @@ const _ConnectionInfo := _AP._ConnectionInfo
 @onready var errlbl: Label = $ErrorLabel
 
 func _ready() -> void:
-	_AP.archipelago.creds_updated.connect(refresh_creds)
-	refresh_creds(_AP.archipelago.creds)
-	_AP.archipelago.connected.connect(func(_conn,_json): update_connection(true))
-	_AP.archipelago.disconnected.connect(func(): update_connection(false))
+	var archipelago := _AP.get_inst()
+	archipelago.creds_updated.connect(refresh_creds)
+	refresh_creds(archipelago.creds)
+	archipelago.connected.connect(func(_conn,_json): update_connection(true))
+	archipelago.disconnected.connect(func(): update_connection(false))
 	pwdbox.secret = true
 	showpwd.toggled.connect(_on_showpwd_toggled)
 func refresh_creds(creds: _APCredentials) -> void:
@@ -31,21 +32,24 @@ func update_connection(status: bool) -> void:
 	slotbox.editable = not status
 	pwdbox.editable = not status
 func try_connection() -> void:
-	if _AP.archipelago.is_not_connected():
-		_AP.archipelago.ap_connect(ipbox.text, portbox.text, slotbox.text, pwdbox.text)
+	var archipelago := _AP.get_inst()
+	if archipelago.is_not_connected():
+		archipelago.ap_connect(ipbox.text, portbox.text, slotbox.text, pwdbox.text)
 		_connect_signals()
 
 func kill_connection() -> void:
-	_AP.archipelago.ap_disconnect()
+	_AP.get_inst().ap_disconnect()
 
 func _connect_signals() -> void:
-	if not _AP.archipelago.connected.is_connected(_on_connect_success):
-		_AP.archipelago.connected.connect(_on_connect_success)
-	if not _AP.archipelago.connectionrefused.is_connected(_on_connect_refused):
-		_AP.archipelago.connectionrefused.connect(_on_connect_refused)
+	var archipelago := _AP.get_inst()
+	if not archipelago.connected.is_connected(_on_connect_success):
+		archipelago.connected.connect(_on_connect_success)
+	if not archipelago.connectionrefused.is_connected(_on_connect_refused):
+		archipelago.connectionrefused.connect(_on_connect_refused)
 func _disconnect_signals() -> void:
-	_AP.archipelago.connected.disconnect(_on_connect_success)
-	_AP.archipelago.connectionrefused.disconnect(_on_connect_refused)
+	var archipelago := _AP.get_inst()
+	archipelago.connected.disconnect(_on_connect_success)
+	archipelago.connectionrefused.disconnect(_on_connect_refused)
 func _on_connect_success(_conn: _ConnectionInfo, _json: Dictionary) -> void:
 	_disconnect_signals()
 	errlbl.text = ""

@@ -65,10 +65,11 @@ func _ready():
 
 	custom_minimum_size.y = calc_height()
 	await get_tree().process_frame
-	autofill_rect.position = Vector2(AUTOFILL_HMARGIN, 0)
-	autofill_rect.size = Vector2(size.x - 2*AUTOFILL_HMARGIN, 0)
-	autofill_rect.clicked.connect(func(indx: int):
-		update_text(_tab_completions[indx]))
+	if autofill_rect:
+		autofill_rect.position = Vector2(AUTOFILL_HMARGIN, 0)
+		autofill_rect.size = Vector2(size.x - 2*AUTOFILL_HMARGIN, 0)
+		autofill_rect.clicked.connect(func(indx: int):
+			update_text(_tab_completions[indx]))
 
 func _gui_input(event):
 	if Engine.is_editor_hint(): return
@@ -91,7 +92,7 @@ func update() -> void:
 	if cmd_manager:
 		if had_focus:
 			_tab_completions.assign(cmd_manager.autofill(text, 10))
-			if _tab_completions and _tab_completions[0] == text:
+			if _tab_completions.size() and _tab_completions[0] == text:
 				_tab_completions.clear()
 		else:
 			_tab_completions.clear()

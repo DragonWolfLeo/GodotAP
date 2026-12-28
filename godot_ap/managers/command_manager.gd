@@ -127,22 +127,22 @@ func get_command(cmdname: String) -> _ConsoleCommand:
 
 
 # Check if [param cmd] is enabled.
-static func _cmd_is_enabled(cmd: _ConsoleCommand) -> bool:
+func _cmd_is_enabled(cmd: _ConsoleCommand) -> bool:
 	return not cmd.is_disabled()
 
 # Check if [param cmd] is debug-only.
-static func _cmd_is_debug(cmd: _ConsoleCommand) -> bool:
+func _cmd_is_debug(cmd: _ConsoleCommand) -> bool:
 	return cmd.is_debug()
 
 
 ## Get an array of all the enabled commands.
 func get_enabled_commands() -> Array[_ConsoleCommand]:
-	return _commands.filter(_CommandManager._cmd_is_enabled)
+	return _commands.filter(_cmd_is_enabled)
 
 
 ## Get an array of all the debug-only commands.
 func get_debug_commands() -> Array[_ConsoleCommand]:
-	return _commands.filter(_CommandManager._cmd_is_debug)
+	return _commands.filter(_cmd_is_debug)
 
 
 ## Set up the basic [_ConsoleCommand]s that will always be available.
@@ -175,7 +175,7 @@ func setup_basic_commands() -> void:
 	register_command(_ConsoleCommand.new("/clr_hist")
 		.add_help("", "Clears the command history")
 		.set_call(func(_mgr: _CommandManager, _cmd: _ConsoleCommand, _msg: String):
-			_AP.archipelago.output_console_container.typing_bar.history_clear()))
+			_AP.get_inst().output_console_container.typing_bar.history_clear()))
 
 
 ## Set up the [_ConsoleCommand]s that will only be available when debug mode is enabled.

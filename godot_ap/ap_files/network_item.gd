@@ -22,7 +22,7 @@ var flags: int
 ## The data cache of the receiver of the item's game.
 var dest_gamedata: _DataCache :
 	get:
-		return _AP.archipelago.conn.get_gamedata_for_player(dest_player_id)
+		return _AP.get_inst().conn.get_gamedata_for_player(dest_player_id)
 
 
 ## Get a text description of this item's [member flags].
@@ -34,13 +34,14 @@ func get_classification() -> String:
 ## information is interpreted as an item found in another world. Otherwise the item is
 ## assumed to be found in the client's world.
 static func from(json: Dictionary, recv: bool) -> _NetworkItem:
+	var archipelago := _AP.get_inst()
 	if json["class"] != "NetworkItem":
 		return null
 	var v := _NetworkItem.new()
 	v.id = json["item"]
 	v.loc_id = json["location"]
-	v.src_player_id = json["player"] if recv else _AP.archipelago.conn.player_id
-	v.dest_player_id = _AP.archipelago.conn.player_id if recv else json["player"]
+	v.src_player_id = json["player"] if recv else archipelago.conn.player_id
+	v.dest_player_id = archipelago.conn.player_id if recv else json["player"]
 	v.flags = json["flags"]
 	return v
 

@@ -24,14 +24,21 @@ static func for_all_nodes(node: Node, proc: Callable) -> Node:
 			if ret: return ret
 	return null
 
-static var logging_file = null
+static func get_logging_file() -> FileAccess:
+	return Engine.get_singleton(&"GodotAPGlobal").dict.get(&"util_logging_file")
+
+static func set_logging_file(inst: FileAccess) -> void:
+	Engine.get_singleton(&"GodotAPGlobal").dict[&"util_logging_file"] = inst
+
 static func open_logger() -> void:
-	logging_file = FileAccess.open("user://logs/log.log",FileAccess.WRITE)
+	set_logging_file(FileAccess.open("user://logs/log.log",FileAccess.WRITE))
 static func close_logger() -> void:
+	var logging_file := get_logging_file()
 	if logging_file:
 		logging_file.close()
-		logging_file = null
+		set_logging_file(null)
 static func log_print(s: Variant) -> void:
+	var logging_file := get_logging_file()
 	if logging_file:
 		logging_file.store_line(str(s))
 		if OS.is_debug_build(): logging_file.flush()

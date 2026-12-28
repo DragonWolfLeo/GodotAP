@@ -17,18 +17,20 @@ var is_table: bool:
 		return columns > 1
 			
 
-static var _scene: PackedScene = null:
-	get:
-		if _scene == null:
-			_scene = load((_ConsoleRichTextLabel as GDScript).resource_path.replace(".gd", ".tscn"))
-		return _scene
+static func _get_scene() -> PackedScene:
+	var dict: Dictionary = Engine.get_singleton(&"GodotAPGlobal").dict
+	if not dict.has(&"CONSOLE_RICH_TEXT_LABEL_SCENE"):
+		dict[&"CONSOLE_RICH_TEXT_LABEL_SCENE"] = load((_ConsoleRichTextLabel as GDScript).resource_path.replace(".gd", ".tscn"))
+	return dict[&"CONSOLE_RICH_TEXT_LABEL_SCENE"]
 
 ## Make labels selectable. This is disabled on mobile by default.
-static var MAKE_SELECTABLE: bool = not (OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"))
+@export var make_selectable_on_desktop: bool = true
+@export var make_selectable_on_mobile: bool = false
 
 func _ready() -> void:
 	text = ""
-	if MAKE_SELECTABLE:
+	var should_make_selectable: bool = make_selectable_on_mobile if _is_mobile() else make_selectable_on_desktop
+	if should_make_selectable:
 		selection_enabled = true
 		focus_mode = FOCUS_CLICK # Enabling selection sets focus mode to all, so immediately change it back
 	else:
@@ -41,8 +43,11 @@ func _notification(what: int) -> void:
 		NOTIFICATION_THEME_CHANGED:
 			refresh()
 
+func _is_mobile() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
 static func make() -> _ConsoleRichTextLabel:
-	return _scene.instantiate() as _ConsoleRichTextLabel
+	return _get_scene().instantiate() as _ConsoleRichTextLabel
 
 ## Add a part to last line (creating it if needed) and then queue render
 func add(part: _ConsoleRichTextLabelPart) -> _ConsoleRichTextLabelPart:
@@ -51,16 +56,17 @@ func add(part: _ConsoleRichTextLabelPart) -> _ConsoleRichTextLabelPart:
 	return part
 
 ## Create and add a text part
-func add_part(txt: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleRichTextLabelPart:
+func add_part(txt: String, ttip := "", col := _AP._ComplexColor.as_nil()) -> _ConsoleRichTextLabelPart:
 	return add(_ConsoleRichTextLabelPart.make_text(txt, ttip, col))
 
 ## Make a player part to add later
 static func make_player(id: int) -> _ConsoleRichTextLabelPart:
-	var player: _NetworkPlayer = _AP.archipelago.conn.get_player(id)
-	var ttip = "Game: %s" % _AP.archipelago.conn.get_slot(id).game
+	var archipelago := _AP.get_inst()
+	var player: _NetworkPlayer = archipelago.conn.get_player(id)
+	var ttip = "Game: %s" % archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (_AP.SPECIAL_COLOR.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
+	var color := (_AP.SPECIAL_COLOR.OWN_PLAYER if id == archipelago.conn.player_id else
 		_AP.SPECIAL_COLOR.ANY_PLAYER)
 	return _ConsoleRichTextLabelPart.make_text(player.name, ttip, _AP._ComplexColor.as_special(color))
 
@@ -225,7 +231,7 @@ func _render_table(_is_refresh: bool = false) -> void:
 func _render_line(line: _ConsoleRichTextLabelLine) -> void:
 	for part in line.parts:
 		var pop_fns: Array[Callable] = []
-		if part.color != _AP._ComplexColor.NIL:
+		if part.color != _AP._ComplexColor.as_nil():
 			push_color(part.calculate_color(self))
 			pop_fns.append(pop)
 		if part.tooltip:
@@ -255,10 +261,10 @@ func _do_reset_size() -> void:
 class _ConsoleRichTextLabelPart:
 	var text: String
 	var tooltip: String
-	var color: _AP._ComplexColor = _AP._ComplexColor.NIL
+	var color: _AP._ComplexColor = _AP._ComplexColor.as_nil()
 
 	## Create a text part
-	static func make_text(txt: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleRichTextLabelPart:
+	static func make_text(txt: String, ttip := "", col := _AP._ComplexColor.as_nil()) -> _ConsoleRichTextLabelPart:
 		var part := _ConsoleRichTextLabelPart.new()
 		part.text = txt
 		part.tooltip = ttip

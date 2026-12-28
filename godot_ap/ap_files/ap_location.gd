@@ -17,7 +17,7 @@ var hint_status: _NetworkHint.STATUS
 static func make(locid: int) -> _APLocation:
 	var ret := _APLocation.new()
 	ret.id = locid
-	ret.name = _AP.archipelago.conn.get_gamedata_for_player().get_loc_name(locid)
+	ret.name = _AP.get_inst().conn.get_gamedata_for_player().get_loc_name(locid)
 	return ret
 
 

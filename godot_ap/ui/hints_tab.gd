@@ -38,19 +38,19 @@ var old_status_system := false
 
 var _sort_index_data: Dictionary = {}
 func sort_by_dest(a: _NetworkHint, b: _NetworkHint) -> int:
-	return (_AP.archipelago.conn.get_player_name(a.item.dest_player_id).nocasecmp_to(
-		_AP.archipelago.conn.get_player_name(b.item.dest_player_id)))
+	return (_AP.get_inst().conn.get_player_name(a.item.dest_player_id).nocasecmp_to(
+		_AP.get_inst().conn.get_player_name(b.item.dest_player_id)))
 func sort_by_item(a: _NetworkHint, b: _NetworkHint) -> int:
-	var a_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.dest_player_id)
-	var b_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.dest_player_id)
+	var a_data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(a.item.dest_player_id)
+	var b_data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(b.item.dest_player_id)
 	return (a_data.get_item_name(a.item.id).nocasecmp_to(
 		b_data.get_item_name(b.item.id)))
 func sort_by_src(a: _NetworkHint, b: _NetworkHint) -> int:
-	return (_AP.archipelago.conn.get_player_name(a.item.src_player_id).nocasecmp_to(
-		_AP.archipelago.conn.get_player_name(b.item.src_player_id)))
+	return (_AP.get_inst().conn.get_player_name(a.item.src_player_id).nocasecmp_to(
+		_AP.get_inst().conn.get_player_name(b.item.src_player_id)))
 func sort_by_loc(a: _NetworkHint, b: _NetworkHint) -> int:
-	var a_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(a.item.src_player_id)
-	var b_data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(b.item.src_player_id)
+	var a_data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(a.item.src_player_id)
+	var b_data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(b.item.src_player_id)
 	return (a_data.get_loc_name(a.item.loc_id).nocasecmp_to(
 		b_data.get_loc_name(b.item.loc_id)))
 func sort_by_status(a: _NetworkHint, b: _NetworkHint) -> int:
@@ -184,9 +184,9 @@ func reset_hints_to_empty() -> void:
 	loc_filters = {}
 	load_hints([])
 func _ready():
-	_AP.archipelago.connected.connect(func(conn: _ConnectionInfo, _j: Dictionary):
+	_AP.get_inst().connected.connect(func(conn: _ConnectionInfo, _j: Dictionary):
 		conn.set_hint_notify(self.load_hints))
-	_AP.archipelago.disconnected.connect(reset_hints_to_empty)
+	_AP.get_inst().disconnected.connect(reset_hints_to_empty)
 	headings.append(_ConsoleLabel.make_c_text("Receiving Player"))
 	headings.append(_ConsoleLabel.make_c_text("Item"))
 	headings.append(_ConsoleLabel.make_c_text("Finding Player"))
@@ -214,6 +214,7 @@ func load_hints(hints: Array[_NetworkHint]) -> void:
 	_stored_hints.assign(hints)
 	refresh_hints()
 func refresh_hints():
+	var archipelago := _AP.get_inst()
 	_sort_index_data.clear()
 	for q in _stored_hints.size():
 		_sort_index_data[_stored_hints[q]] = q
@@ -229,14 +230,14 @@ func refresh_hints():
 		if hint.status != _NetworkHint.STATUS.NOT_FOUND and hint.status != _NetworkHint.STATUS.FOUND:
 			old_status_system = false
 		if filter_allow(hint):
-			var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
+			var data: _DataCache = archipelago.conn.get_gamedata_for_player(hint.item.src_player_id)
 
 			var dest := _ConsoleLabel.make_player(hint.item.dest_player_id).centered()
 			var itm := hint.item.output().centered()
 			var src := _ConsoleLabel.make_player(hint.item.src_player_id).centered()
 			var loc := _ConsoleLabel.make_location(hint.item.loc_id, data).centered()
 			var status := hint.make_status().centered()
-			if hint.item.dest_player_id == _AP.archipelago.conn.player_id:
+			if hint.item.dest_player_id == archipelago.conn.player_id:
 				if hint.status not in [_NetworkHint.STATUS.FOUND,_NetworkHint.STATUS.NOT_FOUND]:
 					status.clicked.connect(func(_btn):
 						var vbox := hint_console.pop_dropdown(status)
@@ -246,7 +247,7 @@ func refresh_hints():
 							btn.text = _NetworkHint.status_names[s]
 							btn.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
 							btn.pressed.connect(func():
-								_AP.archipelago.conn.update_hint(hint.item.loc_id, hint.item.src_player_id, s)
+								archipelago.conn.update_hint(hint.item.loc_id, hint.item.src_player_id, s)
 								vbox.get_window().close_requested.emit())
 							vbox.add_child(btn)
 						)
@@ -259,10 +260,11 @@ func refresh_hints():
 	hint_console.queue_redraw()
 
 func filter_allow(hint: _NetworkHint) -> bool:
-	var recv_name: String = _AP.archipelago.conn.get_player_name(hint.item.dest_player_id, false)
+	var archipelago := _AP.get_inst()
+	var recv_name: String = archipelago.conn.get_player_name(hint.item.dest_player_id, false)
 	var item_name: String = hint.item.get_name()
-	var find_name: String = _AP.archipelago.conn.get_player_name(hint.item.src_player_id, false)
-	var loc_name: String = _AP.archipelago.conn.get_gamedata_for_player(hint.item.src_player_id).get_loc_name(hint.item.loc_id)
+	var find_name: String = archipelago.conn.get_player_name(hint.item.src_player_id, false)
+	var loc_name: String = archipelago.conn.get_gamedata_for_player(hint.item.src_player_id).get_loc_name(hint.item.loc_id)
 	#region Add filters if missing
 	if not recv_filters.has(recv_name):
 		recv_filters[recv_name] = true

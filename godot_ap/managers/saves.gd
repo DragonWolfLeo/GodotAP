@@ -33,8 +33,9 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	var archipelago := _AP.get_inst()
 	if OS.is_debug_build(): # Debug commands for forcibly saving/loading via console
-		_AP.archipelago.cmd_manager.register_command(_ConsoleCommand.new("/save").debug()
+		archipelago.cmd_manager.register_command(_ConsoleCommand.new("/save").debug()
 			.add_help("[num]", "Saves the save file, optionally to a different-numbered slot. num >= 0.")
 			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -49,7 +50,7 @@ func _ready() -> void:
 				else:
 					write_save(int(command_args[1]))))
 		
-		_AP.archipelago.cmd_manager.register_command(_ConsoleCommand.new("/delsave").debug()
+		archipelago.cmd_manager.register_command(_ConsoleCommand.new("/delsave").debug()
 			.add_help("num", "Deletes the specified save file. num >= 0.")
 			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -62,7 +63,7 @@ func _ready() -> void:
 				else:
 					delete_save(int(command_args[1]))))
 		
-		_AP.archipelago.cmd_manager.register_command(_ConsoleCommand.new("/loadsave").debug()
+		archipelago.cmd_manager.register_command(_ConsoleCommand.new("/loadsave").debug()
 			.add_help("num", "Loads the specified save file. num >= 0.")
 			.set_call(func(mgr: _CommandManager, cmd: _ConsoleCommand, msg: String):
 				var command_args = msg.split(" ", true, 2)
@@ -73,14 +74,14 @@ func _ready() -> void:
 				):
 					cmd.output_usage(mgr.console)
 				else:
-					var is_conn: bool = _AP.archipelago.status != _AP.AP_STATUS.DISCONNECTED
+					var is_conn: bool = archipelago.status != _AP.AP_STATUS.DISCONNECTED
 					if is_conn:
-						_AP.archipelago.ap_disconnect()
-						while _AP.archipelago.status != _AP.AP_STATUS.DISCONNECTED:
-							await _AP.archipelago.status_updated
+						archipelago.ap_disconnect()
+						while archipelago.status != _AP.AP_STATUS.DISCONNECTED:
+							await archipelago.status_updated
 					read_save(int(command_args[1]))
 					if is_conn:
-						_AP.archipelago.ap_reconnect_to_save()))
+						archipelago.ap_reconnect_to_save()))
 
 
 ## Write save data to [_SaveFile] on disk at index [member open_save_ind].
@@ -92,6 +93,7 @@ func save() -> void:
 ## Returns [code]true[/code] if read is successful. Save will be assigned to [member open_save] if
 ## successful.
 func read_save(ind: int) -> bool:
+	var archipelago := _AP.get_inst()
 	if ind < 0:
 		return false
 	var file: FileAccess = FileAccess.open("user://saves/%d.dat" % ind, FileAccess.READ)
@@ -106,8 +108,8 @@ func read_save(ind: int) -> bool:
 			open_save.clear()
 		file.close()
 	open_save_ind = ind
-	_AP.archipelago.creds = open_save.creds
-	_AP.archipelago.aplock = open_save.aplock
+	archipelago.creds = open_save.creds
+	archipelago.aplock = open_save.aplock
 	return true
 
 

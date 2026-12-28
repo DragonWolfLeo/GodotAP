@@ -5,13 +5,16 @@ const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 const _BaseConsole := _AP._BaseConsole
 const _ConsoleLabel := _AP._ConsoleLabel
 const _DataCache := _AP._DataCache
+const _FontStorage := _AP._FontStorage
 const _NetworkPlayer := _AP._NetworkPlayer
 
-static var _scene: PackedScene = null:
-	get:
-		if _scene == null:
-			_scene = load((_ConsoleLabel as GDScript).resource_path.replace(".gd", ".tscn"))
-		return _scene
+static func _get_scene() -> PackedScene:
+	if Engine.is_editor_hint():
+		return load((_ConsoleLabel as GDScript).resource_path.replace(".gd", ".tscn"))
+	var dict: Dictionary = Engine.get_singleton(&"GodotAPGlobal").dict
+	if not dict.has(&"CONSOLE_LABEL_SCENE"):
+		dict[&"CONSOLE_LABEL_SCENE"] = load((_ConsoleLabel as GDScript).resource_path.replace(".gd", ".tscn"))
+	return dict[&"CONSOLE_LABEL_SCENE"]
 
 signal clicked(index: MouseButton)
 signal changed_rich_color(color: _AP.RICH_COLOR)
@@ -88,7 +91,7 @@ func set_content(new_text: String, new_ttip := "") -> void:
 	refresh_size()
 
 static func make(txt: String, ttip := "") -> _ConsoleLabel:
-	var ret := _scene.instantiate()
+	var ret := _get_scene().instantiate()
 	ret.set_content(txt, ttip)
 	return ret
 
@@ -121,9 +124,9 @@ func set_color(col: _AP._ComplexColor) -> void:
 	else:
 		color_override = str(col.plain)
 
-static func make_text(txt: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleLabel:
+static func make_text(txt: String, ttip := "", col := _AP._ComplexColor.as_nil()) -> _ConsoleLabel:
 	return make_col(txt, col, ttip)
-static func make_c_text(txt: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleLabel:
+static func make_c_text(txt: String, ttip := "", col := _AP._ComplexColor.as_nil()) -> _ConsoleLabel:
 	var part := make_text(txt, ttip, col)
 	part.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return part
@@ -135,11 +138,12 @@ static func make_item(id: int, flags: int, data: _DataCache) -> _ConsoleLabel:
 	return make_text(data.get_item_name(id), ttip, color)
 
 static func make_player(id: int) -> _ConsoleLabel:
-	var player: _NetworkPlayer = _AP.archipelago.conn.get_player(id)
-	var ttip = "Game: %s" % _AP.archipelago.conn.get_slot(id).game
+	var archipelago := _AP.get_inst()
+	var player: _NetworkPlayer = archipelago.conn.get_player(id)
+	var ttip = "Game: %s" % archipelago.conn.get_slot(id).game
 	if not player.alias.is_empty():
 		ttip += "\nSlot: %s" % player.name
-	var color := (_AP.SPECIAL_COLOR.OWN_PLAYER if id == _AP.archipelago.conn.player_id else
+	var color := (_AP.SPECIAL_COLOR.OWN_PLAYER if id == archipelago.conn.player_id else
 		_AP.SPECIAL_COLOR.ANY_PLAYER)
 	return make_text(player.name, ttip, _AP._ComplexColor.as_special(color))
 
@@ -148,8 +152,10 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED and not __theme_changing:
 		__theme_changing = true
 		remove_theme_font_override("font")
-		if _BaseConsole.console_label_fonts and (bold or italic):
-			add_theme_font_override("font", _BaseConsole.console_label_fonts.get_font(bold, italic))
+		var console_label_fonts: _FontStorage = Engine.get_singleton(&"GodotAPGlobal").dict.get(&"console_label_fonts") \
+			if not Engine.is_editor_hint() else _FontStorage.new(get_theme_font(&"font", &"Console_Label"))
+		if console_label_fonts and (bold or italic):
+			add_theme_font_override("font", console_label_fonts.get_font(bold, italic))
 		refresh_color()
 		refresh_size()
 		__theme_changing = false

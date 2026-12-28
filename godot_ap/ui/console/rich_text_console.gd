@@ -55,7 +55,7 @@ class _RichTextConsoleWriter extends _ConsoleWriter:
 		return self
 	
 	## Print text into the console.
-	func add_text(text: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleWriter:
+	func add_text(text: String, ttip := "", col := _AP._ComplexColor.as_nil()) -> _ConsoleWriter:
 		_prepare_print()
 		_current_text_part = text
 		if target_rich_text_label:
@@ -110,7 +110,7 @@ class _RichTextConsoleWriter extends _ConsoleWriter:
 		return super()
 
 	## Add foldable container into the console. Returns new _ConsoleWriter with container as the new target.
-	func add_foldable_container(text: String, ttip := "", color := _AP._ComplexColor.NIL) -> _ConsoleWriter:
+	func add_foldable_container(text: String, ttip := "", color := _AP._ComplexColor.as_nil()) -> _ConsoleWriter:
 		return add_container(_ConsoleFoldableContainer.make(text, ttip, color))
 
 	## Add rich text label as a container into the console. Returns new _ConsoleWriter with rich text label as the new target.

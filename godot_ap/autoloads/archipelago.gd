@@ -8,7 +8,6 @@ extends Node
 ## Additional signals can be found on [member _AP.conn].
 
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
-static var archipelago: _AP
 const _BaseConsole := preload("res://godot_ap/ui/console/base_console.gd")
 const _CommandManager := preload("res://godot_ap/managers/command_manager.gd")
 const _APConfigManager := preload("res://godot_ap/managers/configs.gd")
@@ -41,6 +40,14 @@ const _ThemeBox := preload("res://godot_ap/ui/theme_box.gd")
 const _TypingBar := preload("res://godot_ap/ui/typing_bar.gd")
 const _Util := preload("res://godot_ap/util/util.gd")
 const _Version := preload("res://godot_ap/ap_files/version.gd")
+
+## Get the instance of the Archipelago node.
+static func get_inst() -> _AP:
+	return Engine.get_singleton(&"GodotAPGlobal").dict.get(&"archipelago")
+
+## Set the instance of the Archipelago node.
+static func set_inst(inst: _AP) -> void:
+	Engine.get_singleton(&"GodotAPGlobal").dict[&"archipelago"] = inst
 
 ## The game name to connect to. Empty string for [code]TextOnly[/code] / [code]Tracker[/code] /
 ## [code]HintGame[/code] clients.
@@ -102,7 +109,7 @@ const _Version := preload("res://godot_ap/ap_files/version.gd")
 @onready var hang_clock: Timer = $HangTimer
 
 #region Connection packets
-# See `_ConnectionInfo` (_AP.archipelago.conn) for more signals
+# See `_ConnectionInfo` (_AP.get_inst().conn) for more signals
 ## Emitted before connection is attempted.
 signal preconnect
 ## Emitted when [code]RoomInfo[/code] is received.
@@ -129,7 +136,7 @@ signal remove_location(loc_id: int)
 signal on_tag_change
 ## Emitted when an output console is attached.
 signal on_attach_console
-## Signals when [member _AP.archipelago.creds] changes. 
+## Signals when [member _AP.get_inst().creds] changes. 
 signal creds_updated(creds: _APCredentials)
 # Debug purposes
 @warning_ignore("unused_signal")
@@ -211,7 +218,13 @@ class _ComplexColor:
 		
 		
 	## A default value.
-	static var NIL := as_rich(_AP.RICH_COLOR.NIL)
+	static func as_nil() -> _ComplexColor:
+		if Engine.is_editor_hint():
+			return _ComplexColor.as_rich(_AP.RICH_COLOR.NIL)
+		var dict: Dictionary = Engine.get_singleton(&"GodotAPGlobal").dict
+		if not dict.has(&"COMPLEX_COLOR_NIL"):
+			dict[&"COMPLEX_COLOR_NIL"] = _ComplexColor.as_rich(_AP.RICH_COLOR.NIL)
+		return dict[&"COMPLEX_COLOR_NIL"] as _ComplexColor
 
 
 ## Constants representing colors used by the AP console (as color names)
@@ -230,7 +243,7 @@ enum SPECIAL_COLOR {
 }
 
 ## Mapping of [enum SPECIAL_COLOR] values to [enum RICH_COLOR] values.
-static var special_colors: Dictionary = {
+const special_colors: Dictionary = {
 	SPECIAL_COLOR.ANY_PLAYER: RICH_COLOR.YELLOW,
 	SPECIAL_COLOR.OWN_PLAYER: RICH_COLOR.MAGENTA,
 	SPECIAL_COLOR.ITEM_PROG: RICH_COLOR.PLUM,
@@ -251,7 +264,7 @@ static func is_rich_color_name(s: String) -> bool:
 	return RICH_COLOR.keys().map(func(c): return str(c).to_lower()).has(s)
 
 
-## Gets a [enum RICH_COLOR] from [param s]. [member _AP._ComplexColor.NIL] is returned if the string is
+## Gets a [enum RICH_COLOR] from [param s]. [method _AP._ComplexColor.as_nil] is returned if the string is
 ## invalid.
 static func rich_color_from_name(s: String) -> RICH_COLOR:
 	var ind: int = RICH_COLOR.keys().map(func(c): return str(c).to_lower()).find(s)
@@ -491,33 +504,40 @@ func _create_socket() -> void:
 
 
 #region LOGGING TO FILE
-## The current file being logged to.
-static var logging_file: FileAccess = null
+## Get the current file being logged to.
+static func get_logging_file() -> FileAccess:
+	return Engine.get_singleton(&"GodotAPGlobal").dict.get(&"ap_logging_file")
 
+## Set the current file being logged to.
+static func set_logging_file(inst: FileAccess) -> void:
+	Engine.get_singleton(&"GodotAPGlobal").dict[&"ap_logging_file"] = inst
 
 ## Opens the GodotAP logging file, if it isn't already open.
 static func open_logger() -> void:
-	if not logging_file:
-		logging_file = FileAccess.open("user://ap/ap_log.log", FileAccess.WRITE)
+	if not get_logging_file():
+		set_logging_file(FileAccess.open("user://ap/ap_log.log", FileAccess.WRITE))
 
 
 ## Closes the GodotAP logging file, if its open.
 static func close_logger() -> void:
+	var logging_file := get_logging_file()
 	if logging_file:
 		logging_file.close()
-		logging_file = null
+		set_logging_file(null)
 
 
 # Logs a message to the GodotAP log
 static func _log(s: String) -> void:
+	var logging_file := get_logging_file()
+	var archipelago := _AP.get_inst()
 	if logging_file:
 		logging_file.store_line(s)
 		if OS.is_debug_build():
 			logging_file.flush() # Ensure logs are immediately flushed in case of crash
 	var msg: String = "[AP] %s" % s
 	print(msg)
-	if _AP.archipelago:
-		_AP.archipelago._logged_message.emit(msg)
+	if archipelago:
+		archipelago._logged_message.emit(msg)
 
 ## Logs a message to the GodotAP log.
 static func log_print(s: Variant) -> void:
@@ -672,7 +692,7 @@ func send_command(cmdname: String, args: Dictionary) -> void:
 ## Sends an array of dictionaries as a packet of commands to the server.
 func send_packet(obj: Array) -> void:
 	var s := JSON.stringify(obj)
-	_AP.archipelago.comm_log("SEND", s)
+	_AP.get_inst().comm_log("SEND", s)
 	_socket.send_text(s)
 
 
@@ -704,7 +724,7 @@ func _handle_command(json: Dictionary) -> void:
 			roominfo.emit(conn, json)
 			_SignalChooser.new().register_multiple(
 				[all_datapacks_loaded, disconnected],
-				[send_command.bind("Connect",args), _Util.nil])
+				[send_command.bind("Connect",args), _nil])
 			_send_datapack_request()
 			
 		"ConnectionRefused":
@@ -862,6 +882,8 @@ func _handle_command(json: Dictionary) -> void:
 		_:
 			_AP.log_print("[UNHANDLED PACKET TYPE] %s" % str(json))
 
+func _nil() -> void:
+	pass
 
 #region DATAPACKS
 # Local cache of DataPackages used when connecting
@@ -906,7 +928,7 @@ func _handle_datapack(game: String, data: Dictionary) -> void:
 		if not key in datapack_cached_fields:
 			data.erase(key)
 	data_file.store_string(JSON.stringify(data, "\t" if READABLE_DATAPACK_FILES else ""))
-	_data_caches[game] = _DataCache.from(data)
+	_AP._get_data_caches()[game] = _DataCache.from(data)
 	data_file.close()
 
 
@@ -931,14 +953,19 @@ func _cache_datapacks() -> void:
 	cachefile.close()
 
 
-# [DataPackage] objects for each game.
-static var _data_caches: Dictionary = {} 
+# Get [DataPackage] objects for each game.
+static func _get_data_caches() -> Dictionary:
+	var dict: Dictionary = Engine.get_singleton(&"GodotAPGlobal").dict
+	if not dict.has(&"data_caches"):
+		dict[&"data_caches"] = {}
+	return dict[&"data_caches"]
 
 
 ## Returns a [_DataCache] for the specified game.
 ## If one can't be found, returns an empty (invalid) [_DataCache], which can still be used, but will
 ## not have the desired data within.
 static func get_datacache(game: String) -> _DataCache:
+	var _data_caches := _get_data_caches()
 	var ret: _DataCache = _data_caches.get(game)
 	if ret:
 		return ret
@@ -1172,10 +1199,10 @@ func load_console(console_scene: Node, as_child := true) -> bool:
 		output_console_container.typing_bar.cmd_manager = cmd_manager
 		on_attach_console.emit())
 
-	if console_scene.is_node_ready():
+	if console_scene.is_inside_tree():
 		connect_console.call()
 	else:
-		console_scene.ready.connect(connect_console)
+		console_scene.tree_entered.connect(connect_console, CONNECT_ONE_SHOT)
 
 	return true
 
@@ -1290,7 +1317,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			
 			for lid in ids:
 				var loc_name = data.get_loc_name(lid)
-				if not filt or (filt.to_lower() in loc_name.to_lower()):
+				if filt.is_empty() or (filt.to_lower() in loc_name.to_lower()):
 					var loc_status := find_hint_status(lid, _NetworkHint.STATUS.NOT_FOUND)
 					var color := _ComplexColor.as_rich(
 							_NetworkHint.status_colors.get(loc_status, RICH_COLOR.RED))
@@ -1340,7 +1367,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 			var found_any := false
 			for iid in ids:
 				var itm_name = data.get_item_name(iid)
-				if not filt or (filt.to_lower() in itm_name.to_lower()):
+				if filt.is_empty() or (filt.to_lower() in itm_name.to_lower()):
 					found_any = true
 					var flag_options = item_dict.get(iid)
 					if flag_options:
@@ -1355,7 +1382,7 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 					grid_writer.add_text("Num Collected:")
 				for iid in ids:
 					var itm_name = data.get_item_name(iid)
-					if not filt or (filt.to_lower() in itm_name.to_lower()):
+					if filt.is_empty() or (filt.to_lower() in itm_name.to_lower()):
 						var flag_options = item_dict.get(iid)
 						if flag_options:
 							for flags in flag_options.keys():
@@ -1500,14 +1527,14 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 							_ComplexColor.as_special(SPECIAL_COLOR.UI_MESSAGE)
 							)
 					folder_writer.target.fold(false)
-					folder_writer.add_json(_AP.archipelago.conn.slot_data, 25)
+					folder_writer.add_json(_AP.get_inst().conn.slot_data, 25)
 					))
 		
 		cmd_manager.setup_debug_commands()
 
 func _enter_tree() -> void:
-	if not _AP.archipelago:
-		_AP.archipelago = self
+	if not _AP.get_inst():
+		_AP.set_inst(self)
 
 func _init():
 	init_command_manager(true)
@@ -1548,7 +1575,7 @@ enum ITEM_CLASSIFICATION {
 ## Converts a set of [enum ITEM_CLASSIFICATION] flags to a [enum SPECIAL_COLOR].
 static func get_item_class_color(flags: int) -> SPECIAL_COLOR:
 	if flags & ITEM_CLASSIFICATION.PROG:
-		if _AP.archipelago.AP_ENABLE_PROGUSEFUL and (flags & ITEM_CLASSIFICATION.USEFUL):
+		if _AP.get_inst().AP_ENABLE_PROGUSEFUL and (flags & ITEM_CLASSIFICATION.USEFUL):
 			return SPECIAL_COLOR.ITEM_PROGUSEFUL
 		else:
 			return SPECIAL_COLOR.ITEM_PROG
@@ -1801,7 +1828,7 @@ func find_hint_status(loc_id: int, default := _NetworkHint.STATUS.UNSPECIFIED) -
 # Used to override incoming packets from the Archipelago server.
 func _preparse_json(json: Dictionary) -> void:
 	var data: Array = json.get("data")
-	if not data:
+	if (not data is Array) or data.is_empty():
 		return
 	if data.size() != 1:
 		return # Optimize, don't check if we know we don't care

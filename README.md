@@ -35,7 +35,8 @@ const GodotAP := preload("res://godot_ap/autoloads/archipelago.gd")
 Once you have a way to access GodotAP's main script, you can connect to its signals like this for example:
 ```swift
 func _ready():
-	GodotAP.archipelago.connected.connect(_on_connected)
+	var archipelago := GodotAP.get_inst()
+	archipelago.connected.connect(_on_connected)
 
 func _on_connected(conn: GodotAP._ConnectionInfo, json: Dictionary):
 	print("Connected!")

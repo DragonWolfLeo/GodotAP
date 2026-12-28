@@ -18,6 +18,7 @@ var is_open := false :
 			handle_label.text = "🞂" if is_open else "🞀"
 var _slide_tween: Tween = null
 func _ready():
+	var archipelago := _AP.get_inst()
 	handle.gui_input.connect(_button_input)
 	row.custom_minimum_size.x = handle.size.x + box.size.x
 	row.custom_minimum_size.y = max(handle.size.y, box.size.y)
@@ -25,17 +26,17 @@ func _ready():
 	row.reset_size()
 	custom_minimum_size = Vector2.ZERO
 	reset_size()
-	_AP.archipelago.connected.connect(func(_conn, _json):
+	archipelago.connected.connect(func(_conn, _json):
 		connect_btn.disabled = true
 		disconnect_btn.disabled = false
-		if _AP.archipelago.AP_CONSOLE_CONNECTION_AUTO:
+		if archipelago.AP_CONSOLE_CONNECTION_AUTO:
 			slide_to(false))
-	_AP.archipelago.disconnected.connect(func():
+	archipelago.disconnected.connect(func():
 		connect_btn.disabled = false
 		disconnect_btn.disabled = true
-		if _AP.archipelago.AP_CONSOLE_CONNECTION_AUTO:
+		if archipelago.AP_CONSOLE_CONNECTION_AUTO:
 			slide_to(true))
-	if _AP.archipelago.AP_CONSOLE_CONNECTION_AUTO or _AP.archipelago.AP_CONSOLE_CONNECTION_OPEN:
+	if archipelago.AP_CONSOLE_CONNECTION_AUTO or archipelago.AP_CONSOLE_CONNECTION_OPEN:
 		is_open = true
 	_set_open_x(0 if is_open else (box.size.x as int))
 

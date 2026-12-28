@@ -31,7 +31,19 @@ const _Util := _AP._Util
 ## Maximum number of elements that can be in the parts container. Setting to 0 disables this.
 @export var max_parts: int = 1000
 
-static var console_label_fonts: _FontStorage
+var console_label_fonts: _FontStorage:
+	get:
+		if Engine.is_editor_hint():
+			if console_label_fonts == null:
+				console_label_fonts = _FontStorage.new(get_theme_font(&"font", &"Console_Label"))
+			return console_label_fonts
+		return Engine.get_singleton(&"GodotAPGlobal").dict.get(&"console_label_fonts")
+	set(val):
+		if Engine.is_editor_hint():
+			console_label_fonts = val
+		else:
+			Engine.get_singleton(&"GodotAPGlobal").dict[&"console_label_fonts"] = val
+
 
 ## The console's base writer.
 var writer: _ConsoleWriter = make_console_writer(self)
@@ -95,7 +107,7 @@ class _ConsoleWriter:
 		return make_another(console, _add_to_target(node))
 	
 	## Print text into the console.
-	func add_text(text: String, ttip := "", col := _AP._ComplexColor.NIL) -> _ConsoleWriter:
+	func add_text(text: String, ttip := "", col := _AP._ComplexColor.as_nil()) -> _ConsoleWriter:
 		add(_ConsoleLabel.make_text(text, ttip, col))
 		return self
 
@@ -215,7 +227,7 @@ class _ConsoleWriter:
 		return self
 
 	## Add foldable container into the console. Returns new _ConsoleWriter with container as the new target.
-	func add_foldable_container(text: String, ttip := "", color := _AP._ComplexColor.NIL) -> _ConsoleWriter:
+	func add_foldable_container(text: String, ttip := "", color := _AP._ComplexColor.as_nil()) -> _ConsoleWriter:
 		return add_container(_ConsoleFoldableContainer.make(text, ttip, color))
 
 	## Add flowbox container into the console. Returns new _ConsoleWriter with container as the new target.
@@ -332,7 +344,7 @@ func pop_dropdown(target: Control) -> VBoxContainer:
 	return vbox
 
 func add(part: Control) -> Control:
-	if not part: return
+	if not part or not parts_cont: return
 	parts_cont.add_child(part)
 	if max_parts > 0:
 		# Remove excess elements
@@ -360,10 +372,12 @@ var is_max_scroll := false
 func _ready():
 	theme_changed.connect(queue_redraw)
 	if Engine.is_editor_hint():
-		writer.add_text("Test Font\n")
-		writer.push_bold().add_text("Bold Font\n")
-		writer.push_italic().add_text("Italic Font\n")
-		writer.push_bold().push_italic().add_text("BoldItalic Font\n")
+		var deferred_fn = func():
+			writer.add_text("Test Font\n")
+			writer.push_bold().add_text("Bold Font\n")
+			writer.push_italic().add_text("Italic Font\n")
+			writer.push_bold().push_italic().add_text("BoldItalic Font\n")
+		deferred_fn.call_deferred()
 		return
 	if parts_cont:
 		parts_cont.child_entered_tree.connect(_on_new_message)
@@ -439,6 +453,7 @@ func clear() -> void:
 	queue_redraw()
 
 func printjson_command(json: Dictionary) -> String:
+	var archipelago := _AP.get_inst()
 	var s := ""
 	var output_data := false
 	var pre_space := false
@@ -462,25 +477,25 @@ func printjson_command(json: Dictionary) -> String:
 				post_space = true
 			output_data = true
 		"ItemSend", "ItemCheat":
-			if not _AP.archipelago.AP_HIDE_NONLOCAL_ITEMSENDS:
+			if not archipelago.AP_HIDE_NONLOCAL_ITEMSENDS:
 				output_data = true
-			elif int(json["receiving"]) == _AP.archipelago.conn.player_id:
+			elif int(json["receiving"]) == archipelago.conn.player_id:
 				output_data = true
 			else:
 				var ni := _NetworkItem.from(json["item"], true)
-				if ni.src_player_id == _AP.archipelago.conn.player_id:
+				if ni.src_player_id == archipelago.conn.player_id:
 					output_data = true
 		"Hint":
-			if int(json["receiving"]) == _AP.archipelago.conn.player_id:
+			if int(json["receiving"]) == archipelago.conn.player_id:
 				output_data = true
 			else:
 				var ni := _NetworkItem.from(json["item"], true)
-				if ni.src_player_id == _AP.archipelago.conn.player_id:
+				if ni.src_player_id == archipelago.conn.player_id:
 					output_data = true
 		"Join", "Part":
 			var data: Array = json["data"]
 			var elem: Dictionary = data.pop_front()
-			var plyr: _NetworkPlayer = _AP.archipelago.conn.get_player(json["slot"])
+			var plyr: _NetworkPlayer = archipelago.conn.get_player(json["slot"])
 			var spl := (elem["text"] as String).split(plyr.get_name(), true, 1)
 			if spl.size() == 2:
 				elem["text"] = spl[0]
@@ -532,13 +547,13 @@ func printjson_out(elems: Array, target_writer: _ConsoleWriter) -> String:
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(plyr_id)
 				var flags := int(elem["flags"])
 				target_writer.add_item(item_id, flags, data)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(plyr_id)
 				target_writer.add_location(loc_id, data)
 			"text":
 				target_writer.add_text(txt)
@@ -567,16 +582,16 @@ static func printjson_out_str(elems: Array) -> String:
 		match elem.get("type", "text"):
 			"player_id":
 				var plyr_id = int(txt)
-				txt = _AP.archipelago.conn.get_player(plyr_id).name
+				txt = _AP.get_inst().conn.get_player(plyr_id).name
 			"item_id":
 				var item_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_item_name(item_id)
 			"location_id":
 				var loc_id = int(txt)
 				var plyr_id = int(elem["player"])
-				var data: _DataCache = _AP.archipelago.conn.get_gamedata_for_player(plyr_id)
+				var data: _DataCache = _AP.get_inst().conn.get_gamedata_for_player(plyr_id)
 				txt = data.get_loc_name(loc_id)
 		s += txt
 	return s

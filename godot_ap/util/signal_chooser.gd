@@ -2,7 +2,11 @@
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 const _SignalChooser := _AP._SignalChooser
 
-static var active_choosers: Array[_SignalChooser] = []
+static func get_active_choosers() -> Array[_SignalChooser]:
+	var dict: Dictionary = Engine.get_singleton(&"GodotAPGlobal").dict
+	if not dict.has(&"active_signal_choosers"):
+		dict[&"active_signal_choosers"] = [] as Array[_SignalChooser]
+	return dict[&"active_signal_choosers"] as Array[_SignalChooser]
 
 signal chosen(idx: int)
 var _choice: int = -1
@@ -42,7 +46,9 @@ func register_multiple(causes: Array, effects: Array[Callable]) -> _SignalChoose
 			register_signal(causes[q], effects[q])
 		elif causes[q] is Callable:
 			register_call(causes[q], effects[q])
-		else: assert(false)
+		else:
+			@warning_ignore("assert_always_false")
+			assert(false)
 	return self
 
 func finished() -> int:
@@ -54,9 +60,11 @@ func is_finished() -> bool:
 	return _choice > -1
 
 static func register(chooser: _SignalChooser) -> void:
+	var active_choosers := get_active_choosers()
 	if chooser not in active_choosers:
 		active_choosers.append(chooser)
 
 static func deregister(chooser: _SignalChooser) -> void:
+	var active_choosers := get_active_choosers()
 	if chooser in active_choosers:
 		active_choosers.erase(chooser)

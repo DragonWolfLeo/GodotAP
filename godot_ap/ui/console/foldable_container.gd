@@ -53,10 +53,10 @@ func add_tail(text: String, cuddle: bool = true) -> _ConsoleLabel:
 	add_child(tail)
 	return tail
 
-static func make(text: String, ttip := "", color := _AP._ComplexColor.NIL) -> _ConsoleFoldableContainer:
+static func make(text: String, ttip := "", color := _AP._ComplexColor.as_nil()) -> _ConsoleFoldableContainer:
 	var ret := _ConsoleFoldableContainer.new()
 	ret.label.set_content(text, ttip)
 	ret.base_text = text
-	if color != _AP._ComplexColor.NIL:
+	if color != _AP._ComplexColor.as_nil():
 		ret.label.set_color(color)
 	return ret

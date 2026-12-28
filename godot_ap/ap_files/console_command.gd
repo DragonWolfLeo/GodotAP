@@ -112,7 +112,7 @@ func is_debug() -> bool:
 func get_helptext() -> String:
 	var s := ""
 	for ht in help_text:
-		if ht.cond and not ht.cond.call():
+		if ht.cond is Callable and not ht.cond.call():
 			continue
 		s += "%s %s\n    %s\n" % [text, ht.args, ht.text.replace("\n","\n    ")]
 	return s
@@ -126,7 +126,7 @@ func get_helptext() -> String:
 func output_helptext(console: _BaseConsole, target: Control = null) -> void:
 	var texts: Array[_CmdHelpText] = []
 	for ht in help_text:
-		if ht.cond and not ht.cond.call(): continue
+		if ht.cond is Callable and not ht.cond.call(): continue
 		texts.append(ht)
 	
 	var writer := console.make_console_writer(target)
