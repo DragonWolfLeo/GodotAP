@@ -340,7 +340,7 @@ func add(part: Control) -> Control:
 	return part
 
 func get_line_height() -> float:
-	var font_size: int = get_theme_font_size(&"font_size", "_ConsoleLabel")
+	var font_size: int = get_theme_font_size(&"font_size", &"Console_Label")
 	var fonts: Array[Font]
 	fonts.append(console_label_fonts.base_font)
 	fonts.append(console_label_fonts.bold_font)
@@ -382,9 +382,9 @@ func _resize_scroll_to_bottom() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED:
 		if not console_label_fonts:
-			console_label_fonts = _FontStorage.new(get_theme_font(&"font", "_ConsoleLabel"))
+			console_label_fonts = _FontStorage.new(get_theme_font(&"font", &"Console_Label"))
 		else:
-			console_label_fonts.populate(get_theme_font(&"font", "_ConsoleLabel"))
+			console_label_fonts.populate(get_theme_font(&"font", &"Console_Label"))
 
 func _get_mouse_pos() -> Vector2:
 	return get_viewport().get_mouse_position() - global_position + _Util.MOUSE_OFFSET
