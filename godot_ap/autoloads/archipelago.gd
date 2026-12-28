@@ -43,6 +43,8 @@ const _Version := preload("res://godot_ap/ap_files/version.gd")
 
 ## Get the instance of the Archipelago node.
 static func get_inst() -> _AP:
+	if not Engine.has_singleton(&"GodotAPGlobal"):
+		return null
 	return Engine.get_singleton(&"GodotAPGlobal").dict.get(&"archipelago")
 
 ## Set the instance of the Archipelago node.
@@ -1532,11 +1534,18 @@ func init_command_manager(can_connect: bool, server_autofills: bool = true):
 		
 		cmd_manager.setup_debug_commands()
 
+var _global: _Global = _Global.new()
+class _Global:
+	var dict: Dictionary = {}
+
 func _enter_tree() -> void:
 	if not _AP.get_inst():
 		_AP.set_inst(self)
 
 func _init():
+	if not Engine.has_singleton(&"GodotAPGlobal"):
+		Engine.register_singleton(&"GodotAPGlobal", _global)
+	
 	init_command_manager(true)
 	_poll.call_deferred()
 	creds.updated.connect(_on_creds_updated)

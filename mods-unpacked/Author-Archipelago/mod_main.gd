@@ -6,20 +6,12 @@ extends Node
 const _AP := preload("res://godot_ap/autoloads/archipelago.gd")
 const _APCredentials := _AP._APCredentials
 
-var _global: _Global = _Global.new()
-
-class _Global:
-	var dict: Dictionary = {}
-
 @export var archipelago_scene: PackedScene = load("%s/autoloads/archipelago.tscn" % _AP.get_folder_base())
 
 func _enter_tree():
 	setup.call_deferred()
 
 func setup():
-	if not Engine.has_singleton(&"GodotAPGlobal"):
-		Engine.register_singleton(&"GodotAPGlobal", _global)
-	
 	var archipelago: _AP = _AP.get_inst()
 	if archipelago and archipelago.output_console:
 		archipelago.close_console()
